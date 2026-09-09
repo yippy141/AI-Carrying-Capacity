@@ -1,0 +1,210 @@
+[
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "affiliation": "China-based company",
+    "assetLocation": "Disclosed H800 cluster; site unspecified in cited report",
+    "control": "Model developer; hardware supply chain separately owned",
+    "legalAccess": "Historical released V3 weights; current task/license/access must be checked",
+    "sourceIds": [
+      "v1-src-v3",
+      "v1-src-v3-zh"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "affiliation": "US-based company",
+    "assetLocation": "Hardware production geography not inferred from company headquarters",
+    "control": "Accelerator design/platform supplier",
+    "legalAccess": "Hardware purchase and export availability not inferred from specifications",
+    "sourceIds": [
+      "v1-src-h100",
+      "v1-src-h100-wp"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "google",
+    "name": "Google DeepMind / Google",
+    "affiliation": "US parent; international research organization",
+    "assetLocation": "Gemini training deployment location unspecified here",
+    "control": "Model and production stack operator",
+    "legalAccess": "Internal production result; access not universal",
+    "sourceIds": [
+      "v1-src-alpha"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "china-manufacturers",
+    "name": "Industrial-robot operators in China",
+    "affiliation": "Statistical geographic scope",
+    "assetLocation": "China factories",
+    "control": "Mixed domestic/foreign ownership; no single controller",
+    "legalAccess": "Installed assets do not define model access",
+    "sourceIds": [
+      "v1-src-ifr",
+      "v1-src-ifr-density"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "us-manufacturers",
+    "name": "Industrial-robot operators in United States",
+    "affiliation": "Statistical geographic scope",
+    "assetLocation": "US factories",
+    "control": "Mixed ownership",
+    "legalAccess": "Installed assets do not define model access",
+    "sourceIds": [
+      "v1-src-ifr",
+      "v1-src-ifr-2025"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "china-suppliers",
+    "name": "China-located magnet supply stages",
+    "affiliation": "Geographical production aggregation",
+    "assetLocation": "China",
+    "control": "Multiple firms; legal jurisdiction distinct from share",
+    "legalAccess": "Actual grade/licensing/contract availability unresolved",
+    "sourceIds": [
+      "v1-src-iea-re"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "tcv",
+    "name": "Swiss Plasma Center TCV / DeepMind collaboration",
+    "affiliation": "Switzerland facility; international research",
+    "assetLocation": "Lausanne, Switzerland",
+    "control": "Facility access and controller development are distinct",
+    "legalAccess": "Experimental access, not a released electricity service",
+    "sourceIds": [
+      "v1-src-tcv"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "east",
+    "name": "ASIPP EAST",
+    "affiliation": "Chinese Academy of Sciences institute",
+    "assetLocation": "Hefei, China",
+    "control": "Research facility operator",
+    "legalAccess": "Facility-specific operations; no inferred commercial service",
+    "sourceIds": [
+      "v1-src-east"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "dones",
+    "name": "IFMIF-DONES programme",
+    "affiliation": "International/European partnership",
+    "assetLocation": "Esc\u00fazar, Spain planned facility",
+    "control": "Programme and eventual evidence acceptance are distinct",
+    "legalAccess": "Planned irradiation service; capacity allocation unresolved",
+    "sourceIds": [
+      "v1-src-dones"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "cfs",
+    "name": "Commonwealth Fusion Systems",
+    "affiliation": "US-based company",
+    "assetLocation": "US project scope",
+    "control": "Private developer; supplier dependencies remain",
+    "legalAccess": "Milestone intentions do not establish available power",
+    "sourceIds": [
+      "v1-src-cfs"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "support-workers",
+    "name": "Support agents at studied firm and subcontractors",
+    "affiliation": "US customers; most agents in Philippines",
+    "assetLocation": "Mainly Philippines; study includes other locations",
+    "control": "Employer/integrator/model supplier are distinct; firm unnamed by study",
+    "legalAccess": "GPT-3-based assistant rollout in 2020\u201321",
+    "sourceIds": [
+      "v1-src-qje"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "us-young-workers",
+    "name": "Ages 22\u201325 in US ADP sample",
+    "affiliation": "US employment sample",
+    "assetLocation": "United States",
+    "control": "Many employers; no single deployment decision",
+    "legalAccess": "Occupational exposure does not establish individual AI use",
+    "sourceIds": [
+      "v1-src-canaries"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "gsa",
+    "name": "US GSA and federal purchasing agencies",
+    "affiliation": "United States federal government",
+    "assetLocation": "United States",
+    "control": "Public buyer; multiple commercial suppliers",
+    "legalAccess": "Procurement routes and at-least-once use observed",
+    "sourceIds": [
+      "v1-src-gsa",
+      "v1-src-gsa-use",
+      "v1-src-us-plan"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "china-agencies",
+    "name": "Chinese central/provincial/county government agencies",
+    "affiliation": "China public institutions",
+    "assetLocation": "China; jurisdiction-specific implementation",
+    "control": "Shared public resources and competitive enterprise supply permitted",
+    "legalAccess": "Guidance, not measured local service eligibility",
+    "sourceIds": [
+      "v1-src-cac"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "third-country-buyers",
+    "name": "Third-country service buyers and coalition suppliers",
+    "affiliation": "Country and supplier chosen in scenario",
+    "assetLocation": "Unspecified until selected",
+    "control": "Can bargain, substitute or decline coordination",
+    "legalAccess": "No automatic alignment with US or China",
+    "sourceIds": [],
+    "evidenceState": "scenario_role"
+  },
+  {
+    "id": "asml",
+    "name": "ASML",
+    "affiliation": "Netherlands-based company",
+    "assetLocation": "Netherlands, Germany, US, South Korea and Taiwan operations disclosed in annual report",
+    "control": "Lithography system supplier; critical components controlled by other suppliers",
+    "legalAccess": "Jurisdiction and coordinated restrictions require separate analysis; sales location is not corporate control",
+    "sourceIds": [
+      "v1-src-asml"
+    ],
+    "evidenceState": "source_described"
+  },
+  {
+    "id": "zeiss",
+    "name": "Carl Zeiss SMT",
+    "affiliation": "German supplier",
+    "assetLocation": "Germany; specific facility not mapped here",
+    "control": "Critical optics supplier to ASML under disclosed exclusive arrangement",
+    "legalAccess": "Qualification and supplier continuity are distinct from nominal production capacity",
+    "sourceIds": [
+      "v1-src-asml"
+    ],
+    "evidenceState": "source_described"
+  }
+]

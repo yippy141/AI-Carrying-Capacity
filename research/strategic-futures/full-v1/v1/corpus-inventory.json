@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "full-v1-inventory-1",
+  "asOf": "2026-09-09",
+  "baselineHead": "b6177e5c3a91f931f43b85381eddae67f5723339",
+  "scope": "Existing corpus inventoried before new evidence integration. AI syntheses are discovery maps, not evidence. Hashes pin pre-Batch-A bytes.",
+  "files": [
+    {
+      "path": "data/claims/README.md",
+      "sha256": "66aaabda4fd4d0e2200bcf0a176339aaec3ac1684f796f2ace357c87aca2f9c4"
+    },
+    {
+      "path": "data/claims/claim_ledger.csv",
+      "sha256": "49601344bf10364683bbde6683f83cc635b3928d714e49a3c1390ed7f0f5c326",
+      "rows": 37
+    },
+    {
+      "path": "data/literature/related_work.csv",
+      "sha256": "72b75b87e904673eaac883d839df5bb3a4b1dcaf9693aad4bdadd7ada495dbf3",
+      "rows": 22
+    },
+    {
+      "path": "data/literature/related_work_staging.csv",
+      "sha256": "80e513b55afd48b61b537fdd5cb57fb18ed09f99bcfca992a4a82ab4bcf86f35",
+      "rows": 6
+    },
+    {
+      "path": "data/observations/README.md",
+      "sha256": "cebda2f0e551b0edb526b4e180e6e70dcee7727d74bf8d99f769f1078247da89"
+    },
+    {
+      "path": "data/observations/adoption_depth.csv",
+      "sha256": "4b89997f0436277510b70e38530daa324c2f098964d7c4252e8c7dcb2fb7ffbd",
+      "rows": 13
+    },
+    {
+      "path": "data/profiles/dimension_dispositions.csv",
+      "sha256": "a154ead1d91e58e333baae3c7dc0e92f3bdf8578810bebaf2a40751596a13d72",
+      "rows": 155
+    },
+    {
+      "path": "data/profiles/profile_coding_reviews.csv",
+      "sha256": "6f53f0f43ea3567ee4d582ad234f1ae668c081a64f22d622074a09bf3823a506",
+      "rows": 62
+    },
+    {
+      "path": "data/profiles/stage_profiles.csv",
+      "sha256": "1fb01bcfe0afd7d4ea78f37f3e51722631c2d2f5fca1f209cf21dd6228165f2f",
+      "rows": 31
+    },
+    {
+      "path": "data/profiles/stages.csv",
+      "sha256": "00ca18abad976840e166f1acce701ef9d7021bbb0ffe90a15eaed39fb459f539",
+      "rows": 39
+    },
+    {
+      "path": "data/scenarios/README.md",
+      "sha256": "24c44facf79e2f3e3c9c45360066ba2ab10fdb3bcb999b5b17555cef3a4ec674"
+    },
+    {
+      "path": "data/scenarios/v0_scenarios.json",
+      "sha256": "36fae43823b7606d8299b7bea76a0394b36a4c6c11f9f811355f2aa136e96676"
+    },
+    {
+      "path": "data/sources/README.md",
+      "sha256": "5dc191de3b7d84fbcc1e32bb2ca36861d2502bac9bc9fadc3eae2d54ba2656b2"
+    },
+    {
+      "path": "data/sources/source_register.csv",
+      "sha256": "1545d0c29e272898e6695759c937496c0316f2b3181915e5d5b1de26cb5eaa7d",
+      "rows": 99
+    },
+    {
+      "path": "research/deep-research/2026-06-26-adaptation-distribution.md",
+      "sha256": "e7c6e574b4c16742bb3738d36ba2ec30a0919452c6dc389be6ca4a324dfe6fc8"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-agi-lead-scenarios.md",
+      "sha256": "1b371c7878f702fa549b2ad41c3dc1155e808af5c6a541c30e0b5319f356caf9"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-china-ai-conversion-hypothesis.md",
+      "sha256": "4d4405f78bb6f0ceff40359ec33917fdb071f860dba2a4eedce5e9e3801d2643"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-comparator-report.md",
+      "sha256": "57690cbbb51c8cf41abf43f72f58cd08cb2050ae6ebb2aa2eba8b211ede7b08d"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-compute-energy-boundary.md",
+      "sha256": "f168fe536bb23abb96e7738268fc849015f3eda48a8bad4f20975e49ece2ca28"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-index-landscape.md",
+      "sha256": "b9eb05e61f004358a27b76cb57d566311dad9a1edc085f549e563744d8ac5f5f"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-literature-review.md",
+      "sha256": "0afa15461907af3906091b68e1e2b36c732939ada9222194a0d7be3d51cfb560"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-manufacturing-robotics-embodied-ai.md",
+      "sha256": "03eff2c787571a7bcb6e461e26492f8c998032346f6c86a02b6e1f141f611a45"
+    },
+    {
+      "path": "research/deep-research/2026-06-26-v0-consolidated-synthesis.md",
+      "sha256": "81cda6b61b3414b441528bd11da1caceeb02fc058e63b94a0924114bfe617b65"
+    },
+    {
+      "path": "research/deep-research/2026-07-05-ai-macro-adoption-capex-capability.md",
+      "sha256": "fd8f432e782d3474f2f0204cdbc9436678a72706953eb3014f96720a42292b31"
+    },
+    {
+      "path": "research/deep-research/2026-07-05-china-ai-plus-diffusion-outcomes.md",
+      "sha256": "fc5ed1bf8e714f6e3e7bb65f35723d91ba5de3be119edd88efd29327da5a3ed6"
+    },
+    {
+      "path": "research/deep-research/2026-07-11-adoption-depth-source-pack.md",
+      "sha256": "23f67a3b908d2afe66f42f1b9425f575fb7dc4c06c814aeeef5d64496f89701f"
+    },
+    {
+      "path": "research/deep-research/2026-07-11-china-conversion-evidence-map.md",
+      "sha256": "a64287622f2a1276fd0aa2a273cea4e764a9f32af484d880dc9b4d2a84c605b3"
+    },
+    {
+      "path": "research/deep-research/2026-07-11-frontier-not-fate-evidence-review.md",
+      "sha256": "986494dfa1044725c0d673b7391189cbab3669e8214ea96d357a1632a1dc9246"
+    },
+    {
+      "path": "research/deep-research/README.md",
+      "sha256": "50f4239fa01d9bd30e29b3eabfbb213d7e955541c733be19d889cbb1f4bdd352"
+    },
+    {
+      "path": "research/fusion-evidence/README.md",
+      "sha256": "609a2f6853b7b8f862d257eb72e3c0dae79026b85dfebce153639973e9a6d30e"
+    },
+    {
+      "path": "research/fusion-evidence/SOURCE_PROMOTION_NOTE.md",
+      "sha256": "a97e8f0e00f0ecda73bed3eefd13c6270c4f874382c2a2bbf0e1eec03de4178b"
+    },
+    {
+      "path": "research/fusion-evidence/VERIFICATION_REPORT.md",
+      "sha256": "298c6e1c7ac85648ea0da40a98544de42a88fd28832cb83c2f8a96d3c4978b4c"
+    },
+    {
+      "path": "research/fusion-evidence/claim_source_map_v1.csv",
+      "sha256": "0ac87ab44bc13f27fd1ae011cec0f5f44b090174b551b04d5100849ab6bbd00a",
+      "rows": 109
+    },
+    {
+      "path": "research/fusion-evidence/fusion_source_review_v1.xlsx",
+      "sha256": "1f41f7fea2997ce7c825c28e57be397329e13b32a138f28d064e4aec46b2d8ca"
+    },
+    {
+      "path": "research/fusion-evidence/fusion_test_evidence_pack_2026-08-12.md",
+      "sha256": "411fe7e1a48afddd388907e0f7688f2eda727335117a66a56c00e9fbb61387e7"
+    },
+    {
+      "path": "research/fusion-evidence/profile_evidence_coverage_v1.csv",
+      "sha256": "0ce514c60cb1047de676b63c99c11e4348a9950874a67ae9f7e81c54288abde3",
+      "rows": 18
+    },
+    {
+      "path": "research/fusion-evidence/refresh_and_change_log_v1.csv",
+      "sha256": "0727276519ab74f653f6f0bd58451da61da87a00f32c099927204c76eea6150c",
+      "rows": 10
+    },
+    {
+      "path": "research/fusion-evidence/rejected_and_deferred_sources_v1.csv",
+      "sha256": "e9705bacad6c55133c3c2d306484b143ff6b8f50a87325df0a5185e2504def6d",
+      "rows": 11
+    },
+    {
+      "path": "research/fusion-evidence/source_inventory_v1.csv",
+      "sha256": "1f9ec478cdabc8202fd807d9948371d426f03be88b61d90e8e765329030e1e35",
+      "rows": 46
+    },
+    {
+      "path": "research/fusion-evidence/source_promotion_decisions_v1.csv",
+      "sha256": "0647fecd3c1e19bedde5fec2e50172cbfc73472afaaf06268524630cba6dee74",
+      "rows": 44
+    },
+    {
+      "path": "research/fusion-evidence/staged_source_register_additions_v1.csv",
+      "sha256": "c0b8374ed5a213aac3ed2fa6a2685c502b14fdf187ff9e94e0d4564b238dbd3d",
+      "rows": 44
+    },
+    {
+      "path": "research/reader-edition/REVIEW_SET.md",
+      "sha256": "9105c46050355d326fd1e5d4b368ada4f0a8664dfccd2898ba96cc77987d5342"
+    },
+    {
+      "path": "research/reader-edition/release-review.json",
+      "sha256": "149ea235fac8d329b31fb4a4742065d8ca6a7d1e174398c2aa72f952a6f6cc4f"
+    },
+    {
+      "path": "research/reader-edition/sources.csv",
+      "sha256": "1d25004a036f6f0ac726f971641dcac9dd654ab3e068675dd1a831e04ab2a92a",
+      "rows": 3
+    },
+    {
+      "path": "research/reader-edition/uses.json",
+      "sha256": "71ba99f6370774954f5ec24e3bff5e3825933b44e1f6eaceec9fb1e3e3ad4c37"
+    },
+    {
+      "path": "research/strategic-futures/prototype.json",
+      "sha256": "fd33fea76f15dd8478f93121dcfbf6938cc2151879bd96a6872295310b7fca2a"
+    },
+    {
+      "path": "research/strategic-futures/source-versions.json",
+      "sha256": "1b65f218e8dcc366c26e56ace32104ff007c3464cb0de7a4ed2e85033b0135f5"
+    },
+    {
+      "path": "research/structural-profiles-pilot/adjudication/S5_ADJUDICATION_NOTE.md",
+      "sha256": "a5cd7dfa3dfcb711f2b82decefda245ff302180d569032f025f14e7937c05920"
+    },
+    {
+      "path": "research/structural-profiles-pilot/adjudication/targeted_s5_adjudication_v1.csv",
+      "sha256": "04df4750d1f1b864634ad1e4c8d4170df498adbb49bdc565b7880c25e8e949a0",
+      "rows": 19
+    },
+    {
+      "path": "research/structural-profiles-pilot/adjudication/targeted_s5_adjudication_v1.xlsx",
+      "sha256": "15c9bab2adc0af1f26527ffc9379dd261339f0170623e70ee95ba64acc7680b3"
+    },
+    {
+      "path": "research/structural-profiles-pilot/adjudication/three_anchor_human_review_plan_v1.csv",
+      "sha256": "1645bb662de7c39de0e5df777ff19c47d141df46d4a0f33581a97ce049a39f64",
+      "rows": 8
+    },
+    {
+      "path": "research/structural-profiles-pilot/domain-review/FUSION_DOMAIN_REVIEW_NOTE.md",
+      "sha256": "1b84cd53b727fcc5d28faf1e38eddfb54889b882a5ed6c59ce00c2e6ce4259d5"
+    },
+    {
+      "path": "research/structural-profiles-pilot/domain-review/fusion_dimension_review_v1.csv",
+      "sha256": "901f5108960acb5308a878a31c536759a623afe1ab64c32e68b1c6b9ae7056f0",
+      "rows": 90
+    },
+    {
+      "path": "research/structural-profiles-pilot/domain-review/fusion_domain_review_v1.csv",
+      "sha256": "75d383c4acf13e4c0dd157a27b4daf18bcafd8f1935da41058842ce8864cbe23",
+      "rows": 18
+    },
+    {
+      "path": "research/structural-profiles-pilot/domain-review/fusion_domain_review_v1.xlsx",
+      "sha256": "91990423a8879f8820a6adbf4e8fa160618e8e7bbb35f80814722eff5acdc18d"
+    },
+    {
+      "path": "research/structural-profiles-pilot/domain-review/fusion_human_expert_queue_v1.csv",
+      "sha256": "36dabc915cdf3caa07167b32835eef913715e1eb18a66a443227d7b7e9dc3807",
+      "rows": 19
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/RECONCILIATION_NOTE.md",
+      "sha256": "dd1731d8dc9ec580b547472781bb59e2588a6c71209ca51883466d9da6d11c3c"
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/comparison_audit_v1.csv",
+      "sha256": "85ed3710a1b25cdaf71228a02ed38fe115febe7cf12613fd40c7b65382ef93f2",
+      "rows": 155
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/evidence_gap_backlog_v1.csv",
+      "sha256": "284ad472870e17052c29d3e67b358ffa3315ff7bd0402c4636736f14f83d4128",
+      "rows": 40
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/fusion_domain_review_brief_v1.md",
+      "sha256": "8b9daac2b6623f07aca93167c8be9dfc7c13b7401b2acd461562b841133200b0"
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/fusion_domain_review_queue_v1.csv",
+      "sha256": "af39f91e6fbab8a77e7721578b569993f41728c152b1f4eeb899434cd7bb5e0d",
+      "rows": 18
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/independent_submission_v1.csv",
+      "sha256": "4176afa878a850d7155a95772884bec72756353440b588f30e5414a37acdb973",
+      "rows": 31
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/owner_decisions_v1.csv",
+      "sha256": "c31ebb8a7de988617a9848232af7185afb46089bfd553d3293a189db3b8df168",
+      "rows": 23
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/owner_exception_review_v1.xlsx",
+      "sha256": "a4b8685430d0020915ce35303819f467339da9712c7e63f64cff5b8ab213ef4b"
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/owner_exceptions_v1.csv",
+      "sha256": "a6db404e5ee59f06d66348124126c3c4ae4165536ff117a7102bdde22e835c81",
+      "rows": 23
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/reconciliation_report_v1.json",
+      "sha256": "e81de7da0d62f6bd3d18c27c2a274b044b04392b2987532a9820f6cde1a1f85e"
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/seed_submission_v1.csv",
+      "sha256": "9723a3c3a006b701fed3d000f77d89379610bc51f85eff3555b696078708e675",
+      "rows": 31
+    },
+    {
+      "path": "research/structural-profiles-pilot/reconciliation/targeted_s5_adjudication_backlog_v1.csv",
+      "sha256": "1bde31728e77ba10d19bb4f54b83841dc150a88a60b37cba65fe389d46964238",
+      "rows": 19
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/OWNER_REVIEW_GUIDE.md",
+      "sha256": "95e334b2d99bbad21e09f4d92e0666c18f1f14b9914df6acf8a3fe8deadef6b7"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/RUBRIC.md",
+      "sha256": "ca6b2b255f3b87e2e6dc8667bd5c46f08318d712732d7f68d84761a6c625d73e"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/START_HERE.md",
+      "sha256": "61bf4503ce52ced2eb14c08b79281a9d1626081989852b223915ffc4ef84f678"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/blind_submission_template.xlsx",
+      "sha256": "b9ca77ad940937a54893f23868f606815b87a986d0f0e07c4786c5618a9f1c8b"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/country_stage_modifiers_template.csv",
+      "sha256": "a09eb61f34818c0d23921be977b03d9199bd986f4ac3f3dc14452ccd35c63794",
+      "rows": 0
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/exception_report.schema.json",
+      "sha256": "37d62e0434e154ec8f29092dda3bfc006bae207027cb79482b292d415f7d7fea"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/fable_submission_template.xlsx",
+      "sha256": "b56006ab2d747fae24e4e5df428eda5bbd2db8eea1599b2ff61b0366409e8b2b"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/governance_overlay_template.csv",
+      "sha256": "ec28bea2e2ba135304708f51bccf385efe6d6ae377cb69c60da309820db48d75",
+      "rows": 0
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/owner_decisions_template.csv",
+      "sha256": "648f31e835d1fa37b0ab7383d63045bf8e00c324a8323f810d3cc5b7c337c356",
+      "rows": 0
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/profile_coding_reviews_blind_template.csv",
+      "sha256": "0939e22bf273b0816f82ab18d643921a5cdf377c97b94e173a63dbb16dee38db",
+      "rows": 31
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/profile_coding_reviews_fable_template.csv",
+      "sha256": "c5a7ddf1eb515bcf5d9476d59be3079cdbdf285d4a3d98739966841da8e3bbad",
+      "rows": 31
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/stage_profiles_template.csv",
+      "sha256": "af6559e0d550de1edece5d7fa816bf93e6ea1317755e1110cfeb6ecd8a1254d7",
+      "rows": 31
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/stages.csv",
+      "sha256": "00ca18abad976840e166f1acce701ef9d7021bbb0ffe90a15eaed39fb459f539",
+      "rows": 39
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/structural_profiles_reference_and_owner_review.xlsx",
+      "sha256": "86bccefaf918738071e9c7a89f78d7fd518cf569b39e00c8af7462cbcdfb728e"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/unresolved_scope_ambiguities.md",
+      "sha256": "4a50199c9a8dd317dd0046d36d617ee2ecb11057844a4eec0b936e70f27d3af0"
+    },
+    {
+      "path": "research/structural-profiles-pilot/worksheet/worksheet-build-report.md",
+      "sha256": "36844acbaa1f8ebd53039100833c25439fb96fab309a451127399f3d2fdcc292"
+    },
+    {
+      "path": "research/source-register/2026-06-26-v0-deep-research-indicator-candidates.csv",
+      "sha256": "3296ff815c1f66bfd79366adf225a7c45a59eb46f4fdde4f13b5f8f1698f3fc9",
+      "rows": 50
+    },
+    {
+      "path": "research/source-register/2026-06-26-v0-deep-research-source-register-additions.csv",
+      "sha256": "81ea84d01611ff14bac29a33d3484cd38dcba9ff570ccf5a5ea1fc6a68b789be",
+      "rows": 88
+    },
+    {
+      "path": "research/source-register/2026-07-05-deep-research-source-additions.csv",
+      "sha256": "7dab70e456970539b34d49fc8f09a507dff4074b558548651e95919c1bd591d2",
+      "rows": 22
+    },
+    {
+      "path": "research/source-register/2026-07-11-deep-research-source-additions.csv",
+      "sha256": "4bfc81b4a7c842c8980cce452dba1ce6b9630af68e1d06dbc4ce8b45c54ff998",
+      "rows": 25
+    },
+    {
+      "path": "research/source-register/README.md",
+      "sha256": "4fc1fdbe092b60222f81722744c3ebfbd32dc208745c1b4260f375e7b78df702"
+    }
+  ],
+  "initialCoreInventoryFiles": 84,
+  "completionNote": "Initial core inventory preceded new integration. Added existing source-register staging files when resolving their crosswalk; all bytes remain from the baseline."
+}

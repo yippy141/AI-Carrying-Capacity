@@ -1,0 +1,174 @@
+[
+  {
+    "id": "frontier",
+    "title": "Protected research option",
+    "horizon": "2026–2040 stipulated exploration window; no derived event dates",
+    "actorRoles": {
+      "initial_lead": "google",
+      "independent_challenger": "deepseek",
+      "third_party": "third-country-buyers"
+    },
+    "overrides": {
+      "api_permission": "met",
+      "hosted_continuity": "met",
+      "task_validation": "met",
+      "task_throughput_validated": "met",
+      "trusted_evaluation": "met",
+      "experiment_capacity": "met",
+      "reinvest_savings": "met",
+      "local_data_fit": "met",
+      "workflow_integration": "met",
+      "service_quality_verified": "met",
+      "shock_active": "not_met",
+      "backlash": "not_met",
+      "initial_frontier_lead": "met",
+      "fresh_research_gains": "met",
+      "weights_permission": "not_met",
+      "independent_development": "unknown",
+      "local_stack_compatible": "unknown",
+      "qualified_substitute": "not_met",
+      "ownership_concentrated": "met",
+      "price_pass_through": "unknown",
+      "worker_bargaining": "unknown",
+      "procurement_execution": "unknown",
+      "concession_response": "unknown"
+    },
+    "budget": {
+      "total": 100,
+      "research": 60,
+      "deployment": 25,
+      "procurement": 10,
+      "adjustment": 5
+    },
+    "note": "Give repeated research its strongest explicit response assumptions. A protected research option can survive while household and concession outcomes remain unknown."
+  },
+  {
+    "id": "diffusion",
+    "title": "Usable substitutes and deployment",
+    "horizon": "2026–2040 stipulated exploration window; no derived event dates",
+    "actorRoles": {
+      "initial_lead": "google",
+      "independent_challenger": "deepseek",
+      "third_party": "third-country-buyers"
+    },
+    "overrides": {
+      "api_permission": "met",
+      "hosted_continuity": "met",
+      "task_validation": "met",
+      "task_throughput_validated": "met",
+      "trusted_evaluation": "met",
+      "experiment_capacity": "met",
+      "reinvest_savings": "met",
+      "local_data_fit": "met",
+      "workflow_integration": "met",
+      "service_quality_verified": "met",
+      "shock_active": "not_met",
+      "backlash": "not_met",
+      "initial_frontier_lead": "met",
+      "fresh_research_gains": "unknown",
+      "weights_permission": "met",
+      "independent_development": "met",
+      "local_stack_compatible": "met",
+      "qualified_substitute": "met",
+      "robot_task_validated": "met",
+      "ownership_concentrated": "met",
+      "price_pass_through": "met",
+      "demand_expands": "met",
+      "procurement_execution": "met"
+    },
+    "budget": {
+      "total": 100,
+      "research": 25,
+      "deployment": 40,
+      "procurement": 25,
+      "adjustment": 10
+    },
+    "note": "An independent Chinese developer and third-country buyers have alternatives. Concentrated ownership coexists with a stipulated competitive price channel; learning demand response remains explicit."
+  },
+  {
+    "id": "concentration",
+    "title": "Services grow, entry narrows",
+    "horizon": "2026–2040 stipulated exploration window; no derived event dates",
+    "actorRoles": {
+      "initial_lead": "google",
+      "independent_challenger": "deepseek",
+      "third_party": "third-country-buyers"
+    },
+    "overrides": {
+      "api_permission": "met",
+      "hosted_continuity": "met",
+      "task_validation": "met",
+      "task_throughput_validated": "met",
+      "trusted_evaluation": "met",
+      "experiment_capacity": "met",
+      "reinvest_savings": "met",
+      "local_data_fit": "met",
+      "workflow_integration": "met",
+      "service_quality_verified": "met",
+      "shock_active": "not_met",
+      "backlash": "met",
+      "initial_frontier_lead": "met",
+      "fresh_research_gains": "met",
+      "weights_permission": "met",
+      "qualified_substitute": "met",
+      "ownership_concentrated": "met",
+      "price_pass_through": "not_met",
+      "worker_bargaining": "not_met",
+      "procurement_execution": "not_met",
+      "demand_expands": "not_met",
+      "training_redesigned": "not_met",
+      "adjustment_accepted": "unknown"
+    },
+    "budget": {
+      "total": 100,
+      "research": 50,
+      "deployment": 40,
+      "procurement": 5,
+      "adjustment": 5
+    },
+    "note": "Output potential does not settle wages, entry or legitimacy. The feedback to the next deployment step remains unknown when adjustment acceptance is unknown."
+  },
+  {
+    "id": "coordination",
+    "title": "Pooled missions under contested limits",
+    "horizon": "2026–2040 stipulated exploration window; no derived event dates",
+    "actorRoles": {
+      "initial_lead": "deepseek",
+      "independent_challenger": "google",
+      "third_party": "third-country-buyers"
+    },
+    "overrides": {
+      "api_permission": "met",
+      "hosted_continuity": "met",
+      "task_validation": "met",
+      "task_throughput_validated": "met",
+      "trusted_evaluation": "met",
+      "experiment_capacity": "met",
+      "reinvest_savings": "met",
+      "local_data_fit": "met",
+      "workflow_integration": "met",
+      "service_quality_verified": "met",
+      "shock_active": "not_met",
+      "backlash": "met",
+      "initial_frontier_lead": "met",
+      "fresh_research_gains": "unknown",
+      "agreement_signed": "met",
+      "verification_working": "unknown",
+      "agreement_compliance": "unknown",
+      "procurement_execution": "met",
+      "revenue_collected": "unknown",
+      "training_redesigned": "met",
+      "ownership_concentrated": "unknown",
+      "price_pass_through": "unknown",
+      "adjustment_accepted": "met"
+    },
+    "budget": {
+      "total": 100,
+      "research": 20,
+      "deployment": 25,
+      "procurement": 35,
+      "adjustment": 20
+    },
+    "note": "An agreement and public missions can be chosen while verification/compliance remain unresolved. Announcements never set those responses."
+  }
+]

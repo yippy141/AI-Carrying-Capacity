@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "full-v1-control-groups-1",
+  "groups": {
+    "access": [
+      "api_permission",
+      "weights_permission",
+      "independent_development",
+      "hosted_continuity",
+      "local_stack_compatible"
+    ],
+    "ownership": [
+      "ownership_concentrated"
+    ],
+    "deployment": [
+      "task_validation",
+      "task_throughput_validated",
+      "workflow_integration",
+      "robot_task_validated",
+      "revised_design_validated"
+    ],
+    "fiscal_procurement": [
+      "research_funded",
+      "deployment_funded",
+      "procurement_funded",
+      "adjustment_funded",
+      "revenue_collected",
+      "procurement_execution"
+    ],
+    "coordination": [
+      "agreement_signed",
+      "verification_working",
+      "agreement_compliance",
+      "coalition_compliance"
+    ],
+    "distribution_and_response": [
+      "price_pass_through",
+      "worker_bargaining",
+      "demand_expands",
+      "training_redesigned",
+      "backlash",
+      "adjustment_accepted"
+    ],
+    "shock": [
+      "shock_active"
+    ]
+  },
+  "rule": "Groups are independent concepts. Budgets are set only through finite scenario budget. Numeric workbench gates cannot be directly overridden. Ownership concentration determines no benefit label by itself."
+}

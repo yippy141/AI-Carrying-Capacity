@@ -215,3 +215,15 @@ publisher-figure/raw-dataset reuse still blocks those specific uses.
 - [x] Provide editable Markdown author paragraphs and three understanding-focused reader tasks; no new generalized review requirement.
 - [ ] Owner reads/edits headline uses and author copy, confirms byline and decides publication; separate from model verification.
 - [ ] Optional future evidence lead: a within-workflow comparison of model versions would address the upgrade question more directly. Do not start it in this revision.
+
+## Full-V1 Batch A — 9 September 2026
+
+- [x] Verify PR #43 exact head and isolate `product/full-v1`; preserve main and the original release branch.
+- [x] Inventory existing research and use three actual bounded read-only lanes with one integrator.
+- [x] Integrate four substantive pathway arguments, rivals, source-backed exhibit data, mechanisms and signposts.
+- [x] Implement bounded compute and material/delivery workbenches plus science constraints, three-valued alternatives and traced scenario outcomes.
+- [x] Preserve exact source/coding/approval history; add versioned records, fixtures and explain-it-back material.
+- [x] Validate executable examples, countercases and historical preservation; record validation in the handoff.
+- [ ] Batch B: connect the five product modes, selected actor/case/model state, four event trajectories, sharing and accessible/print/browser journeys using these foundations.
+- [ ] Consequential evidence: matched achieved serving workload; qualified robot task/intensity; accepted alternative fusion assurance; repeatable research effects; distribution/entry/public-service outcomes. Missing values remain visible; no blanket source-promotion gate before interface work.
+- [ ] At Batch B’s authorized conclusion, prepare one replacement draft PR against main; no duplicate partial PR from Batch A.

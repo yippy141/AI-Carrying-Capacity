@@ -1,0 +1,209 @@
+{
+  "fixtureKind": "real_records_only",
+  "status": "staged",
+  "case": {
+    "id": "case-embodied",
+    "title": "Scale, magnets and useful machines",
+    "question": "For Chinese and US industrial-robot operators in 2024, and a stipulated annual actuator-demand case, when does material supply determine qualified robot delivery rather than integration?",
+    "outcome": "Maintain annual qualified robotic delivery and useful operating hours through an input interruption; separately assess an option to restrict specified qualified supply.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded"
+  },
+  "actors": [
+    {
+      "id": "china-manufacturers",
+      "name": "Industrial-robot operators in China",
+      "affiliation": "Statistical geographic scope",
+      "assetLocation": "China factories",
+      "control": "Mixed domestic/foreign ownership; no single controller",
+      "legalAccess": "Installed assets do not define model access",
+      "sourceIds": [
+        "v1-src-ifr",
+        "v1-src-ifr-density"
+      ],
+      "evidenceState": "source_described"
+    },
+    {
+      "id": "us-manufacturers",
+      "name": "Industrial-robot operators in United States",
+      "affiliation": "Statistical geographic scope",
+      "assetLocation": "US factories",
+      "control": "Mixed ownership",
+      "legalAccess": "Installed assets do not define model access",
+      "sourceIds": [
+        "v1-src-ifr",
+        "v1-src-ifr-2025"
+      ],
+      "evidenceState": "source_described"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-china-manufacturers-flow",
+      "actorId": "china-manufacturers",
+      "value": 295000,
+      "unit": "industrial robots/year",
+      "period": "2024",
+      "definition": "Annual industrial robot installations; rounded publisher release",
+      "sourceIds": [
+        "v1-src-ifr"
+      ],
+      "locator": "p.1 lead and US/China comparison",
+      "evidenceType": "industry_statistics",
+      "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    },
+    {
+      "id": "obs-china-manufacturers-stock",
+      "actorId": "china-manufacturers",
+      "value": 2027200,
+      "unit": "operational industrial robots",
+      "period": "2024 year-end",
+      "definition": "Operational stock",
+      "sourceIds": [
+        "v1-src-ifr"
+      ],
+      "locator": "p.1 lead and US/China comparison",
+      "evidenceType": "industry_statistics",
+      "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    },
+    {
+      "id": "obs-us-manufacturers-flow",
+      "actorId": "us-manufacturers",
+      "value": 34200,
+      "unit": "industrial robots/year",
+      "period": "2024",
+      "definition": "Annual industrial robot installations; rounded publisher release",
+      "sourceIds": [
+        "v1-src-ifr"
+      ],
+      "locator": "p.1 lead and US/China comparison",
+      "evidenceType": "industry_statistics",
+      "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    },
+    {
+      "id": "obs-us-manufacturers-stock",
+      "actorId": "us-manufacturers",
+      "value": 393700,
+      "unit": "operational industrial robots",
+      "period": "2024 year-end",
+      "definition": "Operational stock",
+      "sourceIds": [
+        "v1-src-ifr"
+      ],
+      "locator": "p.1 lead and US/China comparison",
+      "evidenceType": "industry_statistics",
+      "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    }
+  ],
+  "sources": [
+    {
+      "id": "v1-src-ifr",
+      "title": "World Robotics 2025 Americas release",
+      "organization": "International Federation of Robotics",
+      "independentValidation": "Identity/exact-use check by AI assistance; this batch records no new independent replication or human review.",
+      "url": "https://ifr.org/downloads/press_docs/2025-09-25-IFR_press_release_Americas_in_English.pdf",
+      "publicationDate": "2025-09-25",
+      "version": "2024 reference year; rounded original release",
+      "locator": "p.1 lead and US/China comparison",
+      "evidenceType": "industry_statistics",
+      "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+      "legacyIds": [
+        "src-0016"
+      ],
+      "language": "en",
+      "translationReview": "not_applicable",
+      "reuse": "Citation and original factual paraphrase only; no source figures, full articles or datasets redistributed. Prior source-use restrictions remain.",
+      "revisit": "Publisher correction, new release or changed task/configuration; recheck before public use.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    },
+    {
+      "id": "v1-src-ifr-density",
+      "title": "Robot density surges in Europe, Asia and Americas",
+      "organization": "International Federation of Robotics",
+      "independentValidation": "Identity/exact-use check by AI assistance; this batch records no new independent replication or human review.",
+      "url": "https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas",
+      "publicationDate": "2026-04-08",
+      "version": "2024 density with revised Chinese employment denominator",
+      "locator": "Robot density by region",
+      "evidenceType": "industry_statistics",
+      "limit": "China denominator revision changes intensity comparison; preserve older vintage.",
+      "legacyIds": [
+        "src-0016"
+      ],
+      "language": "en",
+      "translationReview": "not_applicable",
+      "reuse": "Citation and original factual paraphrase only; no source figures, full articles or datasets redistributed. Prior source-use restrictions remain.",
+      "revisit": "Publisher correction, new release or changed task/configuration; recheck before public use.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    },
+    {
+      "id": "v1-src-ifr-2025",
+      "title": "US robot industry returns to double-digit growth",
+      "organization": "International Federation of Robotics",
+      "independentValidation": "Identity/exact-use check by AI assistance; this batch records no new independent replication or human review.",
+      "url": "https://ifr.org/ifr-press-releases/news/us-robot-industry-returns-to-double-digit-growth",
+      "publicationDate": "2026-06-18",
+      "version": "Preliminary 2025 US result",
+      "locator": "Lead; United States vs. China",
+      "evidenceType": "industry_statistics",
+      "limit": "Matched Chinese preliminary count not published in this source; its China estimate is unused.",
+      "legacyIds": [
+        "src-0016"
+      ],
+      "language": "en",
+      "translationReview": "not_applicable",
+      "reuse": "Citation and original factual paraphrase only; no source figures, full articles or datasets redistributed. Prior source-use restrictions remain.",
+      "revisit": "Publisher correction, new release or changed task/configuration; recheck before public use.",
+      "reviewStatus": "staged",
+      "humanReview": "not_recorded",
+      "lastVerified": "2026-09-09"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex-robot-flow",
+      "title": "China / US annual installations",
+      "value": 8.625730994152047,
+      "unit": "ratio of annual flows",
+      "inputIds": [
+        "obs-china-manufacturers-flow",
+        "obs-us-manufacturers-flow"
+      ],
+      "formula": "China installations / US installations",
+      "limit": "Same 2024 vintage; rounded source figures; no productivity inference.",
+      "kind": "derived_from_named_source_inputs",
+      "reviewStatus": "staged"
+    },
+    {
+      "id": "ex-robot-stock",
+      "title": "China / US operational stock",
+      "value": 5.149098298196597,
+      "unit": "ratio of stocks",
+      "inputIds": [
+        "obs-china-manufacturers-stock",
+        "obs-us-manufacturers-stock"
+      ],
+      "formula": "China stock / US stock",
+      "limit": "Stock does not measure operating hours, use intensity or humanoid capability.",
+      "kind": "derived_from_named_source_inputs",
+      "reviewStatus": "staged"
+    }
+  ],
+  "instructions": "Use these exact same records for cartographic-atlas and comparative-workbench compositions. Group actors separately from processes. Distinct stock and flow panels. No area/width/position encoding of unmeasured power; no national scores. Pair only with the separately labelled changed-scenario fixture."
+}

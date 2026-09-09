@@ -1,0 +1,111 @@
+[
+  {
+    "id": "ex-compute-training",
+    "title": "Allocation-average pretraining throughput",
+    "value": 1543.20987654321,
+    "unit": "tokens/GPU-second",
+    "inputIds": [
+      "obs-v3-tokens",
+      "obs-v3-pretrain"
+    ],
+    "formula": "tokens / GPU-hours / 3600 seconds per hour",
+    "limit": "Reported H800 allocation average; not H100 performance or a serving rate.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-compute-days",
+    "title": "Full-cluster equivalent pretraining time",
+    "value": 54.19921875,
+    "unit": "equivalent days",
+    "inputIds": [
+      "obs-v3-pretrain",
+      "obs-v3-gpus"
+    ],
+    "formula": "GPU-hours / GPUs / 24 hours per day",
+    "limit": "Not actual elapsed calendar time or total development duration.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-robot-flow",
+    "title": "China / US annual installations",
+    "value": 8.625730994152047,
+    "unit": "ratio of annual flows",
+    "inputIds": [
+      "obs-china-manufacturers-flow",
+      "obs-us-manufacturers-flow"
+    ],
+    "formula": "China installations / US installations",
+    "limit": "Same 2024 vintage; rounded source figures; no productivity inference.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-robot-stock",
+    "title": "China / US operational stock",
+    "value": 5.149098298196597,
+    "unit": "ratio of stocks",
+    "inputIds": [
+      "obs-china-manufacturers-stock",
+      "obs-us-manufacturers-stock"
+    ],
+    "formula": "China stock / US stock",
+    "limit": "Stock does not measure operating hours, use intensity or humanoid capability.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-controller-period",
+    "title": "TCV loop period",
+    "value": 100,
+    "unit": "microseconds",
+    "inputIds": [
+      "obs-tcv-frequency"
+    ],
+    "formula": "1e6 microseconds per second / Hz",
+    "limit": "Only part of the loop is allocated to the algorithm; see separate 50 microsecond observation.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-employment-high",
+    "title": "Most-exposed young-worker employment",
+    "value": 89,
+    "unit": "index (own November 2022 = 100)",
+    "inputIds": [
+      "obs-canaries-high"
+    ],
+    "formula": "100 × (1 + reported percentage change/100)",
+    "limit": "Normalization, not fabricated employment count. Rounded ADP descriptive change.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-employment-low",
+    "title": "Less-exposed young-worker employment",
+    "value": 110.00000000000001,
+    "unit": "index (own November 2022 = 100)",
+    "inputIds": [
+      "obs-canaries-low"
+    ],
+    "formula": "100 × (1 + reported percentage change/100)",
+    "limit": "Each group has its own denominator. Not a randomized comparison.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  },
+  {
+    "id": "ex-employment-gap",
+    "title": "Shortfall relative to keeping pace",
+    "value": 19.090909090909093,
+    "unit": "percent relative shortfall",
+    "inputIds": [
+      "obs-canaries-high",
+      "obs-canaries-low"
+    ],
+    "formula": "100 × [1 − (1 − 0.11)/(1 + 0.10)]",
+    "limit": "About 19% from rounded inputs; not unemployment, a 21% relative gap, or a causal AI effect.",
+    "kind": "derived_from_named_source_inputs",
+    "reviewStatus": "staged"
+  }
+]

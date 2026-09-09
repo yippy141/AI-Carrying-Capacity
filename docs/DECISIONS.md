@@ -960,3 +960,39 @@ New strategic text/source uses stay staged with author review not recorded;
 existing release-review permissions remain pending. Synthetic tests may approve
 only temporary copies. No new whole-app freeze, admin/protection change, forecast
 activation, portfolio change or broader module is authorized by this amendment.
+
+## 2026-09-09: Implement the full-V1 Batch A foundations on an isolated branch
+
+The current target is recorded once in RELEASE_SCOPE’s full-V1 amendment and
+cross-referenced in PROJECT_STATE. The attached product contract supplies the
+execution scope; the historical Master Strategy v3 supplies intent only. PR #43
+was verified draft/open/unmerged at the exact expected head
+`b6177e5c3a91f931f43b85381eddae67f5723339`, with no intervening changes.
+`product/full-v1` was created in a separate worktree from that commit. Main and
+`release/first-reader-edition` are preserved; no PR/hosting/approval mutation.
+
+Use a minimal versioned adapter inside `research/strategic-futures/full-v1/v1`
+for source uses, observations, actors, cases, assumptions and relationships.
+Crosswalk actual existing IDs; a contextual profile link never recodes a new
+application. The accepted eight coupling dispositions remain in METHOD_PROFILES;
+the specified standalone scenario ledger is absent and is not reconstructed.
+The separately labelled future-construction amendment supports these explicit
+feasibility paths without promoting empirical edge evidence or adding a method
+manifesto.
+
+Use SI workload resource ceilings and independent achieved-validation conditions;
+keep the disclosed H800 training account separate from H100 serving sensitivities.
+Use finished-magnet mass, qualified flow, reserved inventory and integrated
+robot delivery/operation accounting; no oxide conversion or cost-to-revenue
+inference. Three-valued requirements support alternative and joint routes.
+Independent access, ownership, deployment, fiscal/procurement, coordination and
+shock inputs replace the old political bundle in the new foundation, while the
+old prototype remains unchanged for Batch B integration. A finite agenda is
+allocated once; its units are stipulated, not calibrated fiscal coefficients.
+
+Original evidence, interventions, uncertain response, derived constraints and
+outcomes remain distinguishable in every trace. New presets and dates are
+proposals, not forecasts or owner adoption. Mechanical checks, AI-assisted
+retrieval and three actual read-only research lanes create no human review.
+The new loader defaults to publication refusal; current UI and production
+safeguards are retained. No new dependency, backend or public surface is needed.

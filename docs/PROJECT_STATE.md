@@ -1,6 +1,6 @@
 # Project State
 
-Updated 2026-09-06 · restored strategic-futures prototype · no publication authorized
+Updated 2026-09-09 · full-V1 Batch A foundations · no publication authorized
 
 Frontier Is Not Fate asks **when an advanced-AI lead becomes durable national
 and strategic power, who can challenge it, and whether people benefit**. The
@@ -15,6 +15,14 @@ proposed futures. The initial US-coalition lead, timescale ordering and longer
 feedback chains are scenario stipulations. No probability, national score,
 ordinal-to-growth conversion, forecast activation or owner assent is recorded.
 Keep access, conversion, adaptation, distribution and realized outcomes distinct.
+
+## Full-V1 Batch A checkpoint — 9 September 2026
+
+Current target: [RELEASE_SCOPE’s full-V1 amendment](RELEASE_SCOPE.md#current-development-target--full-v1-9-september-2026). Batch A implements research/data and executable mechanism foundations; the connected full product remains Batch B. Verified PR #43 head exactly matches `b6177e5c3a91f931f43b85381eddae67f5723339`. All new work is isolated on `product/full-v1`; inherited prototype and original branch are preserved.
+
+Read `reports/full-v1/CONTINUATION.md`, `RESEARCH_SYNTHESIS.md`, `EXPLAIN_IT_BACK.md` and `SOURCE_CHECKS.md` in the reports directory. New records live in `research/strategic-futures/full-v1/v1`; `lib/fullV1*.ts` implements the workbenches, typed record adapter and three-valued feasibility traces. Existing app routes still run the inherited prototype. No source/coding/translation/scenario/author approval or forecast activation was made.
+
+The remaining sections preserve the earlier prototype state and history; where their product or same-PR scope conflicts, the current RELEASE_SCOPE amendment controls.
 
 ## Authority and verified dependency
 

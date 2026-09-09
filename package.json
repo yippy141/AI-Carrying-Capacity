@@ -15,7 +15,9 @@
     "check:reader": "node --experimental-strip-types scripts/check_reader_publication.ts",
     "check:rendered": "node --experimental-strip-types scripts/check_reader_publication.ts --rendered",
     "test:browser": "playwright test",
-    "test:history": "python3 -m unittest scripts/test_historical_reader_snapshot.py"
+    "test:history": "python3 -m unittest scripts/test_historical_reader_snapshot.py",
+    "build:full-v1": "node --experimental-strip-types scripts/build_full_v1_examples.ts",
+    "check:full-v1": "python3 scripts/validate_full_v1.py && node --experimental-strip-types scripts/build_full_v1_examples.ts --check"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

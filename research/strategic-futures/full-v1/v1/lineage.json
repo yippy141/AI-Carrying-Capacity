@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "full-v1-lineage-1",
+  "status": "staged",
+  "profileStore": "data/profiles/stage_profiles.csv",
+  "sourceStores": [
+    "data/sources/source_register.csv",
+    "research/reader-edition/sources.csv",
+    "research/strategic-futures/prototype.json",
+    "research/fusion-evidence/source_inventory_v1.csv"
+  ],
+  "acceptedCouplingAuthority": "docs/METHOD_PROFILES.md#typed-coupling-graph",
+  "acceptedEdgeCount": 8,
+  "acceptedEdges": [
+    {
+      "source": "electricity_supply",
+      "target": "compute_stock",
+      "disposition": "observed with interconnection/commissioning boundary"
+    },
+    {
+      "source": "compute_stock",
+      "target": "frontier_capability",
+      "disposition": "observed association; algorithms/data/talent/utilization boundary"
+    },
+    {
+      "source": "frontier_capability",
+      "target": "software_process",
+      "disposition": "bounded observations; magnitude contested"
+    },
+    {
+      "source": "frontier_capability",
+      "target": "research_process",
+      "disposition": "observed cases; magnitude unknown"
+    },
+    {
+      "source": "software_process",
+      "target": "robotics_technology",
+      "disposition": "partly observed; pace hypothesis"
+    },
+    {
+      "source": "robotics_technology",
+      "target": "manufacturing_process",
+      "disposition": "early observed; magnitude unknown"
+    },
+    {
+      "source": "manufacturing_scale_and_learning",
+      "target": "energy_equipment_cost",
+      "disposition": "historical analogy"
+    },
+    {
+      "source": "advanced_manufacturing_capability",
+      "target": "domestic_compute_hardware",
+      "disposition": "hypothesis; observed export-control constraints"
+    }
+  ],
+  "missingCanonicalFiles": [
+    "data/scenarios/assumption_ledger.csv"
+  ],
+  "missingExplanation": "Schemas/dispositions exist in METHOD_PROFILES; these standalone populated files were not found. Do not present this adapter as a recovered historical ledger.",
+  "externalScenarioCrosswalk": [
+    {
+      "anchorId": "ai2027",
+      "sourceId": "sf-ai2027",
+      "workId": "rw-017",
+      "role": "forecast-bearing scenario",
+      "vintage": "2025-04-03; visible 2025-11-22 timing clarification; rechecked 2026-09-09"
+    },
+    {
+      "anchorId": "ai2040_plan_a",
+      "sourceId": "sf-ai2040",
+      "workId": "rw-018",
+      "role": "normative proposal with conditional predictions",
+      "vintage": "Publication day missing; 2026-09-06 historical fingerprint preserved; rechecked 2026-09-09"
+    },
+    {
+      "anchorId": "ai_normal_technology",
+      "sourceId": "sf-normal",
+      "workId": "rw-020",
+      "role": "interpretive/predictive account",
+      "vintage": "2025-04-15; rechecked 2026-09-09"
+    },
+    {
+      "anchorId": "finf_baseline",
+      "sourceId": null,
+      "workId": null,
+      "role": "accepted project anchor, no new author adoption",
+      "vintage": "METHOD_PROFILES 2026-08-29; historical status preserved"
+    }
+  ],
+  "premiseDimensions": "Accepted cap of six shared dimensions and definitions remain in METHOD_PROFILES. New fine-grained project feasibility prerequisites are a separate scenario construction, not a rewritten external ledger.",
+  "conceptualLineage": "Reuse docs/INTELLECTUAL_LINEAGE.md and data/literature/related_work.csv. No new general-readiness theory or standalone method is claimed.",
+  "scenarioRuntime": "Full-V1 staged feasibility records extend the separately labelled strategic scenario construction; they do not promote accepted edge evidence or compose empirical causal coefficients.",
+  "couplingStorage": "Accepted eight dispositions are in METHOD_PROFILES; no populated separate coupling register was located."
+}

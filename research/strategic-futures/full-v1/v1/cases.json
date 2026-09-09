@@ -1,0 +1,192 @@
+[
+  {
+    "id": "case-compute",
+    "title": "A released model needs an operating system around it",
+    "question": "For DeepSeek V3’s 2024–25 disclosed workload and Google’s 2025 kernel result, which constraints separate weight access, effective service and a repeatable research advantage?",
+    "actorIds": [
+      "deepseek",
+      "nvidia",
+      "google",
+      "third-country-buyers",
+      "asml",
+      "zeiss"
+    ],
+    "profileIds": [],
+    "observationIds": [
+      "obs-v3-tokens",
+      "obs-v3-pretrain",
+      "obs-v3-gpus",
+      "obs-v3-parameters",
+      "obs-h100-memory",
+      "obs-h100-fp8",
+      "obs-alpha-kernel",
+      "obs-alpha-total",
+      "obs-asml-optics"
+    ],
+    "answer": "Model release opens one route to capability; residency, compatible execution and validation decide whether a particular user can exploit it. Software adaptation can move the bottleneck without eliminating it.",
+    "rival": "Efficient shared serving or smaller task-specific models may make full-model local residency irrelevant. Conversely, bounded code optimizations may plateau and fail to compound.",
+    "mechanism": "A lab changes precision, architecture and scheduling to exchange scarce hardware time for experiments. Fresh problems, trusted evaluation and reinvestment determine whether savings repeat. Released techniques also help competitors; infrastructure aggregation can retain rents even as weights diffuse. Domestic innovation is an alternative to imported access, and third-country providers can bargain or substitute. ASML’s disclosed Zeiss optics dependency makes third-country supplier capacity and coalition choices concrete; geography alone does not determine compliance.",
+    "outcome": "Sustain a defined research workload or verified service during input/provider disruption; protect a research option without declaring national dominance.",
+    "interaction": "Compare eight and sixteen H100 SXM nominal residency; vary traffic and efficiency separately; cut local access while leaving hosted access; test repeatability and substitute availability.",
+    "signpost": "Independent accuracy- and service-level-matched cross-platform execution and repeated fresh-problem improvements would change the answer.",
+    "unresolved": [
+      "Measured end-to-end decode traffic, latency, quality and cost for a matched current workload are missing.",
+      "A repeated research return and exclusive lead are scenario responses, not derived from kernel gains."
+    ],
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "analysisDate": "2026-09-09",
+    "analysisType": "original AI-assisted mechanism interpretation; Jinhua adoption pending",
+    "sourceIds": [
+      "v1-src-v3",
+      "v1-src-h100",
+      "v1-src-h100-wp",
+      "v1-src-alpha",
+      "v1-src-metr-rd",
+      "v1-src-v3-zh",
+      "v1-src-ascend",
+      "v1-src-asml"
+    ]
+  },
+  {
+    "id": "case-embodied",
+    "title": "Scale, magnets and useful machines",
+    "question": "For Chinese and US industrial-robot operators in 2024, and a stipulated annual actuator-demand case, when does material supply determine qualified robot delivery rather than integration?",
+    "actorIds": [
+      "china-manufacturers",
+      "us-manufacturers",
+      "china-suppliers",
+      "third-country-buyers"
+    ],
+    "profileIds": [
+      "sp-0008",
+      "sp-0009",
+      "sp-0011",
+      "sp-0012",
+      "sp-0013"
+    ],
+    "observationIds": [
+      "obs-china-manufacturers-flow",
+      "obs-us-manufacturers-flow",
+      "obs-china-manufacturers-stock",
+      "obs-us-manufacturers-stock",
+      "obs-re-magnets"
+    ],
+    "answer": "China has much larger installation flow and operational stock. A supply concentration can create an interruption option, but useful machine delivery still requires qualified grade, assembly, integration, demand and operating reliability.",
+    "rival": "At modest new deployment volumes, task reliability, customer demand and integration may dominate magnets. Thrifting and different form factors can change the material requirement.",
+    "mechanism": "Qualification makes supply expansion a coordination problem: buyers want tested material before committing orders while suppliers need demand to finance scale. Restrictions can accelerate inventory accumulation, alternative certification and substitution. More raw capacity then produces little additional service if integration stays fixed. Coalition control must account for suppliers’ lost sales and adopters’ adjustment options.",
+    "outcome": "Maintain annual qualified robotic delivery and useful operating hours through an input interruption; separately assess an option to restrict specified qualified supply.",
+    "interaction": "Show installation flow and stock separately; add magnets under fixed integration, then expand integration. Switch to a lower-magnet form factor only as a separately stipulated task-validated alternative.",
+    "signpost": "Same-specification substitute shipments and sustained uptime with lower magnet intensity weaken a permanent-bottleneck claim.",
+    "unresolved": [
+      "Robot task/form factor and magnet mass per actuator are unmeasured here; the model exposes scenarios.",
+      "No matched China preliminary 2025 count was retrieved; do not fill it with the IFR estimate."
+    ],
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "analysisDate": "2026-09-09",
+    "analysisType": "original AI-assisted mechanism interpretation; Jinhua adoption pending",
+    "sourceIds": [
+      "v1-src-ifr",
+      "v1-src-ifr-density",
+      "v1-src-ifr-2025",
+      "v1-src-iea-re",
+      "v1-src-mofcom70"
+    ]
+  },
+  {
+    "id": "case-science",
+    "title": "A control result and an accepted physical route",
+    "question": "Across TCV’s 2022 controller, EAST’s 2025 pulse, DONES’s design targets and CFS’s checked milestones, which prerequisites turn useful scientific results into an accepted component route or dependable electricity?",
+    "actorIds": [
+      "tcv",
+      "east",
+      "dones",
+      "cfs"
+    ],
+    "profileIds": [
+      "sp-0015",
+      "sp-0018",
+      "sp-0020",
+      "sp-0021",
+      "sp-0024",
+      "sp-0028",
+      "sp-0029",
+      "sp-0031"
+    ],
+    "observationIds": [
+      "obs-tcv-frequency",
+      "obs-tcv-budget",
+      "obs-east-pulse",
+      "obs-dones-dose",
+      "obs-dones-volume",
+      "obs-dones-exposure",
+      "obs-cfs-plasma"
+    ],
+    "answer": "The named control result is real and bounded; pulse length, design-dose targets and company milestones address different prerequisites. They do not jointly establish a plant-delivery date.",
+    "rival": "Design changes, high-field components and accepted alternative assurance can alter the qualification route. No specific facility should become an unavoidable gate for every design.",
+    "mechanism": "Faster analysis can improve use of scarce experimental slots, increasing demand for facilities and examination capacity. A successful component redesign may remove one constraint and expose heat, fuel, maintenance or acceptance requirements. This can shift bargaining importance toward operators and qualification partners even when algorithms are shared. Alternative control and assurance routes must be represented explicitly.",
+    "outcome": "Secure an accepted component/design route and qualification evidence. Dependable electricity remains a separate conjunctive service outcome.",
+    "interaction": "Test a controller against its execution budget; vary achieved availability for a stipulated exposure requirement; accept an alternative assurance route while irradiation evidence remains unknown. Observe that electricity can remain indeterminate.",
+    "signpost": "An accepted integrated programme with applicable materials, fuel/heat systems and repeated operation would strengthen a service inference.",
+    "unresolved": [
+      "Applicability and acceptance of an alternative materials assurance route require specialist/authority evidence.",
+      "Calendar exposure arithmetic excludes construction, specimen preparation, examination and acceptance; no plant date is calculated."
+    ],
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "analysisDate": "2026-09-09",
+    "analysisType": "original AI-assisted mechanism interpretation; Jinhua adoption pending",
+    "sourceIds": [
+      "v1-src-tcv",
+      "v1-src-east",
+      "v1-src-dones",
+      "v1-src-cfs"
+    ]
+  },
+  {
+    "id": "case-political",
+    "title": "Learning after entry, opportunity before entry",
+    "question": "How can the support-agent learning result in 2020–21 coexist with US young-worker employment divergence through June 2026, and what do US/Chinese public buyers actually need to deliver useful services?",
+    "actorIds": [
+      "support-workers",
+      "us-young-workers",
+      "gsa",
+      "china-agencies",
+      "third-country-buyers"
+    ],
+    "profileIds": [
+      "sp-0004",
+      "sp-0005"
+    ],
+    "observationIds": [
+      "obs-qje-output",
+      "obs-canaries-high",
+      "obs-canaries-low",
+      "obs-gsa-use",
+      "obs-gsa-share"
+    ],
+    "answer": "Productivity conditional on having a job can rise while vacancies shrink. Shared procurement can widen access while the binding task shifts to local data, checking and operating capability. Current policy texts establish intentions and routes, not comparative citizen outcomes.",
+    "rival": "Education disruption, occupation composition and weak hiring may explain much of the young-worker divergence. Lower prices and expanding demand may sustain hiring despite labor savings.",
+    "mechanism": "Retained staff can learn from an assistant while firms absorb savings through fewer new hires. A thinner entry cohort may later weaken experienced-staff supply, a hypothesis requiring longitudinal validation. Training redesign or expanding demand can preserve entry. Ownership, prices, wages, tax collection and service delivery are distinct channels; concentrated ownership can coexist with consumer benefits. Backlash may interrupt subsequent deployment unless adjustment works. Both US pooling and Chinese guidance permitting competitive enterprise provision defeat a state-versus-market switch.",
+    "outcome": "Maintain affordable verified public service and an entry-to-experience route. Keep household distribution, fiscal gain and coercive concessions independently unresolved.",
+    "interaction": "Normalize employment groups separately and inspect the denominator; toggle demand or funded training response; compare pooling policy with actual service requirements; let an agreement fail verification.",
+    "signpost": "Firm-linked rollout, hires, separations, demand and quality with prior trends; citizen completion/correction rates and total operating cost after procurement.",
+    "unresolved": [
+      "The employment divergence is descriptive and not a causal AI estimate.",
+      "Comparable public-service outcomes, price/wage pass-through and net tax capture remain missing."
+    ],
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "analysisDate": "2026-09-09",
+    "analysisType": "original AI-assisted mechanism interpretation; Jinhua adoption pending",
+    "sourceIds": [
+      "v1-src-qje",
+      "v1-src-canaries",
+      "v1-src-cac",
+      "v1-src-us-plan",
+      "v1-src-gsa",
+      "v1-src-gsa-use"
+    ]
+  }
+]

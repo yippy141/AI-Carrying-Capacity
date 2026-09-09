@@ -112,3 +112,30 @@ screenshots and an explainable author note, on this same draft PR. The owner
 judges product direction next; passing engineering checks is not product assent.
 The repository/artifacts remain public; preview protection is unchanged. No merge,
 production publication, portfolio modification or unrelated module.
+
+## Current development target — full V1, 9 September 2026
+
+The owner’s current instruction authorizes the full private V1 described in
+[the supplied product contract](full-v1/PRODUCT_CONTRACT.md), in two batches.
+This supersedes the prototype’s product scope and same-PR stop instruction above;
+it does not supersede METHOD_PROFILES or approve research/scenario conclusions.
+
+Batch A delivers the four-pathway synthesis, versioned evidence/case/actor
+records, two bounded workbenches, explicit intermediate feasibility reasoning,
+worked examples and separate real/scenario design fixtures. Up to three actual
+read-only research lanes support one writer. Start from inspected PR #43 head
+`b6177e5c3a91f931f43b85381eddae67f5723339` in isolated `product/full-v1`.
+Keep main, the original release branch and all local work intact.
+
+Batch B connects Explore, Compare, Pathways, Futures and Evidence/Guided Reading
+using these foundations and the existing sixteen-sector draft navigation.
+It receives the exact context in `reports/full-v1/CONTINUATION.md` and
+`docs/full-v1/BATCH_B_LAUNCH.md`; Batch A does not implement or claim that UI.
+No single national score, S/C aggregation, fabricated calibration, resurrected
+Spectrum, raw-coding rewrite or approval mutation is permitted. New records
+remain staged; historical source-use and production restrictions survive.
+
+Stop this batch after coherent local commits and the Batch A handoff. No push,
+new PR, merge, publication, hosting change, portfolio edit or external message
+is part of Batch A. A later replacement PR can contain the inherited prototype
+and full V1 only in its separately authorized batch.
