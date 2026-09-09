@@ -9,7 +9,7 @@ Status: Batch A research/data and executable foundations delivered; connected fu
 - Verified PR #43: draft/open/unmerged; head `b6177e5c3a91f931f43b85381eddae67f5723339`, exactly the requested starting head. No subsequent baseline changes existed.
 - Preserved original release branch: `release/first-reader-edition` at that same head.
 - Preserved local main: `5dcf523e250b1989a92c034d8f4e40706df94051`.
-- Implementation commit: recorded in the final handoff checkpoint after committing the tested foundation. The handoff-only commit follows it; use `git log -2 --oneline` to inspect both. No push or partial PR.
+- Implementation commit: `ccec9099bc6adc31d70f2d0004a6e6f93b1e3e1f` (`Build Batch A research and executable full-V1 foundations`). All data/model paths and tests above are in that commit. The following handoff-only commit records this exact pointer; use `git log -2 --oneline` to inspect both. No push or partial PR.
 
 ## Read these first
 
@@ -72,3 +72,5 @@ At Batch B’s separately authorized endpoint, one replacement draft PR against 
 5. Select measurable benefit/entry/public-service outcomes. Canaries is descriptive, QJE does not identify hiring, policy texts do not establish delivery, and net fiscal/welfare/coercion outcomes remain unresolved.
 
 These are not reasons to restart a general literature review or hold all interface work for source-promotion paperwork. Continue independent work when one source is inaccessible. Preserve missingness and actual review status. Do not invent author understanding, specialist approval, outside feedback or probabilities.
+
+Final preservation check: PR #43 remained draft/open/unmerged at the expected head after implementation. The isolated worktree was clean after the implementation commit. Main and the original release branch pointers remained at the values recorded above.
