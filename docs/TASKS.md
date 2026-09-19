@@ -1,5 +1,26 @@
 # Tasks
 
+## Active delivery — model-led V1 Task 1, 19 September 2026
+
+Execution amendment: `EXEC-2026-09-19` in DECISIONS; no method-authority change.
+
+- [x] Inspect main, draft PR #43 and all local worktrees; preserve unpushed Batch A and uncommitted old worktree files.
+- [x] Continue Batch A ancestry in isolated `codex/conversion-v1`; leave main and PR #43 unchanged.
+- [x] Two actual read-only research lanes; primary-source workload and historical trajectory contracts.
+- [x] Shared multi-actor dynamic kernel: orders, physical build floors, engineering qualification, retirement, usable operation, finite investment/power/labor/supplier allocations.
+- [x] Distinct compute, industrial operation and materials-campaign outcomes; scoped access/substitution, fixed/priority/responsive allocation rules.
+- [x] Versioned source/parameter/assumption records; genuine METR import, separate future paths and unavailable AFM historical replication recorded.
+- [x] Reproducible scenario/parameter/structural grid with explicit right censoring and failed-run preservation.
+- [x] Connected root/model chart, actor/pathway selection, baseline/change, resource history, provenance and export/restore.
+- [x] Numerical critic and one correction verification; all three reported P1 issues fixed.
+- [x] Complete browser/publication/history validation; save local commit and exact continuation checkpoint (see VALIDATION/CONTINUATION).
+- [ ] Next empirical work: matched production serving transfer, matched industrial qualification logs, irradiation access/acceptance protocol. No national calibration currently established.
+- [ ] Task 1 extension: independently modeled access/weight-transfer/adaptation routes and empirically identified scientific acceptance remain unresolved; current held-fixed assumptions are documented.
+- [ ] Task 2: complete five-mode navigation, broad landscape, model-derived guided paper, richer geographic context and full-product review on this branch.
+- [ ] Optional AFM follow-on: obtain the archived August engine, or label a pinned current-code evaluation as new; never claim older preset reproduction from its name alone.
+- [ ] Coupled frontier feedback, successor-training dynamics and benefit-transmission models remain unimplemented; no UI implies they run.
+
+
 ## Current batch — restored strategic direction, 6 September 2026
 
 - [x] Verify existing draft PR #43 and local/remote head e0eb839; preserve branch work.

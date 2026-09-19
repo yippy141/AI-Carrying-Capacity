@@ -1,0 +1,362 @@
+{
+  "comparison": "Baseline timestep convergence; scenario discretization, not empirical uncertainty",
+  "runs": [
+    {
+      "dt": 0.25,
+      "summary": {
+        "us-project": {
+          "final_output": {
+            "compute": 1837674.5777240063,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 518272.0341110242,
+            "industry": 2120216.4857881563,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.0,
+              "confirmed_year": 2032.0,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2029.0,
+              "confirmed_year": 2030.0,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 64.80000000000001,
+              "pathway_engineer_years": 65.48019525022598,
+              "pathway_operating_MWh": 27651.301518254746,
+              "confirmation_year": 2032.0
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 24.0,
+              "pathway_engineer_years": 56.0,
+              "pathway_operating_MWh": 19208.717053498323,
+              "confirmation_year": 2030.0
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.19999999999965,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 130.3067350673702,
+            "industry": 38.16817493266751,
+            "science": 0.0
+          }
+        },
+        "cn-project": {
+          "final_output": {
+            "compute": 1814783.0830080935,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 492383.60314231314,
+            "industry": 2120216.4857881563,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.25,
+              "confirmed_year": 2032.25,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2029.0,
+              "confirmed_year": 2030.0,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 67.50000000000001,
+              "pathway_engineer_years": 67.59784230904951,
+              "pathway_operating_MWh": 25996.66692095283,
+              "confirmation_year": 2032.25
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 24.0,
+              "pathway_engineer_years": 56.0,
+              "pathway_operating_MWh": 19208.717053498323,
+              "confirmation_year": 2030.0
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.19999999999965,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 123.79772687568551,
+            "industry": 38.16817493266751,
+            "science": 0.0
+          }
+        }
+      }
+    },
+    {
+      "dt": 0.125,
+      "summary": {
+        "us-project": {
+          "final_output": {
+            "compute": 1837331.2117413562,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 514764.3030201715,
+            "industry": 2151230.4225720894,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.0,
+              "confirmed_year": 2032.0,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2029.0,
+              "confirmed_year": 2030.0,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 64.80000000000001,
+              "pathway_engineer_years": 65.10514785428008,
+              "pathway_operating_MWh": 27209.687901045807,
+              "confirmation_year": 2032.0
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 24.0,
+              "pathway_engineer_years": 56.0,
+              "pathway_operating_MWh": 20163.04925489148,
+              "confirmation_year": 2030.0
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.20000000000095,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 129.42480249941414,
+            "industry": 39.244721818644734,
+            "science": 0.0
+          }
+        },
+        "cn-project": {
+          "final_output": {
+            "compute": 1814611.4000167674,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 488875.87205146026,
+            "industry": 2151230.4225720894,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.375,
+              "confirmed_year": 2032.375,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2029.0,
+              "confirmed_year": 2030.0,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 68.85000000000002,
+              "pathway_engineer_years": 68.25854453507235,
+              "pathway_operating_MWh": 26526.0278775981,
+              "confirmation_year": 2032.375
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 24.0,
+              "pathway_engineer_years": 56.0,
+              "pathway_operating_MWh": 20163.04925489148,
+              "confirmation_year": 2030.0
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.20000000000095,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 122.91579430772948,
+            "industry": 39.244721818644734,
+            "science": 0.0
+          }
+        }
+      }
+    },
+    {
+      "dt": 0.0625,
+      "summary": {
+        "us-project": {
+          "final_output": {
+            "compute": 1837160.813952162,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 513003.8109971017,
+            "industry": 2162425.4479050715,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.0,
+              "confirmed_year": 2032.0,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2028.8125,
+              "confirmed_year": 2029.8125,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 64.80000000000001,
+              "pathway_engineer_years": 64.9187388110071,
+              "pathway_operating_MWh": 26988.046837281618,
+              "confirmation_year": 2032.0
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 22.875,
+              "pathway_engineer_years": 53.375,
+              "pathway_operating_MWh": 18822.269475171244,
+              "confirmation_year": 2029.8125
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.2000000000047,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 128.98217015087957,
+            "industry": 39.70331643486349,
+            "science": 0.0
+          }
+        },
+        "cn-project": {
+          "final_output": {
+            "compute": 1814526.201122171,
+            "industry": 192000.0,
+            "science": 0.0
+          },
+          "cumulative": {
+            "compute": 487115.3800283904,
+            "industry": 2162425.4479050715,
+            "science": 3.0
+          },
+          "milestones": {
+            "compute": {
+              "status": "reached",
+              "start_year": 2031.4375,
+              "confirmed_year": 2032.4375,
+              "threshold": 1000000,
+              "sustain_years": 1
+            },
+            "industry": {
+              "status": "reached",
+              "start_year": 2028.8125,
+              "confirmed_year": 2029.8125,
+              "threshold": 100000,
+              "sustain_years": 1
+            },
+            "science": {
+              "status": "right-censored",
+              "start_year": null,
+              "confirmed_year": null,
+              "threshold": 1,
+              "sustain_years": 0
+            }
+          },
+          "resources_to_milestone": {
+            "compute": {
+              "pathway_investment_and_service_million_2026_usd": 69.52500000000002,
+              "pathway_engineer_years": 68.58438724969079,
+              "pathway_operating_MWh": 26789.53897295918,
+              "confirmation_year": 2032.4375
+            },
+            "industry": {
+              "pathway_investment_and_service_million_2026_usd": 22.875,
+              "pathway_engineer_years": 53.375,
+              "pathway_operating_MWh": 18822.269475171244,
+              "confirmation_year": 2029.8125
+            },
+            "science": null
+          },
+          "spend_million_usd": 275.2000000000047,
+          "exposure_fpy": 3.0,
+          "retired": {
+            "compute": 122.47316195919485,
+            "industry": 39.70331643486349,
+            "science": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -112,3 +112,23 @@ moves above the trajectory on mobile, remains sticky beside it on desktop, and
 prints with its default premises. Controls are native keyboard-accessible selects;
 no forced animation or new decorative asset system. The four work figures keep
 their separate empirical/illustrative encodings at `/work`.
+
+## Model view extension — implemented 19 September 2026
+
+`/` and `/model` now use Operate/Read mode: the trajectory is the central object,
+with native pathway/actor controls, a right-hand scenario panel and a pinned
+comparison. This extends the existing visual system without a new brand or a
+whole-page identity exercise. The user specified the chart-led composition.
+Keep Newsreader, Inter, Plex, paper/ink, and country colors. Solid lines show
+selected scenario output, dashed lines show the pinned run; units and a reference
+target remain visible. These curves encode numerical scenario output, not measured
+national performance. The historical narrative remains at `/narrative`.
+
+On mobile, the concise opening and collapsed task definition bring the chart into
+the initial viewport. SVG label sizes compensate for the viewport scale; controls
+stack after the figure and scrollable data tables receive keyboard focus. Neutral
+resource bars separate the three technical allocations. Changed print keeps the
+current/pinned numerical comparison. Source details and full parameter records
+are adjacent views of the same run. Actual bounded review and correction records
+are in `reports/conversion-v1/UI_CORRECTION.md`; no visual variants, paid tooling
+or design-runtime CDN were introduced.

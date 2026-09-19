@@ -1,2 +1,1 @@
-import {StrategicStudy} from '@/components/futures/StrategicStudy';
-export default function Home(){return <StrategicStudy/>;}
+export {default} from './model/page';

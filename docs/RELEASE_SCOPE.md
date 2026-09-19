@@ -1,3 +1,7 @@
+Current execution: see EXEC-2026-09-19 in `DECISIONS.md` and the active
+Task 1 checkpoint in `PROJECT_STATE.md`. The contracts below remain history
+where that single owner-directed execution amendment changes product shape.
+
 # First reader edition — execution contract
 
 2026-09-06 · release candidate · publication not authorized

@@ -17,7 +17,11 @@
     "test:browser": "playwright test",
     "test:history": "python3 -m unittest scripts/test_historical_reader_snapshot.py",
     "build:full-v1": "node --experimental-strip-types scripts/build_full_v1_examples.ts",
-    "check:full-v1": "python3 scripts/validate_full_v1.py && node --experimental-strip-types scripts/build_full_v1_examples.ts --check"
+    "check:full-v1": "python3 scripts/validate_full_v1.py && node --experimental-strip-types scripts/build_full_v1_examples.ts --check",
+    "build:model": "python3 scripts/run_conversion.py",
+    "check:model": "python3 scripts/run_conversion.py --check",
+    "test:model": "python3 -m unittest scripts.conversion.test_engine -v",
+    "test:model-browser": "playwright test tests/conversion.spec.ts --config playwright.conversion.config.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

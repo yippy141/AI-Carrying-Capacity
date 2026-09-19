@@ -996,3 +996,42 @@ proposals, not forecasts or owner adoption. Mechanical checks, AI-assisted
 retrieval and three actual read-only research lanes create no human review.
 The new loader defaults to publication refusal; current UI and production
 safeguards are retained. No new dependency, backend or public surface is needed.
+
+## 2026-09-19: EXEC-2026-09-19 — model-led V1 execution amendment
+
+Owner request: carry out Task 1 of the supplied 18 September model-led package,
+using its model/product specification as proposed scope. This is the **single
+execution amendment** for this batch. It changes product execution, not the
+existing authority order or historical method. PROJECT_STATE records its active
+checkpoint. The attachment is a proposed implementation to test; its forecasts,
+parameters and suggested conclusions are not the owner's beliefs or approval.
+
+Verified starting points: main `5dcf523e250b1989a92c034d8f4e40706df94051`, draft/open
+PR #43 `b6177e5c3a91f931f43b85381eddae67f5723339`, and clean, unpushed local
+`product/full-v1` at `fb67b41` (including implementation `ccec909`). Preserve all
+three. Continue the complete Batch A ancestry in isolated `codex/conversion-v1`.
+The old product-reset worktree has an uncommitted `next-env.d.ts`; do not touch it.
+Main's untracked `.worktrees/` and `test-results/` are also preserved.
+
+| Retained instruction/work | Changed execution under this amendment |
+| --- | --- |
+| METHOD_PROFILES, freshness, historical S/C codings, accepted couplings and review records | No recoding, ordinal-to-rate conversion, new authority hierarchy or national score. New cardinal parameters have units and separate model provenance. |
+| PR #43 engineering, evidence routes, bounded source uses, author/byline/publication gates | The essay and categorical rule graph become supporting history at `/narrative`; `/` and `/model` now use calculated trajectories. The rejected narrow essay strategy is not restored. |
+| 9 September full-V1 scope and substantive Batch A research/workbenches | Reuse its task boundaries and source lineage; independent calculators are not the computational center. A shared stock/pipeline/resource engine supplies all three pathways and policy cases. |
+| Broad national-capability question and four pathways | Three different technical outputs share actors, quarters, budgets, engineers, power and external supplier capacity. Political economy controls allocation/access/response; unmodeled welfare remains missing. |
+| Conditional future constructions and cautious evidence | Numeric throughput, capacity, resource differences and milestone dates are permitted when derived in comparable units. All new country portfolios and future transfer assumptions remain provisional, not observed country calibration. |
+| AFM/GATE as comparator mechanisms | Independently implement a one-way conditional extension. Import genuine METR historical data. Do not fabricate the requested AFM forecast, add duplicated upstream feedback, or claim coupled mode works. |
+| Local private review and publication controls | Commit coherent work locally. Do not push: this repository's known push-triggered hosting integration would create an external preview. Optional draft replacement PR is deferred; PR #43 remains unchanged, draft and unmerged. |
+
+Use one Python kernel, versioned JSON inputs/results and a typed frontend that
+renders saved outputs. No second TypeScript calculator. Three independently
+specified upstream paths plus a scenario grid expose parameter and structural
+sensitivity; no probability distributions are adopted. A matched workload
+benchmark anchors a compute reference; industrial hours and a selected materials
+campaign are scenario outcomes, not achieved national production or plant dates.
+
+Commission two actual read-only research lanes and one bounded numerical critic;
+one integration writer owns repository changes. Retain source/approval limitations
+and rejected candidate mappings. No paid services, monitoring, portfolio changes,
+external messages, merge, publication or hosting administration. Runtime provenance
+and substantive implementation limits are recorded in reports/conversion-v1.

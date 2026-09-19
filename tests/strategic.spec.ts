@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdirSync} from 'node:fs';
-const shots='reports/strategic-futures/screenshots';
+const shots='reports/conversion-v1/retained-narrative';
 test('strategic question, consequential assumptions and a legible pinned comparison',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+ await page.goto('/narrative');await page.evaluate(()=>document.fonts.ready);
  await expect(page.getByRole('heading',{level:1})).toHaveText('When does an AI lead become lasting power?');
  await expect(page.locator('.strategic-opening')).toContainText('US–China');
  await expect(page.getByTestId('strategic-result')).toContainText('protected research lead can compound');
@@ -36,7 +36,7 @@ test('strategic question, consequential assumptions and a legible pinned compari
  expect(errors).toEqual([]);
 });
 test('four proposed futures and interruption change topology, control and priorities',async({page},info)=>{
- await page.goto('/#explorer');
+ await page.goto('/narrative#explorer');
  for(const [name,expected] of [
   ['Capability spreads','benefit channel is stipulated'],
   ['Powerful systems, divided societies','gains remain concentrated'],
@@ -67,7 +67,7 @@ test('source types, shared paper, accessible mobile and no-JavaScript defaults',
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);
  }
- await page.goto('/');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();
+ await page.goto('/narrative');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();
  const links=await page.locator('main a[href^="/"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')!));
  for(const link of new Set(links)){const response=await request.get(link.split('#')[0]||'/');expect(response.ok(),link).toBe(true);}
  await page.goto('/paper');await page.emulateMedia({media:'print'});
@@ -76,7 +76,7 @@ test('source types, shared paper, accessible mobile and no-JavaScript defaults',
  if(info.project.name==='desktop')await page.pdf({path:'reports/strategic-futures/strategic-print.pdf',format:'A4',printBackground:true,tagged:true});
  await page.emulateMedia({media:'screen'});
  if(info.project.name==='mobile')expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
- const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();await staticPage.goto('http://127.0.0.1:3000/');
+ const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();await staticPage.goto('http://127.0.0.1:3000/narrative');
  await expect(staticPage.getByTestId('strategic-result')).toContainText('lead can compound');
  await expect(staticPage.locator('.future-trajectory')).toContainText('chosen starting premise');
  await expect(staticPage.locator('.static-future-note')).toContainText('without JavaScript');

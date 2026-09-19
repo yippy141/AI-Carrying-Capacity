@@ -1,6 +1,6 @@
 # Project State
 
-Updated 2026-09-09 · full-V1 Batch A foundations · no publication authorized
+Updated 2026-09-19 · model-led V1 Task 1 · no publication authorized
 
 Frontier Is Not Fate asks **when an advanced-AI lead becomes durable national
 and strategic power, who can challenge it, and whether people benefit**. The
@@ -15,6 +15,31 @@ proposed futures. The initial US-coalition lead, timescale ordering and longer
 feedback chains are scenario stipulations. No probability, national score,
 ordinal-to-growth conversion, forecast activation or owner assent is recorded.
 Keep access, conversion, adaptation, distribution and realized outcomes distinct.
+
+## Active execution — model-led Task 1
+
+The single amendment is `EXEC-2026-09-19` in [DECISIONS](DECISIONS.md#2026-09-19-exec-2026-09-19--model-led-v1-execution-amendment).
+It retains the method authorities and supersedes the earlier product-execution
+shape only. Main, PR #43 and both unpushed Batch A commits are preserved.
+Worktree: `/Users/jinhuayip/.codex/worktrees/conversion-v1/AI Carrying Capacty`;
+branch: `codex/conversion-v1`, based on `product/full-v1` at `fb67b41`.
+
+The computational center is `scripts/conversion/engine.py`, with versioned inputs
+in `research/strategic-futures/conversion-v1` and generated runs under
+`public/reader/conversion-v1`. `/` and `/model` share the connected chart view;
+`/narrative`, `/paper`, `/work` and the original evidence routes preserve the
+supporting research. Numeric model inputs are separate from immutable S/C records.
+
+Read `docs/CONVERSION_MODEL.md`, `reports/conversion-v1/RESULTS.md`,
+`AUTHOR_EXPLANATION.md`, `VALIDATION.md` and `CONTINUATION.md` for implementation,
+actual results, limits and exact commands. Default actor comparisons are
+empirical-informed reference-task scenarios, not calibrated national forecasts.
+New assumptions and exact uses remain staged. No author belief, human review,
+source approval, byline assent or publication authorization was manufactured.
+The model adds an artifact-bound exact-use check to the existing publication gate.
+
+The sections below preserve earlier implementation history; they are not a
+request to restore the prior flagship or stop at Batch A's independent tools.
 
 ## Full-V1 Batch A checkpoint — 9 September 2026
 

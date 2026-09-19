@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,cpSync,symlinkSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
@@ -58,6 +59,9 @@ test('temporary synthetic records exercise every refusal and full approved publi
     const approved={edition:'SYNTHETIC',authorCopyStatus:'approved',authorReviewer:'SYNTHETIC TEST REVIEWER — not a person',bylineAssent:'approved',outsideReaders:[],exactUseReview:'approved',publicationAuthorized:true};
     const write=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2));
     write(useFile,uses);write(reviewFile,approved);
+    const conversionFile=path.join(fixture,'research/strategic-futures/conversion-v1/use-review.json');
+    const conversionReview={model_version:'conversion-1.0.0',exactUseReview:'approved',reviewer:'SYNTHETIC TEST REVIEWER',artifact_digest:createHash('sha256').update(readFileSync(path.join(fixture,'public/reader/conversion-v1/catalog.json'))).digest('hex')};
+    write(conversionFile,conversionReview);
     const strategicFile=path.join(fixture,'research/strategic-futures/prototype.json');
     const strategic=JSON.parse(realStrategic);
     strategic.status='approved';strategic.humanReview='author_reviewed';
@@ -91,11 +95,16 @@ test('temporary synthetic records exercise every refusal and full approved publi
     // Replace personal prose only inside the temporary copy, never real assent.
     const copyFile=path.join(fixture,'lib/readerCopy.ts');
     writeFileSync(copyFile,readFileSync(copyFile,'utf8').replace(/(opening|motivation|interpretation|assistance|state): '[^'\n]*'/g,"$1: 'SYNTHETIC author test text'"));
+    write(conversionFile,{...conversionReview,exactUseReview:'pending'});
+    const unreviewedModel=invoke(fixture,[],{VERCEL_ENV:'production'});
+    assert.notEqual(unreviewedModel.status,0);assert.match(output(unreviewedModel),/Conversion model exact-use review pending/);
+    write(conversionFile,conversionReview);
     const valid=invoke(fixture,[],{VERCEL:'1',VERCEL_ENV:'production'});
     assert.equal(valid.status,0,output(valid));
     assert.match(output(valid),/Reader publication gate passed/);
     const html=readFileSync(path.join(fixture,'.next/server/app/index.html'),'utf8');
-    assert.match(html,/SYNTHETIC future opening/);
+    assert.match(html,/data-conversion-model/);
+    assert.match(readFileSync(path.join(fixture,'.next/server/app/narrative.html'),'utf8'),/SYNTHETIC future opening/);
     const workHtml=readFileSync(path.join(fixture,'.next/server/app/work.html'),'utf8');
     assert.match(workHtml,/SYNTHETIC fixture finding/);
     assert.doesNotMatch(html,/data-author-status="pending"|data-use-status="staged"/);

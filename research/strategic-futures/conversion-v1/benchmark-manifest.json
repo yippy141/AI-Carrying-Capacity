@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/systems/DGX-H100_H100-SXM-80GBx8_TRT.json",
+    "sha256": "690d327606574f9af723c3dc37b2d424016d0b6be31d1e40b4d94f75049b0a09"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/measurements/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/DGX-H100_H100-SXM-80GBx8_TRT_Server.json",
+    "sha256": "4c9edbc81afb8b8d22ec75ff0ad413b478f233fb2ecca5d0563287a0321f845b"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/measurements/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/README.md",
+    "sha256": "8a2b57ddc0d724a5c08892aa56938e8c5c604baf796bcd343e73887061e50ec4"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/measurements/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/user.conf",
+    "sha256": "54c69fdc2f2e9fdaf9f7da248fce45bf8c5b7593a8bae376c42164ee45c7d23d"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/accuracy/accuracy.txt",
+    "sha256": "78953990acbe64e437b220e89fd4da8eb44406f4803a3051fa7acb0d3060ae74"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+    "sha256": "a3f75e33a2058509f4c7bdb32a0524960d8d484194a9dcf5e87609e766ba6e34"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/configs/llama2-70b/Server/__init__.py",
+    "sha256": "344b6471cd8458183356c095d22d50f3493c384972bbd62abf3d31c53d81b1ff"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/code/llama2-70b/tensorrt/README.md",
+    "sha256": "13f4e62ed79adf0d3cd8f7e84f5ce8d45ad22bf2caeff0af6c6b1c76d2459e4b"
+  }
+]

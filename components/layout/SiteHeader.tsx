@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const navItems = [
-  { href: "/", label: "Study" },
-  { href: "/paper", label: "Paper" },
+  { href: "/", label: "Model" },
+  { href: "/narrative", label: "Earlier narrative" },
   { href: "/assumptions", label: "Assumptions" },
   { href: "/work", label: "Work evidence" },
   { href: "/methods", label: "Methods" },
@@ -34,7 +34,7 @@ export function SiteHeader() {
             </ul>
           </nav>
           <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">
-            Futures draft
+            Research draft
           </span>
         </div>
       </div>

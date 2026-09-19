@@ -1,0 +1,97 @@
+{
+  "id": "external-measurement:metr-th11-20260919",
+  "source_project": "METR",
+  "model_version": "METR-Horizon-v1.1",
+  "source_commit": "799cc9c4b4483a93fc3445623a49ea1bd74fdeb2",
+  "source_commit_role": "task-suite version; not model code",
+  "source_sha256": "aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9",
+  "source_url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+  "retrieved_at": "2026-09-19",
+  "preset": null,
+  "anchor_mode": null,
+  "namespace": "external-measurement",
+  "metric": "task_horizon_minutes",
+  "unit": "human-task minutes at 50% success",
+  "interpolation": "none",
+  "extrapolation": "forbidden",
+  "joint_run_id": null,
+  "points": [
+    {
+      "year": 2024.467213114754,
+      "value": 11.395377
+    },
+    {
+      "year": 2024.8060109289618,
+      "value": 20.522872
+    },
+    {
+      "year": 2025.1479452054793,
+      "value": 60.388937
+    },
+    {
+      "year": 2025.5972602739726,
+      "value": 203.012577
+    }
+  ],
+  "observations": [
+    {
+      "model_id": "claude_3_5_sonnet_20240620_inspect",
+      "date": "2024-06-20",
+      "value": 11.395377,
+      "ci_low": 5.489734,
+      "ci_high": 22.384214,
+      "scaffolds": [
+        "mtb/start_metr_task,metr_agents/react",
+        "ai_rd_fix_embedding/init_solver,use_tools,metr_agents/react",
+        "re_bench_common/init_solver,use_tools,metr_agents/react",
+        "metr_tasks_swaa/init_solver,generate",
+        "metr_agents/react"
+      ]
+    },
+    {
+      "model_id": "claude_3_5_sonnet_20241022_inspect",
+      "date": "2024-10-22",
+      "value": 20.522872,
+      "ci_low": 10.144026,
+      "ci_high": 40.82028,
+      "scaffolds": [
+        "mtb/start_metr_task,metr_agents/react",
+        "ai_rd_fix_embedding/init_solver,use_tools,metr_agents/react",
+        "re_bench_common/init_solver,use_tools,metr_agents/react",
+        "metr_tasks_swaa/init_solver,generate",
+        "metr_agents/react"
+      ]
+    },
+    {
+      "model_id": "claude_3_7_sonnet_inspect",
+      "date": "2025-02-24",
+      "value": 60.388937,
+      "ci_low": 33.006168,
+      "ci_high": 104.226017,
+      "scaffolds": [
+        "mtb/start_metr_task,metr_agents/react",
+        "ai_rd_fix_embedding/init_solver,use_tools,metr_agents/react",
+        "re_bench_common/init_solver,use_tools,metr_agents/react",
+        "metr_tasks_swaa/init_solver,generate",
+        "metr_agents/react"
+      ]
+    },
+    {
+      "model_id": "gpt_5_2025_08_07_inspect",
+      "date": "2025-08-07",
+      "value": 203.012577,
+      "ci_low": 112.641357,
+      "ci_high": 405.551565,
+      "scaffolds": [
+        "mtb/start_metr_task,triframe_inspect/triframe_agent",
+        "ai_rd_fix_embedding/init_solver,use_tools,triframe_inspect/triframe_agent",
+        "re_bench_common/init_solver,use_tools,triframe_inspect/triframe_agent",
+        "metr_tasks_swaa/init_solver,generate",
+        "triframe_inspect/triframe_agent"
+      ]
+    }
+  ],
+  "uncertainty": "Fitted historical measurements with marginal bounds; not joint trajectory samples",
+  "transformation": "Select four exact source records; decimal release year for plotting; no extrapolation or productivity mapping",
+  "author_adopted": false
+}

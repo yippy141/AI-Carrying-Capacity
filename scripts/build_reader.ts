@@ -11,6 +11,8 @@ function run(args: string[]) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 console.log(`Reader build target: ${mode}`);
+const model=spawnSync('python3',['scripts/run_conversion.py','--check'],{env,stdio:'inherit'});
+if(model.status!==0)process.exit(model.status??1);
 run(gate);
 run(['node_modules/next/dist/bin/next', 'build', '--webpack']);
 run([...gate, '--rendered']);

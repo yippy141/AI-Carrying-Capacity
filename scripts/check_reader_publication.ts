@@ -1,3 +1,4 @@
+import {loadConversion} from '../lib/conversion/data.ts';
 import {loadStrategic} from '../lib/strategicFutures.ts';
 import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
@@ -12,6 +13,7 @@ loadStagedProfiles();
 const strategic=loadStrategic(mode);
 const approval=loadPublicationReview();
 if (mode==='publication') requirePublicationReview(approval);
+loadConversion(mode);
 
 const roots=['app/layout.tsx',...READER_ROUTES.map(r=>`app${r==='/'?'':r}/page.tsx`)];
 const seen=new Set<string>();
@@ -51,10 +53,12 @@ if(process.argv.includes('--rendered')) {
   const found=[...html.matchAll(/data-claim-id="([^"]+)"/g)].map(m=>m[1]);
   if(found.some(id=>!edition.uses.some(u=>u.id===id)))throw new Error(`Unknown rendered use ${route}`);
   if(mode==='publication' && /data-strategic-status="staged"|data-strategic-review="staged"/.test(html))throw new Error(`Staged strategic use in ${route}`);
-  if(['/', '/paper','/assumptions'].includes(route)&&!html.includes('data-strategic-id="strategic-prototype-1"'))throw new Error(`Strategic prototype missing in ${route}`);
+  if(['/narrative', '/paper','/assumptions'].includes(route)&&!html.includes('data-strategic-id="strategic-prototype-1"'))throw new Error(`Strategic prototype missing in ${route}`);
   const strategicIds=[...html.matchAll(/data-strategic-source="([^"]+)"/g)].map(m=>m[1]);
   if(strategicIds.some(id=>!strategic.sources.some(s=>s.id===id)))throw new Error(`Unknown strategic source in ${route}`);
+  if(['/','/model'].includes(route)&&!html.includes('data-conversion-model="conversion-1.0.0"'))throw new Error(`Conversion model missing in ${route}`);
   if(mode==='publication' && html.includes('data-use-status="staged"'))throw new Error(`Staged public claim ${route}`);
+  if(mode==='publication' && html.includes('data-model-review="pending"'))throw new Error(`Pending conversion use in ${route}`);
   if(mode==='publication' && /data-author-status="pending"|review preview|Draft use · author review pending/.test(html))throw new Error(`Unapproved rendered state in ${route}`);
   if(['/work', '/work/paper','/evidence'].includes(route) && edition.uses.some(u=>!found.includes(u.id)))throw new Error(`Missing required figure use ${route}`);
  }

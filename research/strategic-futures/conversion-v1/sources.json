@@ -1,0 +1,45 @@
+{
+  "version": "sources-1.0.0",
+  "sources": [
+    {
+      "id": "assumptions",
+      "title": "Private V1 scenario assumptions",
+      "url": null,
+      "locator": "parameters.json",
+      "basis": "model-proposed assumption",
+      "review_status": "staged",
+      "verified": "2026-09-19",
+      "limitation": "No country calibration or author belief"
+    },
+    {
+      "id": "mlperf-v41",
+      "title": "MLPerf Inference v4.1 NVIDIA DGX H100 Llama2-70b-99 Server",
+      "url": "https://github.com/mlcommons/inference_results_v4.1/blob/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+      "locator": "Completed tokens per second 21605.79; Result is VALID; TTFT 2s, TPOT 0.2s thresholds",
+      "basis": "observed producer-submitted benchmark",
+      "review_status": "staged",
+      "verified": "2026-09-19",
+      "limitation": "FP8 weights/cache, 4 replicas each TP2; 8 H100 SXM 80GB, TensorRT10.2/CUDA12.4, 99% ROUGE reference category. No measured power, cost or matched Chinese deployment."
+    },
+    {
+      "id": "dones-design",
+      "title": "Banked IFMIF-DONES materials irradiation design envelope",
+      "url": "https://conferences.iaea.org/event/406/contributions/37622/contribution.pdf",
+      "locator": "4 September 2025, p.1, paragraph2: 50 dpa in 100 cm\u00b3 over three full-power years; Eurofer97/RAFM first campaign",
+      "basis": "design target",
+      "review_status": "staged",
+      "verified": "2026-09-19",
+      "limitation": "Design target. September 17, 2026 site-work update is not commissioning. PIE and legal access unestimated."
+    },
+    {
+      "id": "bmw-figure",
+      "title": "Figure / BMW sheet-metal handling deployment",
+      "url": "https://www.figure.ai/news/production-at-bmw",
+      "locator": "2025 report: 90,000+ parts, 1,250+ operating hours; detailed source check in calibration report",
+      "basis": "producer-reported deployment",
+      "review_status": "staged",
+      "verified": "2026-09-19",
+      "limitation": "Rounded totals do not identify per-cell throughput, uptime or transferable yield; used as task evidence, not calibrated national capacity"
+    }
+  ]
+}

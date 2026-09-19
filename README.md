@@ -1,3 +1,5 @@
+Current local model-led V1: see [the Task 1 checkpoint](reports/conversion-v1/CONTINUATION.md), [actual results](reports/conversion-v1/RESULTS.md), and [model equations](docs/CONVERSION_MODEL.md). Run `npm run build:model`, `npm run build`, then `npm start -- --port 3100` for the connected private model view. No publication authorized.
+
 # Frontier Is Not Fate
 
 Current project checkpoint and task-start instructions: `docs/PROJECT_STATE.md`.
