@@ -23,6 +23,8 @@ It retains the method authorities and supersedes the earlier product-execution
 shape only. Main, PR #43 and both unpushed Batch A commits are preserved.
 Worktree: `/Users/jinhuayip/.codex/worktrees/conversion-v1/AI Carrying Capacty`;
 branch: `codex/conversion-v1`, based on `product/full-v1` at `fb67b41`.
+Implementation is committed at `2caa65f62713b15c356cec0f1578eca4e313b6dd`; the handoff-only
+follow-up records the exact continuation. Nothing was pushed.
 
 The computational center is `scripts/conversion/engine.py`, with versioned inputs
 in `research/strategic-futures/conversion-v1` and generated runs under

@@ -10,6 +10,7 @@ essay, three independent calculators or a categorical outcome graph.
 
 - Worktree: `/Users/jinhuayip/.codex/worktrees/conversion-v1/AI Carrying Capacty`
 - Branch: `codex/conversion-v1`.
+- Implementation commit: `2caa65f62713b15c356cec0f1578eca4e313b6dd` (`Build shared conversion engine and connected private model view`). The following handoff-only commit records this exact pointer; inspect both with `git log -2 --oneline`.
 - Starting local full-V1 commit: `fb67b41`, including both unpushed Batch A commits.
 - Preserved main: `5dcf523e250b1989a92c034d8f4e40706df94051`.
 - Preserved PR #43: draft/open, `release/first-reader-edition`, head `b6177e5c3a91f931f43b85381eddae67f5723339`.
