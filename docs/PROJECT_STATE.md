@@ -23,6 +23,9 @@ read-only against GitHub on 22 September. The local implementation starts from
 1c70ff9 on codex/conversion-v1. No push, merge, hosting or approval changes.
 Before-edit snapshot and manifest are in reports/conversion-v2/review/.
 
+Current implementation: `509a994f48913bc410b8373a2f03a882be1bb633`. All numerical/browser/export checks
+and the standalone extracted review bundle passed. See reports/conversion-v2/VALIDATION.md.
+
 The prior execution description below is retained as history.
 
 Frontier Is Not Fate asks **when an advanced-AI lead becomes durable national

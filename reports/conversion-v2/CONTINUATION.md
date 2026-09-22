@@ -3,6 +3,8 @@
 22 September 2026. Continue in:
 `/Users/jinhuayip/.codex/worktrees/conversion-v1/AI Carrying Capacty`
 Branch `codex/conversion-v1`; starting HEAD for this continuation 1c70ff91e28db4c9ab356bfc10c4bc29a7d2bc61.
+Implementation is saved locally at `509a994f48913bc410b8373a2f03a882be1bb633`. The subsequent handoff commit
+contains the final review ZIP and this exact checkpoint; no code was pushed.
 Use `git status --short --branch` and `git log -3 --oneline` before editing.
 The revision ZIP's REVIEW_MANIFEST.json records its exact source snapshot/hash
 and commit base. All implementation changes are local; do not push to enable PM
