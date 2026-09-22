@@ -519,3 +519,11 @@ fieldset input { margin-right:.4rem; accent-color:var(--accent); }
 
 .mobile-global-wire { display:none; }
 @media(max-width:700px) { .desktop-global-wire { display:none; } .mobile-global-wire { display:block; } }
+
+/* Current model shell; historical figure styles and source titles are retained. */
+.model-masthead{background:#eef3f5;border-bottom:1px solid #cbd6da;color:#192b34;font-size:13px}
+.model-masthead>div{max-width:1480px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.model-masthead>div>a{font-weight:600;text-decoration:none}.model-masthead nav{display:flex;gap:22px}.model-masthead a:focus-visible,.model-footer a:focus-visible{outline:3px solid #146c70;outline-offset:4px}
+.model-footer{max-width:1480px;margin:0 auto;padding:26px 32px;background:#eef3f5;color:#465b64;font-size:12px;border-top:1px solid #cbd6da}.model-footer p{margin:0 0 6px}.model-footer nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:720px){.model-masthead>div{padding:10px 16px;font-size:11px}.model-masthead nav{gap:12px}.model-masthead nav a:first-child{display:none}.model-footer{padding:20px 16px}}
+@media print{.model-masthead{display:none}.model-footer{padding:12px 0;background:white}.model-footer nav{display:none}}

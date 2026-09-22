@@ -1,0 +1,175 @@
+{
+  "computed": [
+    {
+      "parameter": "capability_odds",
+      "changed_value": 2,
+      "final_differences": {
+        "compute": -80.15398750430904,
+        "industry": 38.109295165282674,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 134.90180717123076,
+        "industry": -1024.6139500227291,
+        "tokens": 62.48225089084008
+      },
+      "exposure_difference": 0.0009236076370973123,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "review_hours",
+      "changed_value": 2,
+      "final_differences": {
+        "compute": -13645.888330091024,
+        "industry": 6487.951533719228,
+        "science": 0.0,
+        "software": 133.3328452311439,
+        "access": 11.111070435928667
+      },
+      "cumulative_differences": {
+        "deployed": 446.234875489823,
+        "industry": 59242.69102742686,
+        "tokens": -2799.472330066812
+      },
+      "exposure_difference": -0.04168558196388705,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "triage_hours",
+      "changed_value": 1.5,
+      "final_differences": {
+        "compute": -641.243930134573,
+        "industry": 304.8800810446555,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 779.4955168291417,
+        "industry": -9665.376791659626,
+        "tokens": 283.13553347229026
+      },
+      "exposure_difference": 0.00471965601087776,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "review_pass",
+      "changed_value": 0.5,
+      "final_differences": {
+        "compute": 0.0,
+        "industry": 0.0,
+        "science": 0.0,
+        "software": -810.0,
+        "access": -67.5
+      },
+      "cumulative_differences": {
+        "deployed": -10588.557548075936,
+        "industry": 0.0,
+        "tokens": 0.0
+      },
+      "exposure_difference": 0.0,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "budget",
+      "changed_value": 36,
+      "final_differences": {
+        "compute": 311738.92041890824,
+        "industry": 12822.325851985326,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 0.0,
+        "industry": 48510.89440040721,
+        "tokens": 84750.03752301491
+      },
+      "exposure_difference": 0.30026203739973667,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "power",
+      "changed_value": 20,
+      "final_differences": {
+        "compute": 0.0,
+        "industry": 0.0,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 0.0,
+        "industry": 0.0,
+        "tokens": 0.0
+      },
+      "exposure_difference": 0.0,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "tokens_per_attempt",
+      "changed_value": 100000000.0,
+      "final_differences": {
+        "compute": 0.0,
+        "industry": 0.0,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 0.0,
+        "industry": 0.0,
+        "tokens": 0.0
+      },
+      "exposure_difference": 0.0,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "access",
+      "changed_value": 0.1,
+      "final_differences": {
+        "compute": 0.0,
+        "industry": 0.0,
+        "science": 0.0,
+        "software": 0.0,
+        "access": -71.875
+      },
+      "cumulative_differences": {
+        "deployed": 0.0,
+        "industry": 0.0,
+        "tokens": 0.0
+      },
+      "exposure_difference": 0.0,
+      "status": "active; outcome-specific binding status in run ledger"
+    },
+    {
+      "parameter": "test_slots",
+      "changed_value": 0,
+      "final_differences": {
+        "compute": 0.0,
+        "industry": 0.0,
+        "science": 0.0,
+        "software": 0.0,
+        "access": 0.0
+      },
+      "cumulative_differences": {
+        "deployed": 0.0,
+        "industry": 0.0,
+        "tokens": 0.0
+      },
+      "exposure_difference": 0.0,
+      "status": "inactive without successful candidate"
+    }
+  ],
+  "unimplemented": [
+    "National aggregation",
+    "Frontier feedback",
+    "Household welfare",
+    "Profit and reinvestment"
+  ],
+  "inactive": [
+    "Alternative laboratory stages when candidate success is not stipulated"
+  ]
+}

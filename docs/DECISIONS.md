@@ -1035,3 +1035,33 @@ one integration writer owns repository changes. Retain source/approval limitatio
 and rejected candidate mappings. No paid services, monitoring, portfolio changes,
 external messages, merge, publication or hosting administration. Runtime provenance
 and substantive implementation limits are recorded in reports/conversion-v1.
+
+
+## 2026-09-22: EXEC-2026-09-22 — substantive AI Conversion Model continuation
+
+One execution amendment for the owner's latest implementation request and PM
+continuation. Rename current display only; preserve source titles, records,
+method hierarchy, ordinal codings, unpushed history and all human approvals.
+No source, forecast, scenario or belief is adopted by this amendment.
+
+Retain conversion-1.0.0 byte-for-byte. Implement conversion-2.0.0 as a separately
+versioned extension with the same physical units/stock conventions, explicit
+software-task passage/review/release queues, allocation schedules, conditional
+auxiliary-drive qualification and bounded cohort access. Use a one-way conditional
+horizon path; no duplicated AFM/GATE feedback or claimed August forecast recovery.
+Benchmark passage and historical API charges stay separate from provisional
+production transfer, reference-equivalent inference cost and deployment quality.
+Country-linked cases expose coverage and missing weights, never national scaling.
+
+The alternative route is a hypothetical programme for an FeN auxiliary-drive
+application, not an assertion that MatNex discovered Niron's technology. Stage
+success is stipulated, failed stages spend resources, and future kit procurement
+is bounded. The source's plant tonnage/2027 target is not an operating input.
+Access/affordability and purchaser funding constrain service; no wages, profit,
+reinvestment or welfare coefficient is inferred from tokens or accepted work.
+
+Use native controls and five views of the same run; both programmes are editable.
+An explicitly enabled loopback-only endpoint executes the sole Python kernel.
+Publication still requires the existing reviews plus an artifact-bound v2 review.
+Local ZIP bundles, reports and reproducible inputs are the PM handoff. No push,
+merge, publication, hosting changes, paid service or background work authorized.

@@ -13,6 +13,8 @@ function run(args: string[]) {
 console.log(`Reader build target: ${mode}`);
 const model=spawnSync('python3',['scripts/run_conversion.py','--check'],{env,stdio:'inherit'});
 if(model.status!==0)process.exit(model.status??1);
+const extended=spawnSync('python3',['scripts/run_conversion_v2.py','--check'],{env,stdio:'inherit'});
+if(extended.status!==0)process.exit(extended.status??1);
 run(gate);
 run(['node_modules/next/dist/bin/next', 'build', '--webpack']);
 run([...gate, '--rendered']);

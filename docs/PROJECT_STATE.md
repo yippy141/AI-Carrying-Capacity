@@ -1,6 +1,29 @@
 # Project State
 
-Updated 2026-09-19 · model-led V1 Task 1 · no publication authorized
+Updated 2026-09-22 · AI Conversion Model continuation · no publication authorized
+
+
+## Current continuation — EXEC-2026-09-22
+
+The working display name is **AI Conversion Model**. This single execution
+amendment continues the existing branch and preserves all historical titles,
+method authorities, S/C codings and publication/author controls. The PM brief
+is implementation direction, not evidence or Jinhua's adopted beliefs.
+
+The immutable version-1 engine, inputs and runs remain in their original paths;
+its view is `/model/reference-v1`. Version 2 adds an explicit task-success,
+review/release, allocation, conditional auxiliary-drive route and cohort-access
+mechanism. `/` and `/model` share Explore, Compare, Pathways, Futures and Evidence.
+A loopback-only opt-in Python bridge calculates edited inputs; no public service
+or duplicated browser kernel. See docs/CONVERSION_MODEL_V2.md and
+reports/conversion-v2/CONTINUATION.md for the exact checkpoint and limitations.
+
+Main remains 5dcf523e; PR #43 remains draft/open at b6177e5. Both were verified
+read-only against GitHub on 22 September. The local implementation starts from
+1c70ff9 on codex/conversion-v1. No push, merge, hosting or approval changes.
+Before-edit snapshot and manifest are in reports/conversion-v2/review/.
+
+The prior execution description below is retained as history.
 
 Frontier Is Not Fate asks **when an advanced-AI lead becomes durable national
 and strategic power, who can challenge it, and whether people benefit**. The

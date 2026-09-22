@@ -1,0 +1,5015 @@
+{
+  "source_sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+  "records": [
+    {
+      "folder": "20260217_mini-v2.0.0_gpt-5-2-high",
+      "instances": {
+        "astropy__astropy-12907": {
+          "api_calls": 20,
+          "cost": 0.30075955,
+          "resolved": true
+        },
+        "astropy__astropy-13033": {
+          "api_calls": 35,
+          "cost": 0.36046149999999993,
+          "resolved": false
+        },
+        "astropy__astropy-13236": {
+          "api_calls": 22,
+          "cost": 0.14728314999999995,
+          "resolved": false
+        },
+        "astropy__astropy-13398": {
+          "api_calls": 70,
+          "cost": 2.1274974,
+          "resolved": false
+        },
+        "astropy__astropy-13453": {
+          "api_calls": 49,
+          "cost": 0.49807940000000006,
+          "resolved": true
+        },
+        "astropy__astropy-13579": {
+          "api_calls": 44,
+          "cost": 0.7521825499999999,
+          "resolved": true
+        },
+        "astropy__astropy-13977": {
+          "api_calls": 41,
+          "cost": 0.5261738999999999,
+          "resolved": false
+        },
+        "astropy__astropy-14096": {
+          "api_calls": 24,
+          "cost": 0.33693415000000004,
+          "resolved": true
+        },
+        "astropy__astropy-14182": {
+          "api_calls": 28,
+          "cost": 0.45696734999999994,
+          "resolved": true
+        },
+        "astropy__astropy-14309": {
+          "api_calls": 39,
+          "cost": 0.3616049500000001,
+          "resolved": true
+        },
+        "astropy__astropy-14365": {
+          "api_calls": 29,
+          "cost": 0.27853,
+          "resolved": false
+        },
+        "astropy__astropy-14369": {
+          "api_calls": 53,
+          "cost": 0.9223284,
+          "resolved": false
+        },
+        "astropy__astropy-14508": {
+          "api_calls": 39,
+          "cost": 0.7200893,
+          "resolved": true
+        },
+        "astropy__astropy-14539": {
+          "api_calls": 42,
+          "cost": 0.8720893999999999,
+          "resolved": true
+        },
+        "astropy__astropy-14598": {
+          "api_calls": 57,
+          "cost": 1.3258146999999998,
+          "resolved": false
+        },
+        "astropy__astropy-14995": {
+          "api_calls": 40,
+          "cost": 0.44133739999999994,
+          "resolved": true
+        },
+        "astropy__astropy-7166": {
+          "api_calls": 42,
+          "cost": 0.8079253,
+          "resolved": true
+        },
+        "astropy__astropy-7336": {
+          "api_calls": 23,
+          "cost": 0.24127775,
+          "resolved": true
+        },
+        "astropy__astropy-7606": {
+          "api_calls": 24,
+          "cost": 0.24142615000000003,
+          "resolved": false
+        },
+        "astropy__astropy-7671": {
+          "api_calls": 39,
+          "cost": 0.5807952500000001,
+          "resolved": true
+        },
+        "astropy__astropy-8707": {
+          "api_calls": 47,
+          "cost": 0.7093149000000001,
+          "resolved": false
+        },
+        "astropy__astropy-8872": {
+          "api_calls": 32,
+          "cost": 0.45217865,
+          "resolved": false
+        },
+        "django__django-10097": {
+          "api_calls": 12,
+          "cost": 0.13344975,
+          "resolved": false
+        },
+        "django__django-10554": {
+          "api_calls": 73,
+          "cost": 2.3390181500000002,
+          "resolved": false
+        },
+        "django__django-10880": {
+          "api_calls": 16,
+          "cost": 0.13754685000000003,
+          "resolved": true
+        },
+        "django__django-10914": {
+          "api_calls": 29,
+          "cost": 0.34959855,
+          "resolved": true
+        },
+        "django__django-10973": {
+          "api_calls": 17,
+          "cost": 0.1968211,
+          "resolved": false
+        },
+        "django__django-10999": {
+          "api_calls": 15,
+          "cost": 0.14612920000000001,
+          "resolved": false
+        },
+        "django__django-11066": {
+          "api_calls": 10,
+          "cost": 0.06436955,
+          "resolved": true
+        },
+        "django__django-11087": {
+          "api_calls": 53,
+          "cost": 1.2693131500000001,
+          "resolved": false
+        },
+        "django__django-11095": {
+          "api_calls": 19,
+          "cost": 0.15505699999999997,
+          "resolved": true
+        },
+        "django__django-11099": {
+          "api_calls": 23,
+          "cost": 0.13046495,
+          "resolved": true
+        },
+        "django__django-11119": {
+          "api_calls": 19,
+          "cost": 0.17676750000000002,
+          "resolved": true
+        },
+        "django__django-11133": {
+          "api_calls": 16,
+          "cost": 0.30775745,
+          "resolved": true
+        },
+        "django__django-11138": {
+          "api_calls": 30,
+          "cost": 0.8440397000000001,
+          "resolved": true
+        },
+        "django__django-11141": {
+          "api_calls": 21,
+          "cost": 0.24352125,
+          "resolved": false
+        },
+        "django__django-11149": {
+          "api_calls": 72,
+          "cost": 1.4345470999999999,
+          "resolved": false
+        },
+        "django__django-11163": {
+          "api_calls": 18,
+          "cost": 0.17207645,
+          "resolved": true
+        },
+        "django__django-11179": {
+          "api_calls": 19,
+          "cost": 0.16195025,
+          "resolved": true
+        },
+        "django__django-11206": {
+          "api_calls": 18,
+          "cost": 0.3215191,
+          "resolved": true
+        },
+        "django__django-11211": {
+          "api_calls": 27,
+          "cost": 0.42677705000000005,
+          "resolved": true
+        },
+        "django__django-11239": {
+          "api_calls": 18,
+          "cost": 0.13923665000000002,
+          "resolved": true
+        },
+        "django__django-11265": {
+          "api_calls": 55,
+          "cost": 0.89867365,
+          "resolved": true
+        },
+        "django__django-11276": {
+          "api_calls": 14,
+          "cost": 0.08835960000000001,
+          "resolved": true
+        },
+        "django__django-11292": {
+          "api_calls": 20,
+          "cost": 0.25471635,
+          "resolved": true
+        },
+        "django__django-11299": {
+          "api_calls": 26,
+          "cost": 0.27918624999999997,
+          "resolved": true
+        },
+        "django__django-11333": {
+          "api_calls": 22,
+          "cost": 0.23827825000000002,
+          "resolved": true
+        },
+        "django__django-11400": {
+          "api_calls": 34,
+          "cost": 0.44470895,
+          "resolved": false
+        },
+        "django__django-11433": {
+          "api_calls": 22,
+          "cost": 0.3136105,
+          "resolved": true
+        },
+        "django__django-11451": {
+          "api_calls": 16,
+          "cost": 0.13801480000000002,
+          "resolved": true
+        },
+        "django__django-11477": {
+          "api_calls": 50,
+          "cost": 0.9045756999999999,
+          "resolved": false
+        },
+        "django__django-11490": {
+          "api_calls": 46,
+          "cost": 0.6458305,
+          "resolved": true
+        },
+        "django__django-11532": {
+          "api_calls": 24,
+          "cost": 0.30861285,
+          "resolved": true
+        },
+        "django__django-11551": {
+          "api_calls": 23,
+          "cost": 0.3559136,
+          "resolved": true
+        },
+        "django__django-11555": {
+          "api_calls": 56,
+          "cost": 1.06270185,
+          "resolved": true
+        },
+        "django__django-11603": {
+          "api_calls": 15,
+          "cost": 0.11515105,
+          "resolved": true
+        },
+        "django__django-11728": {
+          "api_calls": 29,
+          "cost": 0.3583807499999999,
+          "resolved": true
+        },
+        "django__django-11734": {
+          "api_calls": 61,
+          "cost": 1.1116633499999997,
+          "resolved": false
+        },
+        "django__django-11740": {
+          "api_calls": 48,
+          "cost": 0.8543608499999998,
+          "resolved": true
+        },
+        "django__django-11749": {
+          "api_calls": 15,
+          "cost": 0.34543425,
+          "resolved": true
+        },
+        "django__django-11790": {
+          "api_calls": 31,
+          "cost": 0.38929695,
+          "resolved": false
+        },
+        "django__django-11815": {
+          "api_calls": 30,
+          "cost": 0.34135499999999996,
+          "resolved": true
+        },
+        "django__django-11820": {
+          "api_calls": 26,
+          "cost": 0.3778131,
+          "resolved": false
+        },
+        "django__django-11848": {
+          "api_calls": 19,
+          "cost": 0.26432805,
+          "resolved": true
+        },
+        "django__django-11880": {
+          "api_calls": 22,
+          "cost": 0.17307465,
+          "resolved": true
+        },
+        "django__django-11885": {
+          "api_calls": 68,
+          "cost": 1.6896256999999995,
+          "resolved": true
+        },
+        "django__django-11951": {
+          "api_calls": 22,
+          "cost": 0.22650669999999998,
+          "resolved": true
+        },
+        "django__django-11964": {
+          "api_calls": 26,
+          "cost": 0.30752085000000007,
+          "resolved": true
+        },
+        "django__django-11999": {
+          "api_calls": 24,
+          "cost": 0.3144326499999999,
+          "resolved": true
+        },
+        "django__django-12039": {
+          "api_calls": 31,
+          "cost": 0.3265423,
+          "resolved": true
+        },
+        "django__django-12050": {
+          "api_calls": 21,
+          "cost": 0.16205944999999997,
+          "resolved": true
+        },
+        "django__django-12125": {
+          "api_calls": 35,
+          "cost": 0.51794715,
+          "resolved": true
+        },
+        "django__django-12143": {
+          "api_calls": 13,
+          "cost": 0.08461284999999999,
+          "resolved": true
+        },
+        "django__django-12155": {
+          "api_calls": 13,
+          "cost": 0.14413595,
+          "resolved": true
+        },
+        "django__django-12193": {
+          "api_calls": 25,
+          "cost": 0.2604672,
+          "resolved": true
+        },
+        "django__django-12209": {
+          "api_calls": 53,
+          "cost": 1.1043823000000004,
+          "resolved": true
+        },
+        "django__django-12262": {
+          "api_calls": 26,
+          "cost": 0.3091711,
+          "resolved": true
+        },
+        "django__django-12273": {
+          "api_calls": 26,
+          "cost": 0.49269325,
+          "resolved": false
+        },
+        "django__django-12276": {
+          "api_calls": 38,
+          "cost": 0.43999620000000006,
+          "resolved": true
+        },
+        "django__django-12304": {
+          "api_calls": 25,
+          "cost": 0.24289929999999998,
+          "resolved": true
+        },
+        "django__django-12308": {
+          "api_calls": 23,
+          "cost": 0.27872984999999995,
+          "resolved": false
+        },
+        "django__django-12325": {
+          "api_calls": 37,
+          "cost": 0.66893085,
+          "resolved": false
+        },
+        "django__django-12406": {
+          "api_calls": 26,
+          "cost": 0.36198890000000006,
+          "resolved": false
+        },
+        "django__django-12419": {
+          "api_calls": 48,
+          "cost": 0.5518159499999999,
+          "resolved": true
+        },
+        "django__django-12663": {
+          "api_calls": 56,
+          "cost": 0.8646592499999997,
+          "resolved": true
+        },
+        "django__django-12708": {
+          "api_calls": 23,
+          "cost": 0.2522247,
+          "resolved": true
+        },
+        "django__django-12713": {
+          "api_calls": 19,
+          "cost": 0.18198005,
+          "resolved": true
+        },
+        "django__django-12741": {
+          "api_calls": 20,
+          "cost": 0.10326189999999999,
+          "resolved": true
+        },
+        "django__django-12754": {
+          "api_calls": 45,
+          "cost": 0.8743321999999997,
+          "resolved": true
+        },
+        "django__django-12774": {
+          "api_calls": 26,
+          "cost": 0.23360889999999998,
+          "resolved": true
+        },
+        "django__django-12858": {
+          "api_calls": 64,
+          "cost": 1.3709794000000004,
+          "resolved": true
+        },
+        "django__django-12965": {
+          "api_calls": 60,
+          "cost": 1.65730495,
+          "resolved": true
+        },
+        "django__django-13012": {
+          "api_calls": 43,
+          "cost": 0.8189796999999999,
+          "resolved": true
+        },
+        "django__django-13023": {
+          "api_calls": 19,
+          "cost": 0.14832579999999998,
+          "resolved": false
+        },
+        "django__django-13028": {
+          "api_calls": 25,
+          "cost": 0.22183595,
+          "resolved": true
+        },
+        "django__django-13033": {
+          "api_calls": 35,
+          "cost": 0.53361945,
+          "resolved": true
+        },
+        "django__django-13089": {
+          "api_calls": 22,
+          "cost": 0.4251950500000001,
+          "resolved": true
+        },
+        "django__django-13109": {
+          "api_calls": 18,
+          "cost": 0.13956775000000002,
+          "resolved": true
+        },
+        "django__django-13112": {
+          "api_calls": 95,
+          "cost": 2.2335085500000003,
+          "resolved": true
+        },
+        "django__django-13121": {
+          "api_calls": 67,
+          "cost": 0.941122,
+          "resolved": true
+        },
+        "django__django-13128": {
+          "api_calls": 35,
+          "cost": 0.45457369999999997,
+          "resolved": true
+        },
+        "django__django-13158": {
+          "api_calls": 45,
+          "cost": 0.54890745,
+          "resolved": true
+        },
+        "django__django-13195": {
+          "api_calls": 30,
+          "cost": 0.6821044999999999,
+          "resolved": false
+        },
+        "django__django-13212": {
+          "api_calls": 40,
+          "cost": 0.6892927999999999,
+          "resolved": false
+        },
+        "django__django-13279": {
+          "api_calls": 30,
+          "cost": 0.4566082500000001,
+          "resolved": true
+        },
+        "django__django-13297": {
+          "api_calls": 21,
+          "cost": 0.3793314,
+          "resolved": true
+        },
+        "django__django-13315": {
+          "api_calls": 36,
+          "cost": 0.5548458999999999,
+          "resolved": true
+        },
+        "django__django-13343": {
+          "api_calls": 19,
+          "cost": 0.21798070000000003,
+          "resolved": true
+        },
+        "django__django-13344": {
+          "api_calls": 25,
+          "cost": 0.68873735,
+          "resolved": false
+        },
+        "django__django-13346": {
+          "api_calls": 35,
+          "cost": 1.1565777999999998,
+          "resolved": true
+        },
+        "django__django-13363": {
+          "api_calls": 22,
+          "cost": 0.21389619999999995,
+          "resolved": true
+        },
+        "django__django-13401": {
+          "api_calls": 28,
+          "cost": 0.30536345,
+          "resolved": true
+        },
+        "django__django-13406": {
+          "api_calls": 53,
+          "cost": 1.3065366999999997,
+          "resolved": false
+        },
+        "django__django-13410": {
+          "api_calls": 14,
+          "cost": 0.18119604999999997,
+          "resolved": true
+        },
+        "django__django-13417": {
+          "api_calls": 33,
+          "cost": 0.43272354999999996,
+          "resolved": true
+        },
+        "django__django-13449": {
+          "api_calls": 36,
+          "cost": 0.64775865,
+          "resolved": true
+        },
+        "django__django-13512": {
+          "api_calls": 22,
+          "cost": 0.2058553,
+          "resolved": false
+        },
+        "django__django-13513": {
+          "api_calls": 26,
+          "cost": 0.3356955,
+          "resolved": false
+        },
+        "django__django-13516": {
+          "api_calls": 17,
+          "cost": 0.1625638,
+          "resolved": true
+        },
+        "django__django-13551": {
+          "api_calls": 24,
+          "cost": 0.33543614999999993,
+          "resolved": true
+        },
+        "django__django-13568": {
+          "api_calls": 28,
+          "cost": 0.3544625,
+          "resolved": true
+        },
+        "django__django-13569": {
+          "api_calls": 49,
+          "cost": 0.92474865,
+          "resolved": true
+        },
+        "django__django-13590": {
+          "api_calls": 26,
+          "cost": 0.24403889999999992,
+          "resolved": true
+        },
+        "django__django-13658": {
+          "api_calls": 26,
+          "cost": 0.25673305,
+          "resolved": true
+        },
+        "django__django-13670": {
+          "api_calls": 14,
+          "cost": 0.0994637,
+          "resolved": true
+        },
+        "django__django-13741": {
+          "api_calls": 21,
+          "cost": 0.1780121,
+          "resolved": true
+        },
+        "django__django-13786": {
+          "api_calls": 33,
+          "cost": 0.36286985,
+          "resolved": true
+        },
+        "django__django-13794": {
+          "api_calls": 27,
+          "cost": 0.267869,
+          "resolved": false
+        },
+        "django__django-13807": {
+          "api_calls": 32,
+          "cost": 0.40866630000000004,
+          "resolved": true
+        },
+        "django__django-13809": {
+          "api_calls": 20,
+          "cost": 0.34677754999999993,
+          "resolved": true
+        },
+        "django__django-13810": {
+          "api_calls": 11,
+          "cost": 0.25330865,
+          "resolved": true
+        },
+        "django__django-13820": {
+          "api_calls": 19,
+          "cost": 0.2527245,
+          "resolved": true
+        },
+        "django__django-13821": {
+          "api_calls": 49,
+          "cost": 0.8359816500000001,
+          "resolved": true
+        },
+        "django__django-13837": {
+          "api_calls": 31,
+          "cost": 0.36808694999999997,
+          "resolved": true
+        },
+        "django__django-13925": {
+          "api_calls": 30,
+          "cost": 0.48538630000000005,
+          "resolved": true
+        },
+        "django__django-13933": {
+          "api_calls": 32,
+          "cost": 0.37214870000000005,
+          "resolved": true
+        },
+        "django__django-13964": {
+          "api_calls": 24,
+          "cost": 0.5217985500000001,
+          "resolved": true
+        },
+        "django__django-14007": {
+          "api_calls": 31,
+          "cost": 0.5490422,
+          "resolved": true
+        },
+        "django__django-14011": {
+          "api_calls": 35,
+          "cost": 0.7645365,
+          "resolved": false
+        },
+        "django__django-14017": {
+          "api_calls": 34,
+          "cost": 0.4523952999999999,
+          "resolved": true
+        },
+        "django__django-14034": {
+          "api_calls": 33,
+          "cost": 0.5851856499999998,
+          "resolved": false
+        },
+        "django__django-14053": {
+          "api_calls": 47,
+          "cost": 1.0024510999999996,
+          "resolved": true
+        },
+        "django__django-14089": {
+          "api_calls": 14,
+          "cost": 0.10517989999999999,
+          "resolved": true
+        },
+        "django__django-14122": {
+          "api_calls": 53,
+          "cost": 0.8376385499999999,
+          "resolved": true
+        },
+        "django__django-14140": {
+          "api_calls": 22,
+          "cost": 0.206549,
+          "resolved": false
+        },
+        "django__django-14155": {
+          "api_calls": 22,
+          "cost": 0.31202885,
+          "resolved": false
+        },
+        "django__django-14170": {
+          "api_calls": 28,
+          "cost": 0.37629969999999996,
+          "resolved": false
+        },
+        "django__django-14238": {
+          "api_calls": 19,
+          "cost": 0.16802309999999998,
+          "resolved": true
+        },
+        "django__django-14311": {
+          "api_calls": 19,
+          "cost": 0.20253939999999995,
+          "resolved": true
+        },
+        "django__django-14315": {
+          "api_calls": 22,
+          "cost": 0.16865660000000002,
+          "resolved": false
+        },
+        "django__django-14349": {
+          "api_calls": 27,
+          "cost": 0.4248929999999999,
+          "resolved": true
+        },
+        "django__django-14351": {
+          "api_calls": 57,
+          "cost": 0.9848138999999999,
+          "resolved": true
+        },
+        "django__django-14373": {
+          "api_calls": 18,
+          "cost": 0.12258610000000002,
+          "resolved": true
+        },
+        "django__django-14376": {
+          "api_calls": 23,
+          "cost": 0.21996309999999994,
+          "resolved": false
+        },
+        "django__django-14404": {
+          "api_calls": 22,
+          "cost": 0.2094939,
+          "resolved": true
+        },
+        "django__django-14434": {
+          "api_calls": 37,
+          "cost": 0.6439943999999999,
+          "resolved": true
+        },
+        "django__django-14493": {
+          "api_calls": 14,
+          "cost": 0.1749216,
+          "resolved": true
+        },
+        "django__django-14500": {
+          "api_calls": 23,
+          "cost": 0.4086866,
+          "resolved": true
+        },
+        "django__django-14534": {
+          "api_calls": 16,
+          "cost": 0.1955877,
+          "resolved": false
+        },
+        "django__django-14539": {
+          "api_calls": 20,
+          "cost": 0.30844589999999994,
+          "resolved": true
+        },
+        "django__django-14559": {
+          "api_calls": 20,
+          "cost": 0.19979784999999994,
+          "resolved": true
+        },
+        "django__django-14580": {
+          "api_calls": 22,
+          "cost": 0.22521660000000002,
+          "resolved": true
+        },
+        "django__django-14608": {
+          "api_calls": 33,
+          "cost": 0.4086999,
+          "resolved": true
+        },
+        "django__django-14631": {
+          "api_calls": 40,
+          "cost": 0.41547975000000004,
+          "resolved": true
+        },
+        "django__django-14672": {
+          "api_calls": 18,
+          "cost": 0.14580405,
+          "resolved": true
+        },
+        "django__django-14725": {
+          "api_calls": 45,
+          "cost": 0.75111715,
+          "resolved": false
+        },
+        "django__django-14752": {
+          "api_calls": 17,
+          "cost": 0.22315965,
+          "resolved": true
+        },
+        "django__django-14765": {
+          "api_calls": 19,
+          "cost": 0.1752716,
+          "resolved": true
+        },
+        "django__django-14771": {
+          "api_calls": 20,
+          "cost": 0.23576979999999995,
+          "resolved": false
+        },
+        "django__django-14787": {
+          "api_calls": 24,
+          "cost": 0.35833489999999996,
+          "resolved": true
+        },
+        "django__django-14792": {
+          "api_calls": 36,
+          "cost": 0.6918218999999999,
+          "resolved": false
+        },
+        "django__django-14855": {
+          "api_calls": 31,
+          "cost": 0.38404835,
+          "resolved": true
+        },
+        "django__django-14915": {
+          "api_calls": 15,
+          "cost": 0.11025489999999999,
+          "resolved": true
+        },
+        "django__django-14999": {
+          "api_calls": 38,
+          "cost": 0.7476423499999998,
+          "resolved": true
+        },
+        "django__django-15022": {
+          "api_calls": 78,
+          "cost": 1.9653413499999997,
+          "resolved": false
+        },
+        "django__django-15037": {
+          "api_calls": 36,
+          "cost": 0.6123141499999999,
+          "resolved": true
+        },
+        "django__django-15098": {
+          "api_calls": 64,
+          "cost": 0.8931699000000001,
+          "resolved": false
+        },
+        "django__django-15103": {
+          "api_calls": 24,
+          "cost": 0.25645025000000005,
+          "resolved": true
+        },
+        "django__django-15104": {
+          "api_calls": 21,
+          "cost": 0.1758316,
+          "resolved": true
+        },
+        "django__django-15127": {
+          "api_calls": 41,
+          "cost": 0.37346994999999994,
+          "resolved": true
+        },
+        "django__django-15128": {
+          "api_calls": 44,
+          "cost": 0.8822551500000001,
+          "resolved": true
+        },
+        "django__django-15161": {
+          "api_calls": 34,
+          "cost": 0.4417798,
+          "resolved": true
+        },
+        "django__django-15252": {
+          "api_calls": 27,
+          "cost": 0.32061015,
+          "resolved": false
+        },
+        "django__django-15268": {
+          "api_calls": 28,
+          "cost": 0.41407695000000005,
+          "resolved": true
+        },
+        "django__django-15277": {
+          "api_calls": 14,
+          "cost": 0.06846279999999999,
+          "resolved": true
+        },
+        "django__django-15278": {
+          "api_calls": 52,
+          "cost": 0.6299447,
+          "resolved": true
+        },
+        "django__django-15280": {
+          "api_calls": 70,
+          "cost": 1.18404055,
+          "resolved": true
+        },
+        "django__django-15315": {
+          "api_calls": 29,
+          "cost": 0.24184684999999995,
+          "resolved": true
+        },
+        "django__django-15368": {
+          "api_calls": 26,
+          "cost": 0.16776585000000002,
+          "resolved": true
+        },
+        "django__django-15375": {
+          "api_calls": 39,
+          "cost": 0.42731535,
+          "resolved": true
+        },
+        "django__django-15380": {
+          "api_calls": 20,
+          "cost": 0.22841385000000003,
+          "resolved": true
+        },
+        "django__django-15382": {
+          "api_calls": 45,
+          "cost": 0.6108963000000002,
+          "resolved": true
+        },
+        "django__django-15467": {
+          "api_calls": 21,
+          "cost": 0.15828330000000002,
+          "resolved": true
+        },
+        "django__django-15499": {
+          "api_calls": 33,
+          "cost": 0.31040939999999995,
+          "resolved": true
+        },
+        "django__django-15503": {
+          "api_calls": 20,
+          "cost": 0.34601525,
+          "resolved": false
+        },
+        "django__django-15525": {
+          "api_calls": 32,
+          "cost": 0.48384594999999997,
+          "resolved": true
+        },
+        "django__django-15554": {
+          "api_calls": 57,
+          "cost": 1.25179775,
+          "resolved": true
+        },
+        "django__django-15561": {
+          "api_calls": 24,
+          "cost": 0.1968449,
+          "resolved": true
+        },
+        "django__django-15563": {
+          "api_calls": 50,
+          "cost": 0.7542986499999997,
+          "resolved": false
+        },
+        "django__django-15569": {
+          "api_calls": 18,
+          "cost": 0.16099895000000003,
+          "resolved": true
+        },
+        "django__django-15572": {
+          "api_calls": 32,
+          "cost": 0.34891674999999994,
+          "resolved": true
+        },
+        "django__django-15629": {
+          "api_calls": 35,
+          "cost": 0.4697315,
+          "resolved": false
+        },
+        "django__django-15695": {
+          "api_calls": 44,
+          "cost": 0.6837803,
+          "resolved": false
+        },
+        "django__django-15731": {
+          "api_calls": 24,
+          "cost": 0.19518310000000003,
+          "resolved": true
+        },
+        "django__django-15732": {
+          "api_calls": 22,
+          "cost": 0.3050481,
+          "resolved": true
+        },
+        "django__django-15741": {
+          "api_calls": 27,
+          "cost": 0.38010735000000007,
+          "resolved": true
+        },
+        "django__django-15814": {
+          "api_calls": 36,
+          "cost": 0.40578509999999995,
+          "resolved": true
+        },
+        "django__django-15851": {
+          "api_calls": 16,
+          "cost": 0.07993265000000002,
+          "resolved": true
+        },
+        "django__django-15863": {
+          "api_calls": 21,
+          "cost": 0.27208545,
+          "resolved": true
+        },
+        "django__django-15916": {
+          "api_calls": 49,
+          "cost": 0.7675954999999999,
+          "resolved": true
+        },
+        "django__django-15930": {
+          "api_calls": 38,
+          "cost": 0.35076405000000005,
+          "resolved": true
+        },
+        "django__django-15957": {
+          "api_calls": 85,
+          "cost": 1.9256684999999996,
+          "resolved": false
+        },
+        "django__django-15973": {
+          "api_calls": 38,
+          "cost": 0.6555580499999999,
+          "resolved": false
+        },
+        "django__django-15987": {
+          "api_calls": 18,
+          "cost": 0.16862335,
+          "resolved": true
+        },
+        "django__django-16032": {
+          "api_calls": 56,
+          "cost": 0.6414408000000001,
+          "resolved": true
+        },
+        "django__django-16082": {
+          "api_calls": 23,
+          "cost": 0.17256679999999996,
+          "resolved": true
+        },
+        "django__django-16100": {
+          "api_calls": 30,
+          "cost": 0.31219300000000005,
+          "resolved": true
+        },
+        "django__django-16116": {
+          "api_calls": 29,
+          "cost": 0.29217334999999994,
+          "resolved": true
+        },
+        "django__django-16136": {
+          "api_calls": 17,
+          "cost": 0.17516345,
+          "resolved": true
+        },
+        "django__django-16139": {
+          "api_calls": 22,
+          "cost": 0.25646004999999994,
+          "resolved": true
+        },
+        "django__django-16145": {
+          "api_calls": 24,
+          "cost": 0.32496379999999997,
+          "resolved": true
+        },
+        "django__django-16255": {
+          "api_calls": 15,
+          "cost": 0.11228665000000003,
+          "resolved": true
+        },
+        "django__django-16256": {
+          "api_calls": 41,
+          "cost": 0.5457613000000001,
+          "resolved": false
+        },
+        "django__django-16263": {
+          "api_calls": 69,
+          "cost": 2.2146551,
+          "resolved": false
+        },
+        "django__django-16315": {
+          "api_calls": 32,
+          "cost": 0.40927389999999997,
+          "resolved": true
+        },
+        "django__django-16333": {
+          "api_calls": 21,
+          "cost": 0.18725455000000005,
+          "resolved": true
+        },
+        "django__django-16429": {
+          "api_calls": 14,
+          "cost": 0.16255155,
+          "resolved": true
+        },
+        "django__django-16454": {
+          "api_calls": 29,
+          "cost": 0.29467095000000004,
+          "resolved": true
+        },
+        "django__django-16485": {
+          "api_calls": 16,
+          "cost": 0.16748969999999996,
+          "resolved": true
+        },
+        "django__django-16493": {
+          "api_calls": 17,
+          "cost": 0.10905299999999998,
+          "resolved": true
+        },
+        "django__django-16502": {
+          "api_calls": 39,
+          "cost": 0.6649930000000003,
+          "resolved": false
+        },
+        "django__django-16527": {
+          "api_calls": 17,
+          "cost": 0.12037935000000001,
+          "resolved": true
+        },
+        "django__django-16560": {
+          "api_calls": 28,
+          "cost": 0.8931153000000001,
+          "resolved": true
+        },
+        "django__django-16569": {
+          "api_calls": 17,
+          "cost": 0.09597035,
+          "resolved": true
+        },
+        "django__django-16595": {
+          "api_calls": 29,
+          "cost": 0.4481897000000001,
+          "resolved": true
+        },
+        "django__django-16612": {
+          "api_calls": 16,
+          "cost": 0.0950383,
+          "resolved": true
+        },
+        "django__django-16631": {
+          "api_calls": 21,
+          "cost": 0.24263435000000003,
+          "resolved": false
+        },
+        "django__django-16642": {
+          "api_calls": 17,
+          "cost": 0.15046185,
+          "resolved": true
+        },
+        "django__django-16661": {
+          "api_calls": 19,
+          "cost": 0.16456265,
+          "resolved": true
+        },
+        "django__django-16662": {
+          "api_calls": 25,
+          "cost": 0.3442267500000001,
+          "resolved": true
+        },
+        "django__django-16667": {
+          "api_calls": 27,
+          "cost": 0.18749185000000002,
+          "resolved": false
+        },
+        "django__django-16801": {
+          "api_calls": 17,
+          "cost": 0.14233310000000002,
+          "resolved": true
+        },
+        "django__django-16819": {
+          "api_calls": 48,
+          "cost": 1.1572876,
+          "resolved": true
+        },
+        "django__django-16877": {
+          "api_calls": 22,
+          "cost": 0.15278060000000002,
+          "resolved": true
+        },
+        "django__django-16899": {
+          "api_calls": 26,
+          "cost": 0.21514080000000002,
+          "resolved": true
+        },
+        "django__django-16901": {
+          "api_calls": 35,
+          "cost": 0.43618189999999996,
+          "resolved": true
+        },
+        "django__django-16938": {
+          "api_calls": 26,
+          "cost": 0.2899232,
+          "resolved": true
+        },
+        "django__django-16950": {
+          "api_calls": 33,
+          "cost": 0.591521,
+          "resolved": false
+        },
+        "django__django-17029": {
+          "api_calls": 14,
+          "cost": 0.09100735,
+          "resolved": true
+        },
+        "django__django-17084": {
+          "api_calls": 63,
+          "cost": 0.776251,
+          "resolved": true
+        },
+        "django__django-17087": {
+          "api_calls": 23,
+          "cost": 0.21853299999999992,
+          "resolved": true
+        },
+        "django__django-7530": {
+          "api_calls": 18,
+          "cost": 0.16222990000000004,
+          "resolved": true
+        },
+        "django__django-9296": {
+          "api_calls": 11,
+          "cost": 0.07101045,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-13989": {
+          "api_calls": 30,
+          "cost": 0.23637564999999996,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-14623": {
+          "api_calls": 50,
+          "cost": 0.4333489999999998,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-20488": {
+          "api_calls": 40,
+          "cost": 0.60188975,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-20676": {
+          "api_calls": 44,
+          "cost": 0.5914282499999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-20826": {
+          "api_calls": 44,
+          "cost": 0.69766515,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-20859": {
+          "api_calls": 45,
+          "cost": 0.2936486,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-21568": {
+          "api_calls": 68,
+          "cost": 1.3304486999999998,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-22719": {
+          "api_calls": 26,
+          "cost": 0.16351580000000002,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-22865": {
+          "api_calls": 30,
+          "cost": 0.4795112,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-22871": {
+          "api_calls": 32,
+          "cost": 0.45658934999999995,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23299": {
+          "api_calls": 39,
+          "cost": 0.49328544999999996,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-23314": {
+          "api_calls": 31,
+          "cost": 0.19441555000000002,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23412": {
+          "api_calls": 38,
+          "cost": 0.24754484999999998,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23476": {
+          "api_calls": 35,
+          "cost": 0.38320835,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-24026": {
+          "api_calls": 51,
+          "cost": 0.48220725,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24149": {
+          "api_calls": 29,
+          "cost": 0.24345439999999996,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24177": {
+          "api_calls": 44,
+          "cost": 0.5310602499999999,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24570": {
+          "api_calls": 25,
+          "cost": 0.32621154999999996,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24627": {
+          "api_calls": 74,
+          "cost": 0.9829571499999998,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24637": {
+          "api_calls": 49,
+          "cost": 0.40897815,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24870": {
+          "api_calls": 40,
+          "cost": 0.5523258999999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-24970": {
+          "api_calls": 26,
+          "cost": 0.20406785,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25122": {
+          "api_calls": 38,
+          "cost": 0.5458180000000001,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25287": {
+          "api_calls": 41,
+          "cost": 0.29318380000000005,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25311": {
+          "api_calls": 52,
+          "cost": 0.6737636500000002,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-25332": {
+          "api_calls": 32,
+          "cost": 0.32993799999999995,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25479": {
+          "api_calls": 46,
+          "cost": 0.39866505,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-25775": {
+          "api_calls": 55,
+          "cost": 1.0093909,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25960": {
+          "api_calls": 36,
+          "cost": 0.4131826999999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-26113": {
+          "api_calls": 29,
+          "cost": 0.33122915,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26208": {
+          "api_calls": 34,
+          "cost": 0.3615472,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-26291": {
+          "api_calls": 48,
+          "cost": 0.46162129999999996,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26342": {
+          "api_calls": 45,
+          "cost": 0.43368499999999993,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26466": {
+          "api_calls": 43,
+          "cost": 0.45381314999999994,
+          "resolved": false
+        },
+        "mwaskom__seaborn-3069": {
+          "api_calls": 63,
+          "cost": 1.17943735,
+          "resolved": false
+        },
+        "mwaskom__seaborn-3187": {
+          "api_calls": 72,
+          "cost": 1.04829655,
+          "resolved": false
+        },
+        "pallets__flask-5014": {
+          "api_calls": 26,
+          "cost": 0.2427369,
+          "resolved": true
+        },
+        "psf__requests-1142": {
+          "api_calls": 54,
+          "cost": 0.5867281,
+          "resolved": true
+        },
+        "psf__requests-1724": {
+          "api_calls": 21,
+          "cost": 0.21901005,
+          "resolved": true
+        },
+        "psf__requests-1766": {
+          "api_calls": 14,
+          "cost": 0.24649169999999998,
+          "resolved": true
+        },
+        "psf__requests-1921": {
+          "api_calls": 60,
+          "cost": 0.44864785000000007,
+          "resolved": true
+        },
+        "psf__requests-2317": {
+          "api_calls": 45,
+          "cost": 0.4617570999999999,
+          "resolved": true
+        },
+        "psf__requests-2931": {
+          "api_calls": 43,
+          "cost": 0.39085829999999994,
+          "resolved": false
+        },
+        "psf__requests-5414": {
+          "api_calls": 27,
+          "cost": 0.3042434499999999,
+          "resolved": false
+        },
+        "psf__requests-6028": {
+          "api_calls": 37,
+          "cost": 0.6954136,
+          "resolved": false
+        },
+        "pydata__xarray-2905": {
+          "api_calls": 38,
+          "cost": 0.37558290000000005,
+          "resolved": true
+        },
+        "pydata__xarray-3095": {
+          "api_calls": 34,
+          "cost": 0.28500149999999996,
+          "resolved": true
+        },
+        "pydata__xarray-3151": {
+          "api_calls": 29,
+          "cost": 0.3116826999999999,
+          "resolved": true
+        },
+        "pydata__xarray-3305": {
+          "api_calls": 76,
+          "cost": 0.7266493500000001,
+          "resolved": true
+        },
+        "pydata__xarray-3677": {
+          "api_calls": 31,
+          "cost": 0.22816920000000002,
+          "resolved": true
+        },
+        "pydata__xarray-3993": {
+          "api_calls": 39,
+          "cost": 0.36899659999999995,
+          "resolved": true
+        },
+        "pydata__xarray-4075": {
+          "api_calls": 19,
+          "cost": 0.16164855000000003,
+          "resolved": true
+        },
+        "pydata__xarray-4094": {
+          "api_calls": 47,
+          "cost": 0.6048752499999999,
+          "resolved": true
+        },
+        "pydata__xarray-4356": {
+          "api_calls": 39,
+          "cost": 0.4718598500000001,
+          "resolved": true
+        },
+        "pydata__xarray-4629": {
+          "api_calls": 21,
+          "cost": 0.1254953,
+          "resolved": true
+        },
+        "pydata__xarray-4687": {
+          "api_calls": 38,
+          "cost": 0.5701342500000001,
+          "resolved": true
+        },
+        "pydata__xarray-4695": {
+          "api_calls": 31,
+          "cost": 0.22971060000000004,
+          "resolved": true
+        },
+        "pydata__xarray-4966": {
+          "api_calls": 41,
+          "cost": 0.38786194999999996,
+          "resolved": true
+        },
+        "pydata__xarray-6461": {
+          "api_calls": 48,
+          "cost": 0.6024693499999999,
+          "resolved": false
+        },
+        "pydata__xarray-6599": {
+          "api_calls": 44,
+          "cost": 0.6877328500000001,
+          "resolved": false
+        },
+        "pydata__xarray-6721": {
+          "api_calls": 43,
+          "cost": 0.41809389999999985,
+          "resolved": true
+        },
+        "pydata__xarray-6744": {
+          "api_calls": 25,
+          "cost": 0.20774670000000003,
+          "resolved": true
+        },
+        "pydata__xarray-6938": {
+          "api_calls": 32,
+          "cost": 0.28424795,
+          "resolved": false
+        },
+        "pydata__xarray-6992": {
+          "api_calls": 28,
+          "cost": 0.18656085,
+          "resolved": false
+        },
+        "pydata__xarray-7229": {
+          "api_calls": 60,
+          "cost": 0.8556590000000001,
+          "resolved": false
+        },
+        "pydata__xarray-7233": {
+          "api_calls": 24,
+          "cost": 0.1839607,
+          "resolved": true
+        },
+        "pydata__xarray-7393": {
+          "api_calls": 34,
+          "cost": 0.2752638,
+          "resolved": true
+        },
+        "pylint-dev__pylint-4551": {
+          "api_calls": 56,
+          "cost": 0.7598755499999997,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4604": {
+          "api_calls": 49,
+          "cost": 0.5339096000000001,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4661": {
+          "api_calls": 32,
+          "cost": 0.30984625,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4970": {
+          "api_calls": 34,
+          "cost": 0.35882454999999996,
+          "resolved": false
+        },
+        "pylint-dev__pylint-6386": {
+          "api_calls": 49,
+          "cost": 0.5870913999999999,
+          "resolved": true
+        },
+        "pylint-dev__pylint-6528": {
+          "api_calls": 54,
+          "cost": 1.0358922,
+          "resolved": false
+        },
+        "pylint-dev__pylint-6903": {
+          "api_calls": 19,
+          "cost": 0.1883777,
+          "resolved": true
+        },
+        "pylint-dev__pylint-7080": {
+          "api_calls": 110,
+          "cost": 2.2766366,
+          "resolved": false
+        },
+        "pylint-dev__pylint-7277": {
+          "api_calls": 27,
+          "cost": 0.60630045,
+          "resolved": false
+        },
+        "pylint-dev__pylint-8898": {
+          "api_calls": 64,
+          "cost": 1.2032356,
+          "resolved": true
+        },
+        "pytest-dev__pytest-10051": {
+          "api_calls": 18,
+          "cost": 0.13854225,
+          "resolved": true
+        },
+        "pytest-dev__pytest-10081": {
+          "api_calls": 26,
+          "cost": 0.34736659999999997,
+          "resolved": true
+        },
+        "pytest-dev__pytest-10356": {
+          "api_calls": 37,
+          "cost": 0.6773389,
+          "resolved": false
+        },
+        "pytest-dev__pytest-5262": {
+          "api_calls": 21,
+          "cost": 0.14677845,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5631": {
+          "api_calls": 22,
+          "cost": 0.18044145000000003,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5787": {
+          "api_calls": 52,
+          "cost": 0.7439092499999999,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5809": {
+          "api_calls": 14,
+          "cost": 0.12759320000000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5840": {
+          "api_calls": 47,
+          "cost": 1.28983785,
+          "resolved": false
+        },
+        "pytest-dev__pytest-6197": {
+          "api_calls": 60,
+          "cost": 1.5339155999999998,
+          "resolved": true
+        },
+        "pytest-dev__pytest-6202": {
+          "api_calls": 23,
+          "cost": 0.19231800000000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7205": {
+          "api_calls": 22,
+          "cost": 0.1267196,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7236": {
+          "api_calls": 32,
+          "cost": 0.30022055,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7324": {
+          "api_calls": 32,
+          "cost": 0.28640255,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7432": {
+          "api_calls": 21,
+          "cost": 0.17930885,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7490": {
+          "api_calls": 28,
+          "cost": 0.32326945,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7521": {
+          "api_calls": 28,
+          "cost": 0.23326975000000003,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7571": {
+          "api_calls": 27,
+          "cost": 0.25733085000000006,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7982": {
+          "api_calls": 28,
+          "cost": 0.21153090000000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-8399": {
+          "api_calls": 37,
+          "cost": 0.29702715,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10297": {
+          "api_calls": 21,
+          "cost": 0.19964174999999998,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10844": {
+          "api_calls": 22,
+          "cost": 0.2534847,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10908": {
+          "api_calls": 18,
+          "cost": 0.18589689999999998,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-11310": {
+          "api_calls": 39,
+          "cost": 0.3293003,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-11578": {
+          "api_calls": 42,
+          "cost": 0.5151027,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12585": {
+          "api_calls": 20,
+          "cost": 0.16346785,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12682": {
+          "api_calls": 57,
+          "cost": 0.8125050500000002,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12973": {
+          "api_calls": 26,
+          "cost": 0.22521555000000001,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13124": {
+          "api_calls": 26,
+          "cost": 0.31439449999999997,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13135": {
+          "api_calls": 19,
+          "cost": 0.1827987,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13142": {
+          "api_calls": 30,
+          "cost": 0.31362415,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-13328": {
+          "api_calls": 35,
+          "cost": 0.26115145000000006,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13439": {
+          "api_calls": 23,
+          "cost": 0.19881119999999997,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13496": {
+          "api_calls": 27,
+          "cost": 0.2799124999999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13779": {
+          "api_calls": 19,
+          "cost": 0.2946034,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14053": {
+          "api_calls": 19,
+          "cost": 0.13681255,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14087": {
+          "api_calls": 18,
+          "cost": 0.18047434999999995,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-14141": {
+          "api_calls": 16,
+          "cost": 0.15622949999999994,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14496": {
+          "api_calls": 27,
+          "cost": 0.30340975,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14629": {
+          "api_calls": 38,
+          "cost": 0.4344882499999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14710": {
+          "api_calls": 28,
+          "cost": 0.3069626,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14894": {
+          "api_calls": 31,
+          "cost": 0.29112825000000003,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14983": {
+          "api_calls": 30,
+          "cost": 0.3650724,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-15100": {
+          "api_calls": 15,
+          "cost": 0.11780930000000003,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25102": {
+          "api_calls": 82,
+          "cost": 1.3446065500000006,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-25232": {
+          "api_calls": 46,
+          "cost": 1.0120946499999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25747": {
+          "api_calls": 22,
+          "cost": 0.33265925,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-25931": {
+          "api_calls": 41,
+          "cost": 0.46584544999999994,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25973": {
+          "api_calls": 42,
+          "cost": 0.45441550000000014,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-26194": {
+          "api_calls": 56,
+          "cost": 0.79310735,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-26323": {
+          "api_calls": 44,
+          "cost": 0.41132980000000013,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-9288": {
+          "api_calls": 35,
+          "cost": 0.34075649999999996,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10323": {
+          "api_calls": 43,
+          "cost": 0.59005905,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-10435": {
+          "api_calls": 23,
+          "cost": 0.23531025,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10449": {
+          "api_calls": 38,
+          "cost": 0.3366929999999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10466": {
+          "api_calls": 24,
+          "cost": 0.21502494999999996,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10614": {
+          "api_calls": 54,
+          "cost": 0.8688428000000001,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-10673": {
+          "api_calls": 55,
+          "cost": 0.9649482499999995,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-11445": {
+          "api_calls": 25,
+          "cost": 0.20379519999999998,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-11510": {
+          "api_calls": 50,
+          "cost": 1.0258534999999998,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7440": {
+          "api_calls": 73,
+          "cost": 0.9851316999999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7454": {
+          "api_calls": 45,
+          "cost": 0.38258255,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7462": {
+          "api_calls": 19,
+          "cost": 0.15397375000000002,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7590": {
+          "api_calls": 70,
+          "cost": 1.18470065,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7748": {
+          "api_calls": 47,
+          "cost": 0.7386379,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7757": {
+          "api_calls": 23,
+          "cost": 0.202867,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7889": {
+          "api_calls": 25,
+          "cost": 0.24329759999999997,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7910": {
+          "api_calls": 27,
+          "cost": 0.25619474999999997,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7985": {
+          "api_calls": 40,
+          "cost": 0.6182617000000002,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8035": {
+          "api_calls": 47,
+          "cost": 0.5677161000000001,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8056": {
+          "api_calls": 59,
+          "cost": 0.7365029000000002,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8120": {
+          "api_calls": 28,
+          "cost": 0.2852769500000001,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8265": {
+          "api_calls": 36,
+          "cost": 0.44641135,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8269": {
+          "api_calls": 54,
+          "cost": 0.5186846,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8459": {
+          "api_calls": 56,
+          "cost": 0.8463766500000002,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8475": {
+          "api_calls": 32,
+          "cost": 0.3661462,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8548": {
+          "api_calls": 70,
+          "cost": 1.4646964499999997,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8551": {
+          "api_calls": 60,
+          "cost": 0.5482400000000001,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8593": {
+          "api_calls": 37,
+          "cost": 0.30259984999999995,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8595": {
+          "api_calls": 53,
+          "cost": 0.41975290000000004,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8621": {
+          "api_calls": 42,
+          "cost": 0.8530952499999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8638": {
+          "api_calls": 55,
+          "cost": 0.6183005499999997,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8721": {
+          "api_calls": 59,
+          "cost": 0.5564762000000002,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9229": {
+          "api_calls": 125,
+          "cost": 2.6613013000000008,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9230": {
+          "api_calls": 31,
+          "cost": 0.46264295000000005,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9258": {
+          "api_calls": 26,
+          "cost": 0.3219314,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9281": {
+          "api_calls": 25,
+          "cost": 0.17995005,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9320": {
+          "api_calls": 28,
+          "cost": 0.20476469999999994,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9367": {
+          "api_calls": 22,
+          "cost": 0.22031415,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9461": {
+          "api_calls": 84,
+          "cost": 1.30680935,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9591": {
+          "api_calls": 34,
+          "cost": 0.28257145,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9602": {
+          "api_calls": 56,
+          "cost": 0.99615425,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9658": {
+          "api_calls": 45,
+          "cost": 0.7241958499999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9673": {
+          "api_calls": 47,
+          "cost": 0.50941065,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9698": {
+          "api_calls": 35,
+          "cost": 0.21874334999999998,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9711": {
+          "api_calls": 52,
+          "cost": 0.48156325000000016,
+          "resolved": true
+        },
+        "sympy__sympy-11618": {
+          "api_calls": 35,
+          "cost": 0.4025244999999999,
+          "resolved": false
+        },
+        "sympy__sympy-12096": {
+          "api_calls": 53,
+          "cost": 0.5297747,
+          "resolved": false
+        },
+        "sympy__sympy-12419": {
+          "api_calls": 59,
+          "cost": 0.7606732,
+          "resolved": false
+        },
+        "sympy__sympy-12481": {
+          "api_calls": 34,
+          "cost": 0.30153725000000003,
+          "resolved": false
+        },
+        "sympy__sympy-12489": {
+          "api_calls": 68,
+          "cost": 1.2509447999999999,
+          "resolved": true
+        },
+        "sympy__sympy-13031": {
+          "api_calls": 73,
+          "cost": 0.6397069000000002,
+          "resolved": true
+        },
+        "sympy__sympy-13091": {
+          "api_calls": 65,
+          "cost": 0.6583262,
+          "resolved": true
+        },
+        "sympy__sympy-13372": {
+          "api_calls": 42,
+          "cost": 0.3999359,
+          "resolved": false
+        },
+        "sympy__sympy-13480": {
+          "api_calls": 44,
+          "cost": 0.2696631,
+          "resolved": true
+        },
+        "sympy__sympy-13551": {
+          "api_calls": 63,
+          "cost": 0.8903951000000001,
+          "resolved": true
+        },
+        "sympy__sympy-13615": {
+          "api_calls": 35,
+          "cost": 0.3703790999999999,
+          "resolved": true
+        },
+        "sympy__sympy-13647": {
+          "api_calls": 41,
+          "cost": 0.3351075,
+          "resolved": true
+        },
+        "sympy__sympy-13757": {
+          "api_calls": 56,
+          "cost": 0.38696280000000005,
+          "resolved": true
+        },
+        "sympy__sympy-13798": {
+          "api_calls": 96,
+          "cost": 1.1157404999999998,
+          "resolved": false
+        },
+        "sympy__sympy-13852": {
+          "api_calls": 40,
+          "cost": 0.36806735000000007,
+          "resolved": false
+        },
+        "sympy__sympy-13877": {
+          "api_calls": 66,
+          "cost": 0.6553715,
+          "resolved": true
+        },
+        "sympy__sympy-13878": {
+          "api_calls": 102,
+          "cost": 1.3049158499999995,
+          "resolved": false
+        },
+        "sympy__sympy-13974": {
+          "api_calls": 73,
+          "cost": 0.7472793999999997,
+          "resolved": false
+        },
+        "sympy__sympy-14248": {
+          "api_calls": 104,
+          "cost": 1.3986773500000003,
+          "resolved": false
+        },
+        "sympy__sympy-14531": {
+          "api_calls": 57,
+          "cost": 0.50547035,
+          "resolved": true
+        },
+        "sympy__sympy-14711": {
+          "api_calls": 48,
+          "cost": 0.38434094999999996,
+          "resolved": true
+        },
+        "sympy__sympy-14976": {
+          "api_calls": 30,
+          "cost": 0.2516213,
+          "resolved": false
+        },
+        "sympy__sympy-15017": {
+          "api_calls": 39,
+          "cost": 0.38106739999999995,
+          "resolved": true
+        },
+        "sympy__sympy-15345": {
+          "api_calls": 41,
+          "cost": 0.56778575,
+          "resolved": true
+        },
+        "sympy__sympy-15349": {
+          "api_calls": 18,
+          "cost": 0.0926926,
+          "resolved": true
+        },
+        "sympy__sympy-15599": {
+          "api_calls": 24,
+          "cost": 0.44493540000000004,
+          "resolved": true
+        },
+        "sympy__sympy-15809": {
+          "api_calls": 19,
+          "cost": 0.10074575000000001,
+          "resolved": true
+        },
+        "sympy__sympy-15875": {
+          "api_calls": 30,
+          "cost": 0.35033075,
+          "resolved": false
+        },
+        "sympy__sympy-15976": {
+          "api_calls": 31,
+          "cost": 0.37564065,
+          "resolved": false
+        },
+        "sympy__sympy-16450": {
+          "api_calls": 34,
+          "cost": 0.25031685000000004,
+          "resolved": true
+        },
+        "sympy__sympy-16597": {
+          "api_calls": 71,
+          "cost": 1.1531513,
+          "resolved": false
+        },
+        "sympy__sympy-16766": {
+          "api_calls": 25,
+          "cost": 0.2528361499999999,
+          "resolved": true
+        },
+        "sympy__sympy-16792": {
+          "api_calls": 62,
+          "cost": 0.9059396499999999,
+          "resolved": true
+        },
+        "sympy__sympy-16886": {
+          "api_calls": 8,
+          "cost": 0.06158424999999999,
+          "resolved": true
+        },
+        "sympy__sympy-17139": {
+          "api_calls": 26,
+          "cost": 0.30791740000000006,
+          "resolved": true
+        },
+        "sympy__sympy-17318": {
+          "api_calls": 29,
+          "cost": 0.3155914999999999,
+          "resolved": false
+        },
+        "sympy__sympy-17630": {
+          "api_calls": 34,
+          "cost": 0.37209515000000004,
+          "resolved": false
+        },
+        "sympy__sympy-17655": {
+          "api_calls": 39,
+          "cost": 0.5036058999999999,
+          "resolved": true
+        },
+        "sympy__sympy-18189": {
+          "api_calls": 39,
+          "cost": 0.47987905,
+          "resolved": true
+        },
+        "sympy__sympy-18199": {
+          "api_calls": 18,
+          "cost": 0.15860565000000001,
+          "resolved": false
+        },
+        "sympy__sympy-18211": {
+          "api_calls": 24,
+          "cost": 0.2971178000000001,
+          "resolved": false
+        },
+        "sympy__sympy-18698": {
+          "api_calls": 69,
+          "cost": 1.3854984499999998,
+          "resolved": true
+        },
+        "sympy__sympy-18763": {
+          "api_calls": 24,
+          "cost": 0.25322465,
+          "resolved": false
+        },
+        "sympy__sympy-19040": {
+          "api_calls": 78,
+          "cost": 1.3831832,
+          "resolved": true
+        },
+        "sympy__sympy-19346": {
+          "api_calls": 26,
+          "cost": 0.23297820000000002,
+          "resolved": true
+        },
+        "sympy__sympy-19495": {
+          "api_calls": 18,
+          "cost": 0.17215205000000003,
+          "resolved": true
+        },
+        "sympy__sympy-19637": {
+          "api_calls": 13,
+          "cost": 0.1366463,
+          "resolved": true
+        },
+        "sympy__sympy-19783": {
+          "api_calls": 26,
+          "cost": 0.4003433,
+          "resolved": true
+        },
+        "sympy__sympy-19954": {
+          "api_calls": 12,
+          "cost": 0.10598279999999999,
+          "resolved": true
+        },
+        "sympy__sympy-20154": {
+          "api_calls": 24,
+          "cost": 0.21769229999999998,
+          "resolved": true
+        },
+        "sympy__sympy-20428": {
+          "api_calls": 38,
+          "cost": 0.32328835,
+          "resolved": false
+        },
+        "sympy__sympy-20438": {
+          "api_calls": 43,
+          "cost": 0.5922570499999998,
+          "resolved": false
+        },
+        "sympy__sympy-20590": {
+          "api_calls": 16,
+          "cost": 0.12881504999999996,
+          "resolved": true
+        },
+        "sympy__sympy-20801": {
+          "api_calls": 36,
+          "cost": 0.34936965000000003,
+          "resolved": true
+        },
+        "sympy__sympy-20916": {
+          "api_calls": 20,
+          "cost": 0.18144490000000002,
+          "resolved": false
+        },
+        "sympy__sympy-21379": {
+          "api_calls": 26,
+          "cost": 0.24018260000000002,
+          "resolved": true
+        },
+        "sympy__sympy-21596": {
+          "api_calls": 34,
+          "cost": 0.4823566999999999,
+          "resolved": false
+        },
+        "sympy__sympy-21612": {
+          "api_calls": 35,
+          "cost": 0.55843725,
+          "resolved": true
+        },
+        "sympy__sympy-21847": {
+          "api_calls": 11,
+          "cost": 0.1303372,
+          "resolved": true
+        },
+        "sympy__sympy-21930": {
+          "api_calls": 27,
+          "cost": 0.22796689999999997,
+          "resolved": false
+        },
+        "sympy__sympy-22080": {
+          "api_calls": 68,
+          "cost": 1.0827435499999998,
+          "resolved": false
+        },
+        "sympy__sympy-22456": {
+          "api_calls": 45,
+          "cost": 0.7398181,
+          "resolved": true
+        },
+        "sympy__sympy-22714": {
+          "api_calls": 23,
+          "cost": 0.22238579999999997,
+          "resolved": true
+        },
+        "sympy__sympy-22914": {
+          "api_calls": 38,
+          "cost": 0.32615204999999997,
+          "resolved": true
+        },
+        "sympy__sympy-23262": {
+          "api_calls": 38,
+          "cost": 0.28831705,
+          "resolved": true
+        },
+        "sympy__sympy-23413": {
+          "api_calls": 20,
+          "cost": 0.4113298000000001,
+          "resolved": true
+        },
+        "sympy__sympy-23534": {
+          "api_calls": 17,
+          "cost": 0.10933265000000002,
+          "resolved": true
+        },
+        "sympy__sympy-23824": {
+          "api_calls": 12,
+          "cost": 0.11162549999999999,
+          "resolved": true
+        },
+        "sympy__sympy-23950": {
+          "api_calls": 52,
+          "cost": 0.5881249500000001,
+          "resolved": false
+        },
+        "sympy__sympy-24066": {
+          "api_calls": 38,
+          "cost": 0.59595025,
+          "resolved": true
+        },
+        "sympy__sympy-24213": {
+          "api_calls": 31,
+          "cost": 0.21960854999999993,
+          "resolved": true
+        },
+        "sympy__sympy-24443": {
+          "api_calls": 25,
+          "cost": 0.46856915,
+          "resolved": true
+        },
+        "sympy__sympy-24539": {
+          "api_calls": 19,
+          "cost": 0.127267,
+          "resolved": true
+        },
+        "sympy__sympy-24562": {
+          "api_calls": 18,
+          "cost": 0.17308025,
+          "resolved": true
+        },
+        "sympy__sympy-24661": {
+          "api_calls": 34,
+          "cost": 0.36787519999999996,
+          "resolved": false
+        }
+      }
+    },
+    {
+      "folder": "20260217_mini-v2.0.0_deepseek-3-2-high",
+      "instances": {
+        "astropy__astropy-12907": {
+          "api_calls": 114,
+          "cost": 0.6408506099999998,
+          "resolved": true
+        },
+        "astropy__astropy-13033": {
+          "api_calls": 90,
+          "cost": 0.5631447499999999,
+          "resolved": false
+        },
+        "astropy__astropy-13236": {
+          "api_calls": 85,
+          "cost": 0.30713140999999994,
+          "resolved": false
+        },
+        "astropy__astropy-13398": {
+          "api_calls": 48,
+          "cost": 0.18854973999999997,
+          "resolved": false
+        },
+        "astropy__astropy-13453": {
+          "api_calls": 95,
+          "cost": 0.49780097999999995,
+          "resolved": true
+        },
+        "astropy__astropy-13579": {
+          "api_calls": 61,
+          "cost": 0.32608592000000003,
+          "resolved": true
+        },
+        "astropy__astropy-13977": {
+          "api_calls": 89,
+          "cost": 0.42247893000000003,
+          "resolved": false
+        },
+        "astropy__astropy-14096": {
+          "api_calls": 102,
+          "cost": 0.4429137200000002,
+          "resolved": true
+        },
+        "astropy__astropy-14182": {
+          "api_calls": 58,
+          "cost": 0.20209824,
+          "resolved": true
+        },
+        "astropy__astropy-14309": {
+          "api_calls": 77,
+          "cost": 0.25389217999999997,
+          "resolved": true
+        },
+        "astropy__astropy-14365": {
+          "api_calls": 48,
+          "cost": 0.13460051999999997,
+          "resolved": false
+        },
+        "astropy__astropy-14369": {
+          "api_calls": 64,
+          "cost": 0.28584779,
+          "resolved": false
+        },
+        "astropy__astropy-14508": {
+          "api_calls": 68,
+          "cost": 0.3135128000000001,
+          "resolved": true
+        },
+        "astropy__astropy-14539": {
+          "api_calls": 93,
+          "cost": 0.49094314,
+          "resolved": true
+        },
+        "astropy__astropy-14598": {
+          "api_calls": 78,
+          "cost": 0.47566506,
+          "resolved": false
+        },
+        "astropy__astropy-14995": {
+          "api_calls": 76,
+          "cost": 0.29927406,
+          "resolved": true
+        },
+        "astropy__astropy-7166": {
+          "api_calls": 64,
+          "cost": 0.22881124000000005,
+          "resolved": true
+        },
+        "astropy__astropy-7336": {
+          "api_calls": 57,
+          "cost": 0.17646844,
+          "resolved": true
+        },
+        "astropy__astropy-7606": {
+          "api_calls": 70,
+          "cost": 0.21710833000000007,
+          "resolved": false
+        },
+        "astropy__astropy-7671": {
+          "api_calls": 58,
+          "cost": 0.22375573000000004,
+          "resolved": true
+        },
+        "astropy__astropy-8707": {
+          "api_calls": 64,
+          "cost": 0.23603155999999995,
+          "resolved": false
+        },
+        "astropy__astropy-8872": {
+          "api_calls": 106,
+          "cost": 0.47763695000000006,
+          "resolved": false
+        },
+        "django__django-10097": {
+          "api_calls": 91,
+          "cost": 0.62420768,
+          "resolved": false
+        },
+        "django__django-10554": {
+          "api_calls": 96,
+          "cost": 0.58688642,
+          "resolved": false
+        },
+        "django__django-10880": {
+          "api_calls": 78,
+          "cost": 0.29905542,
+          "resolved": true
+        },
+        "django__django-10914": {
+          "api_calls": 70,
+          "cost": 0.25243331999999996,
+          "resolved": true
+        },
+        "django__django-10973": {
+          "api_calls": 53,
+          "cost": 0.14548796000000003,
+          "resolved": false
+        },
+        "django__django-10999": {
+          "api_calls": 38,
+          "cost": 0.10982683000000001,
+          "resolved": false
+        },
+        "django__django-11066": {
+          "api_calls": 74,
+          "cost": 0.20534412000000002,
+          "resolved": true
+        },
+        "django__django-11087": {
+          "api_calls": 92,
+          "cost": 0.45804404000000004,
+          "resolved": false
+        },
+        "django__django-11095": {
+          "api_calls": 97,
+          "cost": 0.3195217,
+          "resolved": true
+        },
+        "django__django-11099": {
+          "api_calls": 103,
+          "cost": 0.38821378,
+          "resolved": true
+        },
+        "django__django-11119": {
+          "api_calls": 44,
+          "cost": 0.11643706,
+          "resolved": true
+        },
+        "django__django-11133": {
+          "api_calls": 78,
+          "cost": 0.33232553,
+          "resolved": true
+        },
+        "django__django-11138": {
+          "api_calls": 98,
+          "cost": 0.44238932,
+          "resolved": false
+        },
+        "django__django-11141": {
+          "api_calls": 78,
+          "cost": 0.2891974100000001,
+          "resolved": false
+        },
+        "django__django-11149": {
+          "api_calls": 94,
+          "cost": 0.5042350000000002,
+          "resolved": true
+        },
+        "django__django-11163": {
+          "api_calls": 54,
+          "cost": 0.12783663,
+          "resolved": true
+        },
+        "django__django-11179": {
+          "api_calls": 83,
+          "cost": 0.33591727000000005,
+          "resolved": true
+        },
+        "django__django-11206": {
+          "api_calls": 53,
+          "cost": 0.1595654900000001,
+          "resolved": true
+        },
+        "django__django-11211": {
+          "api_calls": 79,
+          "cost": 0.38646379,
+          "resolved": true
+        },
+        "django__django-11239": {
+          "api_calls": 63,
+          "cost": 0.1879546,
+          "resolved": true
+        },
+        "django__django-11265": {
+          "api_calls": 107,
+          "cost": 0.6687506899999998,
+          "resolved": true
+        },
+        "django__django-11276": {
+          "api_calls": 89,
+          "cost": 0.30493665999999997,
+          "resolved": true
+        },
+        "django__django-11292": {
+          "api_calls": 76,
+          "cost": 0.31846234000000007,
+          "resolved": true
+        },
+        "django__django-11299": {
+          "api_calls": 94,
+          "cost": 0.43314715000000004,
+          "resolved": true
+        },
+        "django__django-11333": {
+          "api_calls": 70,
+          "cost": 0.2618603300000001,
+          "resolved": true
+        },
+        "django__django-11400": {
+          "api_calls": 83,
+          "cost": 0.29067314000000005,
+          "resolved": false
+        },
+        "django__django-11433": {
+          "api_calls": 78,
+          "cost": 0.27880466,
+          "resolved": true
+        },
+        "django__django-11451": {
+          "api_calls": 64,
+          "cost": 0.22992946000000003,
+          "resolved": true
+        },
+        "django__django-11477": {
+          "api_calls": 95,
+          "cost": 0.5475919400000001,
+          "resolved": false
+        },
+        "django__django-11490": {
+          "api_calls": 83,
+          "cost": 0.3631176000000001,
+          "resolved": false
+        },
+        "django__django-11532": {
+          "api_calls": 111,
+          "cost": 0.5814250099999999,
+          "resolved": false
+        },
+        "django__django-11551": {
+          "api_calls": 71,
+          "cost": 0.26909363999999997,
+          "resolved": true
+        },
+        "django__django-11555": {
+          "api_calls": 153,
+          "cost": 0.9925646000000004,
+          "resolved": true
+        },
+        "django__django-11603": {
+          "api_calls": 56,
+          "cost": 0.16270753,
+          "resolved": true
+        },
+        "django__django-11728": {
+          "api_calls": 100,
+          "cost": 0.58709989,
+          "resolved": false
+        },
+        "django__django-11734": {
+          "api_calls": 197,
+          "cost": 1.8356020400000002,
+          "resolved": false
+        },
+        "django__django-11740": {
+          "api_calls": 129,
+          "cost": 0.7798586,
+          "resolved": true
+        },
+        "django__django-11749": {
+          "api_calls": 119,
+          "cost": 0.71098571,
+          "resolved": true
+        },
+        "django__django-11790": {
+          "api_calls": 68,
+          "cost": 0.25760707000000005,
+          "resolved": false
+        },
+        "django__django-11815": {
+          "api_calls": 72,
+          "cost": 0.30541241999999996,
+          "resolved": true
+        },
+        "django__django-11820": {
+          "api_calls": 83,
+          "cost": 0.41883615999999996,
+          "resolved": false
+        },
+        "django__django-11848": {
+          "api_calls": 54,
+          "cost": 0.20295339999999998,
+          "resolved": true
+        },
+        "django__django-11880": {
+          "api_calls": 72,
+          "cost": 0.2570229999999999,
+          "resolved": true
+        },
+        "django__django-11885": {
+          "api_calls": 86,
+          "cost": 0.5919459100000002,
+          "resolved": false
+        },
+        "django__django-11951": {
+          "api_calls": 49,
+          "cost": 0.13082145,
+          "resolved": true
+        },
+        "django__django-11964": {
+          "api_calls": 113,
+          "cost": 0.65075379,
+          "resolved": false
+        },
+        "django__django-11999": {
+          "api_calls": 81,
+          "cost": 0.3008696699999999,
+          "resolved": true
+        },
+        "django__django-12039": {
+          "api_calls": 79,
+          "cost": 0.32013047,
+          "resolved": true
+        },
+        "django__django-12050": {
+          "api_calls": 60,
+          "cost": 0.18296961999999994,
+          "resolved": true
+        },
+        "django__django-12125": {
+          "api_calls": 136,
+          "cost": 0.9770661,
+          "resolved": true
+        },
+        "django__django-12143": {
+          "api_calls": 80,
+          "cost": 0.3112891200000001,
+          "resolved": true
+        },
+        "django__django-12155": {
+          "api_calls": 49,
+          "cost": 0.17184864,
+          "resolved": true
+        },
+        "django__django-12193": {
+          "api_calls": 107,
+          "cost": 0.4890469200000001,
+          "resolved": true
+        },
+        "django__django-12209": {
+          "api_calls": 92,
+          "cost": 0.48633839999999984,
+          "resolved": true
+        },
+        "django__django-12262": {
+          "api_calls": 62,
+          "cost": 0.21221125000000002,
+          "resolved": true
+        },
+        "django__django-12273": {
+          "api_calls": 69,
+          "cost": 0.54698369,
+          "resolved": false
+        },
+        "django__django-12276": {
+          "api_calls": 58,
+          "cost": 0.15693638000000004,
+          "resolved": true
+        },
+        "django__django-12304": {
+          "api_calls": 72,
+          "cost": 0.23630993000000003,
+          "resolved": true
+        },
+        "django__django-12308": {
+          "api_calls": 95,
+          "cost": 0.38235139,
+          "resolved": false
+        },
+        "django__django-12325": {
+          "api_calls": 90,
+          "cost": 0.39177334999999996,
+          "resolved": false
+        },
+        "django__django-12406": {
+          "api_calls": 85,
+          "cost": 0.41746163999999997,
+          "resolved": false
+        },
+        "django__django-12419": {
+          "api_calls": 53,
+          "cost": 0.14618379,
+          "resolved": true
+        },
+        "django__django-12663": {
+          "api_calls": 104,
+          "cost": 0.5288352600000001,
+          "resolved": false
+        },
+        "django__django-12708": {
+          "api_calls": 64,
+          "cost": 0.27336843,
+          "resolved": true
+        },
+        "django__django-12713": {
+          "api_calls": 49,
+          "cost": 0.13969275000000003,
+          "resolved": true
+        },
+        "django__django-12741": {
+          "api_calls": 55,
+          "cost": 0.15342313000000002,
+          "resolved": true
+        },
+        "django__django-12754": {
+          "api_calls": 106,
+          "cost": 0.67480438,
+          "resolved": true
+        },
+        "django__django-12774": {
+          "api_calls": 83,
+          "cost": 0.32884963,
+          "resolved": true
+        },
+        "django__django-12858": {
+          "api_calls": 93,
+          "cost": 0.45125839,
+          "resolved": true
+        },
+        "django__django-12965": {
+          "api_calls": 91,
+          "cost": 0.4567440400000001,
+          "resolved": true
+        },
+        "django__django-13012": {
+          "api_calls": 72,
+          "cost": 0.28251523000000006,
+          "resolved": true
+        },
+        "django__django-13023": {
+          "api_calls": 77,
+          "cost": 0.26518542,
+          "resolved": true
+        },
+        "django__django-13028": {
+          "api_calls": 63,
+          "cost": 0.19579877999999998,
+          "resolved": true
+        },
+        "django__django-13033": {
+          "api_calls": 98,
+          "cost": 0.52762101,
+          "resolved": true
+        },
+        "django__django-13089": {
+          "api_calls": 89,
+          "cost": 0.42629859999999997,
+          "resolved": true
+        },
+        "django__django-13109": {
+          "api_calls": 63,
+          "cost": 0.17235498,
+          "resolved": true
+        },
+        "django__django-13112": {
+          "api_calls": 213,
+          "cost": 1.9961326000000001,
+          "resolved": true
+        },
+        "django__django-13121": {
+          "api_calls": 117,
+          "cost": 0.54633727,
+          "resolved": true
+        },
+        "django__django-13128": {
+          "api_calls": 130,
+          "cost": 0.84210241,
+          "resolved": true
+        },
+        "django__django-13158": {
+          "api_calls": 90,
+          "cost": 0.4215242399999999,
+          "resolved": true
+        },
+        "django__django-13195": {
+          "api_calls": 77,
+          "cost": 0.3380687100000001,
+          "resolved": false
+        },
+        "django__django-13212": {
+          "api_calls": 99,
+          "cost": 0.51940501,
+          "resolved": false
+        },
+        "django__django-13279": {
+          "api_calls": 73,
+          "cost": 0.34009248000000014,
+          "resolved": true
+        },
+        "django__django-13297": {
+          "api_calls": 71,
+          "cost": 0.25485042,
+          "resolved": true
+        },
+        "django__django-13315": {
+          "api_calls": 123,
+          "cost": 0.63511298,
+          "resolved": true
+        },
+        "django__django-13343": {
+          "api_calls": 90,
+          "cost": 0.34626529,
+          "resolved": true
+        },
+        "django__django-13344": {
+          "api_calls": 93,
+          "cost": 0.5811704700000001,
+          "resolved": false
+        },
+        "django__django-13346": {
+          "api_calls": 83,
+          "cost": 0.43719820000000015,
+          "resolved": true
+        },
+        "django__django-13363": {
+          "api_calls": 82,
+          "cost": 0.35174775999999996,
+          "resolved": true
+        },
+        "django__django-13401": {
+          "api_calls": 94,
+          "cost": 0.38928881000000004,
+          "resolved": false
+        },
+        "django__django-13406": {
+          "api_calls": 219,
+          "cost": 2.0370773799999995,
+          "resolved": false
+        },
+        "django__django-13410": {
+          "api_calls": 30,
+          "cost": 0.06417123999999999,
+          "resolved": true
+        },
+        "django__django-13417": {
+          "api_calls": 86,
+          "cost": 0.37143011000000004,
+          "resolved": true
+        },
+        "django__django-13449": {
+          "api_calls": 99,
+          "cost": 0.49142262000000025,
+          "resolved": true
+        },
+        "django__django-13512": {
+          "api_calls": 91,
+          "cost": 0.3323342899999999,
+          "resolved": false
+        },
+        "django__django-13513": {
+          "api_calls": 74,
+          "cost": 0.27543737,
+          "resolved": false
+        },
+        "django__django-13516": {
+          "api_calls": 116,
+          "cost": 0.5129746100000001,
+          "resolved": true
+        },
+        "django__django-13551": {
+          "api_calls": 59,
+          "cost": 0.25427347000000006,
+          "resolved": true
+        },
+        "django__django-13568": {
+          "api_calls": 110,
+          "cost": 0.6111010699999998,
+          "resolved": true
+        },
+        "django__django-13569": {
+          "api_calls": 105,
+          "cost": 0.47280489000000003,
+          "resolved": true
+        },
+        "django__django-13590": {
+          "api_calls": 76,
+          "cost": 0.23094197,
+          "resolved": true
+        },
+        "django__django-13658": {
+          "api_calls": 71,
+          "cost": 0.2407956200000001,
+          "resolved": true
+        },
+        "django__django-13670": {
+          "api_calls": 35,
+          "cost": 0.08917256,
+          "resolved": true
+        },
+        "django__django-13741": {
+          "api_calls": 74,
+          "cost": 0.25104929,
+          "resolved": true
+        },
+        "django__django-13786": {
+          "api_calls": 59,
+          "cost": 0.18991966000000002,
+          "resolved": true
+        },
+        "django__django-13794": {
+          "api_calls": 93,
+          "cost": 0.4091580200000002,
+          "resolved": false
+        },
+        "django__django-13807": {
+          "api_calls": 88,
+          "cost": 0.37656696999999995,
+          "resolved": true
+        },
+        "django__django-13809": {
+          "api_calls": 76,
+          "cost": 0.31853103000000005,
+          "resolved": true
+        },
+        "django__django-13810": {
+          "api_calls": 65,
+          "cost": 0.25308647,
+          "resolved": true
+        },
+        "django__django-13820": {
+          "api_calls": 62,
+          "cost": 0.19472615000000001,
+          "resolved": true
+        },
+        "django__django-13821": {
+          "api_calls": 72,
+          "cost": 0.24827588000000003,
+          "resolved": true
+        },
+        "django__django-13837": {
+          "api_calls": 67,
+          "cost": 0.3039306000000001,
+          "resolved": true
+        },
+        "django__django-13925": {
+          "api_calls": 104,
+          "cost": 0.5795576300000002,
+          "resolved": true
+        },
+        "django__django-13933": {
+          "api_calls": 84,
+          "cost": 0.28731490000000004,
+          "resolved": true
+        },
+        "django__django-13964": {
+          "api_calls": 92,
+          "cost": 0.4469852299999999,
+          "resolved": true
+        },
+        "django__django-14007": {
+          "api_calls": 108,
+          "cost": 0.57661341,
+          "resolved": true
+        },
+        "django__django-14011": {
+          "api_calls": 51,
+          "cost": 0.16454332,
+          "resolved": false
+        },
+        "django__django-14017": {
+          "api_calls": 132,
+          "cost": 0.7424886800000002,
+          "resolved": true
+        },
+        "django__django-14034": {
+          "api_calls": 75,
+          "cost": 0.3763381299999998,
+          "resolved": false
+        },
+        "django__django-14053": {
+          "api_calls": 66,
+          "cost": 0.30595289000000003,
+          "resolved": true
+        },
+        "django__django-14089": {
+          "api_calls": 59,
+          "cost": 0.15638470999999998,
+          "resolved": true
+        },
+        "django__django-14122": {
+          "api_calls": 122,
+          "cost": 0.6532711599999999,
+          "resolved": true
+        },
+        "django__django-14140": {
+          "api_calls": 48,
+          "cost": 0.14675959000000002,
+          "resolved": false
+        },
+        "django__django-14155": {
+          "api_calls": 90,
+          "cost": 0.39106484999999985,
+          "resolved": false
+        },
+        "django__django-14170": {
+          "api_calls": 74,
+          "cost": 0.3445531,
+          "resolved": false
+        },
+        "django__django-14238": {
+          "api_calls": 62,
+          "cost": 0.21240985,
+          "resolved": true
+        },
+        "django__django-14311": {
+          "api_calls": 68,
+          "cost": 0.2731328799999999,
+          "resolved": true
+        },
+        "django__django-14315": {
+          "api_calls": 56,
+          "cost": 0.16024850999999998,
+          "resolved": false
+        },
+        "django__django-14349": {
+          "api_calls": 79,
+          "cost": 0.30134933999999997,
+          "resolved": true
+        },
+        "django__django-14351": {
+          "api_calls": 112,
+          "cost": 0.6614443000000002,
+          "resolved": false
+        },
+        "django__django-14373": {
+          "api_calls": 51,
+          "cost": 0.14975079,
+          "resolved": true
+        },
+        "django__django-14376": {
+          "api_calls": 68,
+          "cost": 0.21934126000000004,
+          "resolved": true
+        },
+        "django__django-14404": {
+          "api_calls": 77,
+          "cost": 0.3028964400000001,
+          "resolved": true
+        },
+        "django__django-14434": {
+          "api_calls": 73,
+          "cost": 0.28622352,
+          "resolved": true
+        },
+        "django__django-14493": {
+          "api_calls": 46,
+          "cost": 0.12377697000000001,
+          "resolved": true
+        },
+        "django__django-14500": {
+          "api_calls": 169,
+          "cost": 1.4843331,
+          "resolved": false
+        },
+        "django__django-14534": {
+          "api_calls": 104,
+          "cost": 0.5917940499999998,
+          "resolved": false
+        },
+        "django__django-14539": {
+          "api_calls": 95,
+          "cost": 0.53309312,
+          "resolved": true
+        },
+        "django__django-14559": {
+          "api_calls": 70,
+          "cost": 0.30606407999999996,
+          "resolved": true
+        },
+        "django__django-14580": {
+          "api_calls": 70,
+          "cost": 0.24382376000000006,
+          "resolved": true
+        },
+        "django__django-14608": {
+          "api_calls": 74,
+          "cost": 0.26473461000000004,
+          "resolved": true
+        },
+        "django__django-14631": {
+          "api_calls": 107,
+          "cost": 0.5556526199999997,
+          "resolved": true
+        },
+        "django__django-14672": {
+          "api_calls": 63,
+          "cost": 0.21500692000000002,
+          "resolved": true
+        },
+        "django__django-14725": {
+          "api_calls": 123,
+          "cost": 0.8872123700000002,
+          "resolved": false
+        },
+        "django__django-14752": {
+          "api_calls": 54,
+          "cost": 0.14837894999999993,
+          "resolved": true
+        },
+        "django__django-14765": {
+          "api_calls": 71,
+          "cost": 0.24392290000000003,
+          "resolved": true
+        },
+        "django__django-14771": {
+          "api_calls": 64,
+          "cost": 0.25327882,
+          "resolved": true
+        },
+        "django__django-14787": {
+          "api_calls": 42,
+          "cost": 0.09333996999999997,
+          "resolved": true
+        },
+        "django__django-14792": {
+          "api_calls": 106,
+          "cost": 0.6372121000000004,
+          "resolved": true
+        },
+        "django__django-14855": {
+          "api_calls": 121,
+          "cost": 0.6015112500000002,
+          "resolved": true
+        },
+        "django__django-14915": {
+          "api_calls": 65,
+          "cost": 0.17434182,
+          "resolved": true
+        },
+        "django__django-14999": {
+          "api_calls": 100,
+          "cost": 0.5155494999999999,
+          "resolved": true
+        },
+        "django__django-15022": {
+          "api_calls": 93,
+          "cost": 0.5743366100000001,
+          "resolved": false
+        },
+        "django__django-15037": {
+          "api_calls": 83,
+          "cost": 0.4558824,
+          "resolved": true
+        },
+        "django__django-15098": {
+          "api_calls": 105,
+          "cost": 0.6014175099999999,
+          "resolved": false
+        },
+        "django__django-15103": {
+          "api_calls": 83,
+          "cost": 0.2816138800000001,
+          "resolved": true
+        },
+        "django__django-15104": {
+          "api_calls": 62,
+          "cost": 0.18841088,
+          "resolved": true
+        },
+        "django__django-15127": {
+          "api_calls": 58,
+          "cost": 0.2248848,
+          "resolved": true
+        },
+        "django__django-15128": {
+          "api_calls": 98,
+          "cost": 0.5773944,
+          "resolved": true
+        },
+        "django__django-15161": {
+          "api_calls": 97,
+          "cost": 0.35959601,
+          "resolved": true
+        },
+        "django__django-15252": {
+          "api_calls": 85,
+          "cost": 0.38877913,
+          "resolved": false
+        },
+        "django__django-15268": {
+          "api_calls": 120,
+          "cost": 0.7565192300000002,
+          "resolved": true
+        },
+        "django__django-15277": {
+          "api_calls": 52,
+          "cost": 0.14520122,
+          "resolved": true
+        },
+        "django__django-15278": {
+          "api_calls": 95,
+          "cost": 0.46436716999999994,
+          "resolved": true
+        },
+        "django__django-15280": {
+          "api_calls": 126,
+          "cost": 1.02383765,
+          "resolved": false
+        },
+        "django__django-15315": {
+          "api_calls": 85,
+          "cost": 0.3204554699999999,
+          "resolved": true
+        },
+        "django__django-15368": {
+          "api_calls": 89,
+          "cost": 0.33695055000000007,
+          "resolved": true
+        },
+        "django__django-15375": {
+          "api_calls": 115,
+          "cost": 0.6300414300000002,
+          "resolved": true
+        },
+        "django__django-15380": {
+          "api_calls": 99,
+          "cost": 0.5318046900000001,
+          "resolved": true
+        },
+        "django__django-15382": {
+          "api_calls": 119,
+          "cost": 0.5556867000000002,
+          "resolved": true
+        },
+        "django__django-15467": {
+          "api_calls": 67,
+          "cost": 0.16875512000000004,
+          "resolved": true
+        },
+        "django__django-15499": {
+          "api_calls": 115,
+          "cost": 0.57861795,
+          "resolved": true
+        },
+        "django__django-15503": {
+          "api_calls": 148,
+          "cost": 1.2497898499999995,
+          "resolved": false
+        },
+        "django__django-15525": {
+          "api_calls": 82,
+          "cost": 0.45479883000000015,
+          "resolved": true
+        },
+        "django__django-15554": {
+          "api_calls": 100,
+          "cost": 0.5519494700000002,
+          "resolved": true
+        },
+        "django__django-15561": {
+          "api_calls": 56,
+          "cost": 0.21218170000000003,
+          "resolved": true
+        },
+        "django__django-15563": {
+          "api_calls": 138,
+          "cost": 1.07265304,
+          "resolved": true
+        },
+        "django__django-15569": {
+          "api_calls": 48,
+          "cost": 0.10175099000000004,
+          "resolved": true
+        },
+        "django__django-15572": {
+          "api_calls": 60,
+          "cost": 0.21803003999999998,
+          "resolved": true
+        },
+        "django__django-15629": {
+          "api_calls": 102,
+          "cost": 0.57422222,
+          "resolved": false
+        },
+        "django__django-15695": {
+          "api_calls": 91,
+          "cost": 0.4332851200000001,
+          "resolved": false
+        },
+        "django__django-15731": {
+          "api_calls": 79,
+          "cost": 0.24176841999999998,
+          "resolved": true
+        },
+        "django__django-15732": {
+          "api_calls": 95,
+          "cost": 0.47779069999999996,
+          "resolved": false
+        },
+        "django__django-15741": {
+          "api_calls": 89,
+          "cost": 0.3472165799999999,
+          "resolved": true
+        },
+        "django__django-15814": {
+          "api_calls": 64,
+          "cost": 0.26991713,
+          "resolved": true
+        },
+        "django__django-15851": {
+          "api_calls": 73,
+          "cost": 0.28472050000000004,
+          "resolved": true
+        },
+        "django__django-15863": {
+          "api_calls": 85,
+          "cost": 0.3441802599999999,
+          "resolved": true
+        },
+        "django__django-15916": {
+          "api_calls": 68,
+          "cost": 0.36588958,
+          "resolved": false
+        },
+        "django__django-15930": {
+          "api_calls": 99,
+          "cost": 0.4421359000000002,
+          "resolved": true
+        },
+        "django__django-15957": {
+          "api_calls": 109,
+          "cost": 0.6877992800000001,
+          "resolved": false
+        },
+        "django__django-15973": {
+          "api_calls": 110,
+          "cost": 0.65013549,
+          "resolved": true
+        },
+        "django__django-15987": {
+          "api_calls": 56,
+          "cost": 0.18348188000000004,
+          "resolved": true
+        },
+        "django__django-16032": {
+          "api_calls": 221,
+          "cost": 1.6069484399999998,
+          "resolved": true
+        },
+        "django__django-16082": {
+          "api_calls": 91,
+          "cost": 0.3887051899999999,
+          "resolved": true
+        },
+        "django__django-16100": {
+          "api_calls": 101,
+          "cost": 0.5536857700000002,
+          "resolved": false
+        },
+        "django__django-16116": {
+          "api_calls": 88,
+          "cost": 0.4543918600000001,
+          "resolved": true
+        },
+        "django__django-16136": {
+          "api_calls": 82,
+          "cost": 0.3505604400000001,
+          "resolved": true
+        },
+        "django__django-16139": {
+          "api_calls": 66,
+          "cost": 0.23488640000000005,
+          "resolved": true
+        },
+        "django__django-16145": {
+          "api_calls": 65,
+          "cost": 0.2746393,
+          "resolved": true
+        },
+        "django__django-16255": {
+          "api_calls": 48,
+          "cost": 0.15857179999999993,
+          "resolved": true
+        },
+        "django__django-16256": {
+          "api_calls": 89,
+          "cost": 0.40315091000000003,
+          "resolved": false
+        },
+        "django__django-16263": {
+          "api_calls": 126,
+          "cost": 0.6161029599999999,
+          "resolved": false
+        },
+        "django__django-16315": {
+          "api_calls": 84,
+          "cost": 0.37570382,
+          "resolved": true
+        },
+        "django__django-16333": {
+          "api_calls": 66,
+          "cost": 0.2349317399999999,
+          "resolved": true
+        },
+        "django__django-16429": {
+          "api_calls": 56,
+          "cost": 0.18010849,
+          "resolved": true
+        },
+        "django__django-16454": {
+          "api_calls": 81,
+          "cost": 0.3459309099999999,
+          "resolved": true
+        },
+        "django__django-16485": {
+          "api_calls": 41,
+          "cost": 0.17526719000000002,
+          "resolved": true
+        },
+        "django__django-16493": {
+          "api_calls": 61,
+          "cost": 0.20607225,
+          "resolved": true
+        },
+        "django__django-16502": {
+          "api_calls": 93,
+          "cost": 0.46071904,
+          "resolved": false
+        },
+        "django__django-16527": {
+          "api_calls": 65,
+          "cost": 0.22903214999999993,
+          "resolved": true
+        },
+        "django__django-16560": {
+          "api_calls": 102,
+          "cost": 0.5294365399999997,
+          "resolved": true
+        },
+        "django__django-16569": {
+          "api_calls": 41,
+          "cost": 0.09120965999999997,
+          "resolved": true
+        },
+        "django__django-16595": {
+          "api_calls": 67,
+          "cost": 0.22923317,
+          "resolved": true
+        },
+        "django__django-16612": {
+          "api_calls": 76,
+          "cost": 0.21341917,
+          "resolved": true
+        },
+        "django__django-16631": {
+          "api_calls": 100,
+          "cost": 0.5299759400000001,
+          "resolved": false
+        },
+        "django__django-16642": {
+          "api_calls": 62,
+          "cost": 0.19598793999999997,
+          "resolved": false
+        },
+        "django__django-16661": {
+          "api_calls": 72,
+          "cost": 0.33579082999999993,
+          "resolved": true
+        },
+        "django__django-16662": {
+          "api_calls": 63,
+          "cost": 0.21874936999999994,
+          "resolved": true
+        },
+        "django__django-16667": {
+          "api_calls": 131,
+          "cost": 0.66267161,
+          "resolved": false
+        },
+        "django__django-16801": {
+          "api_calls": 70,
+          "cost": 0.20348851000000004,
+          "resolved": true
+        },
+        "django__django-16819": {
+          "api_calls": 104,
+          "cost": 0.59732673,
+          "resolved": true
+        },
+        "django__django-16877": {
+          "api_calls": 71,
+          "cost": 0.20700109000000003,
+          "resolved": true
+        },
+        "django__django-16899": {
+          "api_calls": 66,
+          "cost": 0.23033285999999997,
+          "resolved": true
+        },
+        "django__django-16901": {
+          "api_calls": 95,
+          "cost": 0.5369641500000001,
+          "resolved": true
+        },
+        "django__django-16938": {
+          "api_calls": 88,
+          "cost": 0.36741389,
+          "resolved": true
+        },
+        "django__django-16950": {
+          "api_calls": 101,
+          "cost": 0.5646592299999998,
+          "resolved": true
+        },
+        "django__django-17029": {
+          "api_calls": 49,
+          "cost": 0.11418443,
+          "resolved": true
+        },
+        "django__django-17084": {
+          "api_calls": 92,
+          "cost": 0.4781385000000001,
+          "resolved": true
+        },
+        "django__django-17087": {
+          "api_calls": 96,
+          "cost": 0.42308029999999996,
+          "resolved": true
+        },
+        "django__django-7530": {
+          "api_calls": 86,
+          "cost": 0.36508241999999985,
+          "resolved": true
+        },
+        "django__django-9296": {
+          "api_calls": 51,
+          "cost": 0.14413252000000001,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-13989": {
+          "api_calls": 54,
+          "cost": 0.17061449999999997,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-14623": {
+          "api_calls": 86,
+          "cost": 0.44915875,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-20488": {
+          "api_calls": 83,
+          "cost": 0.3650148899999999,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-20676": {
+          "api_calls": 57,
+          "cost": 0.21183123999999998,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-20826": {
+          "api_calls": 139,
+          "cost": 1.0856044999999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-20859": {
+          "api_calls": 79,
+          "cost": 0.2508154,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-21568": {
+          "api_calls": 131,
+          "cost": 1.05384554,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-22719": {
+          "api_calls": 102,
+          "cost": 0.50897389,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-22865": {
+          "api_calls": 72,
+          "cost": 0.3462915599999999,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-22871": {
+          "api_calls": 69,
+          "cost": 0.31873338000000007,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23299": {
+          "api_calls": 97,
+          "cost": 0.6220371700000004,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-23314": {
+          "api_calls": 68,
+          "cost": 0.23310969999999995,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23412": {
+          "api_calls": 95,
+          "cost": 0.40792212,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-23476": {
+          "api_calls": 110,
+          "cost": 0.4696547799999998,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-24026": {
+          "api_calls": 79,
+          "cost": 0.33978981000000014,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24149": {
+          "api_calls": 82,
+          "cost": 0.35034333999999995,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24177": {
+          "api_calls": 146,
+          "cost": 1.16134443,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-24570": {
+          "api_calls": 62,
+          "cost": 0.27647145,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24627": {
+          "api_calls": 145,
+          "cost": 0.76050535,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24637": {
+          "api_calls": 99,
+          "cost": 0.48328490999999996,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-24870": {
+          "api_calls": 57,
+          "cost": 0.4168212599999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-24970": {
+          "api_calls": 89,
+          "cost": 0.40118711000000007,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25122": {
+          "api_calls": 78,
+          "cost": 0.3384357999999999,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25287": {
+          "api_calls": 106,
+          "cost": 0.41065993,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25311": {
+          "api_calls": 156,
+          "cost": 1.04845204,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-25332": {
+          "api_calls": 90,
+          "cost": 0.3724826599999999,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-25479": {
+          "api_calls": 102,
+          "cost": 0.55004455,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-25775": {
+          "api_calls": 141,
+          "cost": 0.8901897199999999,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-25960": {
+          "api_calls": 85,
+          "cost": 0.41279344999999995,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-26113": {
+          "api_calls": 85,
+          "cost": 0.45005795000000004,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26208": {
+          "api_calls": 111,
+          "cost": 0.6495237100000001,
+          "resolved": false
+        },
+        "matplotlib__matplotlib-26291": {
+          "api_calls": 88,
+          "cost": 0.4516491000000001,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26342": {
+          "api_calls": 60,
+          "cost": 0.22000338,
+          "resolved": true
+        },
+        "matplotlib__matplotlib-26466": {
+          "api_calls": 95,
+          "cost": 0.46271265,
+          "resolved": false
+        },
+        "mwaskom__seaborn-3069": {
+          "api_calls": 101,
+          "cost": 0.6005173700000002,
+          "resolved": true
+        },
+        "mwaskom__seaborn-3187": {
+          "api_calls": 124,
+          "cost": 0.8616017300000002,
+          "resolved": false
+        },
+        "pallets__flask-5014": {
+          "api_calls": 57,
+          "cost": 0.20991968000000005,
+          "resolved": true
+        },
+        "psf__requests-1142": {
+          "api_calls": 79,
+          "cost": 0.31554340999999997,
+          "resolved": true
+        },
+        "psf__requests-1724": {
+          "api_calls": 156,
+          "cost": 0.9117767000000002,
+          "resolved": false
+        },
+        "psf__requests-1766": {
+          "api_calls": 98,
+          "cost": 0.4131717599999999,
+          "resolved": true
+        },
+        "psf__requests-1921": {
+          "api_calls": 117,
+          "cost": 0.5271210999999998,
+          "resolved": true
+        },
+        "psf__requests-2317": {
+          "api_calls": 131,
+          "cost": 0.48015834999999985,
+          "resolved": true
+        },
+        "psf__requests-2931": {
+          "api_calls": 77,
+          "cost": 0.23793789,
+          "resolved": false
+        },
+        "psf__requests-5414": {
+          "api_calls": 95,
+          "cost": 0.3559257199999999,
+          "resolved": false
+        },
+        "psf__requests-6028": {
+          "api_calls": 134,
+          "cost": 0.68215997,
+          "resolved": false
+        },
+        "pydata__xarray-2905": {
+          "api_calls": 111,
+          "cost": 0.52404851,
+          "resolved": true
+        },
+        "pydata__xarray-3095": {
+          "api_calls": 59,
+          "cost": 0.24154815999999998,
+          "resolved": true
+        },
+        "pydata__xarray-3151": {
+          "api_calls": 58,
+          "cost": 0.19144148000000002,
+          "resolved": true
+        },
+        "pydata__xarray-3305": {
+          "api_calls": 103,
+          "cost": 0.5550799600000001,
+          "resolved": true
+        },
+        "pydata__xarray-3677": {
+          "api_calls": 79,
+          "cost": 0.30684878000000004,
+          "resolved": true
+        },
+        "pydata__xarray-3993": {
+          "api_calls": 99,
+          "cost": 0.40611798,
+          "resolved": true
+        },
+        "pydata__xarray-4075": {
+          "api_calls": 118,
+          "cost": 0.65684896,
+          "resolved": true
+        },
+        "pydata__xarray-4094": {
+          "api_calls": 69,
+          "cost": 0.30152046,
+          "resolved": true
+        },
+        "pydata__xarray-4356": {
+          "api_calls": 107,
+          "cost": 0.4902804100000001,
+          "resolved": true
+        },
+        "pydata__xarray-4629": {
+          "api_calls": 54,
+          "cost": 0.13817916,
+          "resolved": true
+        },
+        "pydata__xarray-4687": {
+          "api_calls": 129,
+          "cost": 0.7233274300000001,
+          "resolved": false
+        },
+        "pydata__xarray-4695": {
+          "api_calls": 82,
+          "cost": 0.40651626,
+          "resolved": true
+        },
+        "pydata__xarray-4966": {
+          "api_calls": 54,
+          "cost": 0.17172092999999997,
+          "resolved": true
+        },
+        "pydata__xarray-6461": {
+          "api_calls": 126,
+          "cost": 0.76726064,
+          "resolved": true
+        },
+        "pydata__xarray-6599": {
+          "api_calls": 71,
+          "cost": 0.34857527999999993,
+          "resolved": false
+        },
+        "pydata__xarray-6721": {
+          "api_calls": 127,
+          "cost": 0.73295492,
+          "resolved": true
+        },
+        "pydata__xarray-6744": {
+          "api_calls": 52,
+          "cost": 0.18764215999999997,
+          "resolved": true
+        },
+        "pydata__xarray-6938": {
+          "api_calls": 66,
+          "cost": 0.31951702,
+          "resolved": false
+        },
+        "pydata__xarray-6992": {
+          "api_calls": 80,
+          "cost": 0.36699713,
+          "resolved": false
+        },
+        "pydata__xarray-7229": {
+          "api_calls": 121,
+          "cost": 0.6724641100000001,
+          "resolved": false
+        },
+        "pydata__xarray-7233": {
+          "api_calls": 68,
+          "cost": 0.25465451000000006,
+          "resolved": true
+        },
+        "pydata__xarray-7393": {
+          "api_calls": 134,
+          "cost": 0.7276233800000002,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4551": {
+          "api_calls": 131,
+          "cost": 0.8433672,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4604": {
+          "api_calls": 123,
+          "cost": 0.6251496600000003,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4661": {
+          "api_calls": 70,
+          "cost": 0.2640150200000001,
+          "resolved": false
+        },
+        "pylint-dev__pylint-4970": {
+          "api_calls": 79,
+          "cost": 0.37364011,
+          "resolved": false
+        },
+        "pylint-dev__pylint-6386": {
+          "api_calls": 78,
+          "cost": 0.35038353999999994,
+          "resolved": true
+        },
+        "pylint-dev__pylint-6528": {
+          "api_calls": 176,
+          "cost": 1.20383115,
+          "resolved": false
+        },
+        "pylint-dev__pylint-6903": {
+          "api_calls": 63,
+          "cost": 0.24391248999999995,
+          "resolved": true
+        },
+        "pylint-dev__pylint-7080": {
+          "api_calls": 149,
+          "cost": 1.5170964200000006,
+          "resolved": false
+        },
+        "pylint-dev__pylint-7277": {
+          "api_calls": 54,
+          "cost": 0.17340747,
+          "resolved": false
+        },
+        "pylint-dev__pylint-8898": {
+          "api_calls": 109,
+          "cost": 0.6512622400000001,
+          "resolved": false
+        },
+        "pytest-dev__pytest-10051": {
+          "api_calls": 58,
+          "cost": 0.19768613000000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-10081": {
+          "api_calls": 66,
+          "cost": 0.25417295,
+          "resolved": true
+        },
+        "pytest-dev__pytest-10356": {
+          "api_calls": 91,
+          "cost": 0.54182387,
+          "resolved": false
+        },
+        "pytest-dev__pytest-5262": {
+          "api_calls": 58,
+          "cost": 0.15836176000000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5631": {
+          "api_calls": 57,
+          "cost": 0.18193870000000004,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5787": {
+          "api_calls": 108,
+          "cost": 0.71730974,
+          "resolved": false
+        },
+        "pytest-dev__pytest-5809": {
+          "api_calls": 42,
+          "cost": 0.11315315999999999,
+          "resolved": true
+        },
+        "pytest-dev__pytest-5840": {
+          "api_calls": 78,
+          "cost": 0.34815134999999986,
+          "resolved": false
+        },
+        "pytest-dev__pytest-6197": {
+          "api_calls": 117,
+          "cost": 0.73688693,
+          "resolved": false
+        },
+        "pytest-dev__pytest-6202": {
+          "api_calls": 80,
+          "cost": 0.26690013000000007,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7205": {
+          "api_calls": 68,
+          "cost": 0.22883536000000002,
+          "resolved": false
+        },
+        "pytest-dev__pytest-7236": {
+          "api_calls": 127,
+          "cost": 0.8713522300000002,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7324": {
+          "api_calls": 78,
+          "cost": 0.37529751,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7432": {
+          "api_calls": 62,
+          "cost": 0.26199149999999993,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7490": {
+          "api_calls": 84,
+          "cost": 0.46361728999999996,
+          "resolved": false
+        },
+        "pytest-dev__pytest-7521": {
+          "api_calls": 65,
+          "cost": 0.2366760400000001,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7571": {
+          "api_calls": 116,
+          "cost": 0.54910299,
+          "resolved": true
+        },
+        "pytest-dev__pytest-7982": {
+          "api_calls": 48,
+          "cost": 0.13897477,
+          "resolved": true
+        },
+        "pytest-dev__pytest-8399": {
+          "api_calls": 64,
+          "cost": 0.20064669,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10297": {
+          "api_calls": 104,
+          "cost": 0.5794805500000001,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10844": {
+          "api_calls": 64,
+          "cost": 0.26490070999999993,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-10908": {
+          "api_calls": 145,
+          "cost": 0.8245115500000001,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-11310": {
+          "api_calls": 123,
+          "cost": 0.7685581099999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-11578": {
+          "api_calls": 54,
+          "cost": 0.21596747000000005,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12585": {
+          "api_calls": 69,
+          "cost": 0.2531788099999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12682": {
+          "api_calls": 81,
+          "cost": 0.38688248999999997,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-12973": {
+          "api_calls": 70,
+          "cost": 0.24890421,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13124": {
+          "api_calls": 84,
+          "cost": 0.42988725000000017,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13135": {
+          "api_calls": 53,
+          "cost": 0.17406326999999994,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13142": {
+          "api_calls": 106,
+          "cost": 0.57942822,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-13328": {
+          "api_calls": 86,
+          "cost": 0.39814584999999997,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13439": {
+          "api_calls": 73,
+          "cost": 0.25984560000000007,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13496": {
+          "api_calls": 74,
+          "cost": 0.32655215,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-13779": {
+          "api_calls": 84,
+          "cost": 0.29194033,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14053": {
+          "api_calls": 83,
+          "cost": 0.37264490999999994,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14087": {
+          "api_calls": 57,
+          "cost": 0.16408399999999998,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-14141": {
+          "api_calls": 34,
+          "cost": 0.06865083,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14496": {
+          "api_calls": 89,
+          "cost": 0.40030965,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14629": {
+          "api_calls": 114,
+          "cost": 0.6775644599999999,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14710": {
+          "api_calls": 77,
+          "cost": 0.32203532,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14894": {
+          "api_calls": 82,
+          "cost": 0.33518854999999986,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-14983": {
+          "api_calls": 84,
+          "cost": 0.31026972999999997,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-15100": {
+          "api_calls": 42,
+          "cost": 0.10362484000000001,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25102": {
+          "api_calls": 71,
+          "cost": 0.34032716,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25232": {
+          "api_calls": 79,
+          "cost": 0.34431954000000004,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25747": {
+          "api_calls": 116,
+          "cost": 0.7950955899999996,
+          "resolved": false
+        },
+        "scikit-learn__scikit-learn-25931": {
+          "api_calls": 60,
+          "cost": 0.19005224000000004,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-25973": {
+          "api_calls": 144,
+          "cost": 1.0638792199999998,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-26194": {
+          "api_calls": 93,
+          "cost": 0.47411829999999994,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-26323": {
+          "api_calls": 83,
+          "cost": 0.30488261,
+          "resolved": true
+        },
+        "scikit-learn__scikit-learn-9288": {
+          "api_calls": 54,
+          "cost": 0.20606054000000001,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10323": {
+          "api_calls": 153,
+          "cost": 1.1730191500000002,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-10435": {
+          "api_calls": 111,
+          "cost": 0.46606572999999984,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-10449": {
+          "api_calls": 72,
+          "cost": 0.24000671000000004,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10466": {
+          "api_calls": 58,
+          "cost": 0.25449246000000003,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-10614": {
+          "api_calls": 76,
+          "cost": 0.35791826,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-10673": {
+          "api_calls": 112,
+          "cost": 0.79494012,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-11445": {
+          "api_calls": 66,
+          "cost": 0.24698482999999996,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-11510": {
+          "api_calls": 152,
+          "cost": 1.1247922599999998,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7440": {
+          "api_calls": 122,
+          "cost": 0.75551583,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7454": {
+          "api_calls": 140,
+          "cost": 0.8092488600000002,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7462": {
+          "api_calls": 53,
+          "cost": 0.16360746,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7590": {
+          "api_calls": 154,
+          "cost": 0.9595858999999998,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7748": {
+          "api_calls": 97,
+          "cost": 0.55469152,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-7757": {
+          "api_calls": 75,
+          "cost": 0.33550611,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7889": {
+          "api_calls": 65,
+          "cost": 0.22245640000000003,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7910": {
+          "api_calls": 52,
+          "cost": 0.17997065999999998,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-7985": {
+          "api_calls": 73,
+          "cost": 0.38988241000000007,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8035": {
+          "api_calls": 132,
+          "cost": 0.7929311599999996,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8056": {
+          "api_calls": 250,
+          "cost": 2.5219146299999995,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8120": {
+          "api_calls": 63,
+          "cost": 0.20536439,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8265": {
+          "api_calls": 137,
+          "cost": 0.7494078300000002,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8269": {
+          "api_calls": 50,
+          "cost": 0.15315717999999995,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8459": {
+          "api_calls": 119,
+          "cost": 0.7547412400000001,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8475": {
+          "api_calls": 61,
+          "cost": 0.18551975,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8548": {
+          "api_calls": 103,
+          "cost": 0.5781715499999999,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8551": {
+          "api_calls": 242,
+          "cost": 2.1931892900000007,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8593": {
+          "api_calls": 108,
+          "cost": 0.4776286199999998,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8595": {
+          "api_calls": 67,
+          "cost": 0.22208682999999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8621": {
+          "api_calls": 68,
+          "cost": 0.35181872,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-8638": {
+          "api_calls": 121,
+          "cost": 0.7880679099999998,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-8721": {
+          "api_calls": 97,
+          "cost": 0.40692377,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9229": {
+          "api_calls": 192,
+          "cost": 2.2789197899999984,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9230": {
+          "api_calls": 133,
+          "cost": 0.7828445399999998,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9258": {
+          "api_calls": 140,
+          "cost": 1.11015203,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9281": {
+          "api_calls": 91,
+          "cost": 0.39930104,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9320": {
+          "api_calls": 65,
+          "cost": 0.21271450000000003,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9367": {
+          "api_calls": 43,
+          "cost": 0.12310709000000003,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9461": {
+          "api_calls": 100,
+          "cost": 0.5709653199999999,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9591": {
+          "api_calls": 96,
+          "cost": 0.5765748999999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9602": {
+          "api_calls": 112,
+          "cost": 0.6270747400000002,
+          "resolved": false
+        },
+        "sphinx-doc__sphinx-9658": {
+          "api_calls": 157,
+          "cost": 1.9443676699999997,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9673": {
+          "api_calls": 106,
+          "cost": 0.6171426499999999,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9698": {
+          "api_calls": 115,
+          "cost": 0.7192025400000002,
+          "resolved": true
+        },
+        "sphinx-doc__sphinx-9711": {
+          "api_calls": 88,
+          "cost": 0.38037681,
+          "resolved": true
+        },
+        "sympy__sympy-11618": {
+          "api_calls": 89,
+          "cost": 0.33100307000000007,
+          "resolved": true
+        },
+        "sympy__sympy-12096": {
+          "api_calls": 80,
+          "cost": 0.32068130999999994,
+          "resolved": true
+        },
+        "sympy__sympy-12419": {
+          "api_calls": 118,
+          "cost": 0.6055876500000001,
+          "resolved": true
+        },
+        "sympy__sympy-12481": {
+          "api_calls": 85,
+          "cost": 0.43311155000000007,
+          "resolved": true
+        },
+        "sympy__sympy-12489": {
+          "api_calls": 199,
+          "cost": 1.3852975400000007,
+          "resolved": false
+        },
+        "sympy__sympy-13031": {
+          "api_calls": 138,
+          "cost": 0.7207471999999999,
+          "resolved": true
+        },
+        "sympy__sympy-13091": {
+          "api_calls": 155,
+          "cost": 1.6556413899999995,
+          "resolved": false
+        },
+        "sympy__sympy-13372": {
+          "api_calls": 106,
+          "cost": 0.44791235,
+          "resolved": true
+        },
+        "sympy__sympy-13480": {
+          "api_calls": 75,
+          "cost": 0.20934874000000003,
+          "resolved": true
+        },
+        "sympy__sympy-13551": {
+          "api_calls": 77,
+          "cost": 0.31705052999999994,
+          "resolved": true
+        },
+        "sympy__sympy-13615": {
+          "api_calls": 155,
+          "cost": 0.8712475900000001,
+          "resolved": true
+        },
+        "sympy__sympy-13647": {
+          "api_calls": 115,
+          "cost": 0.39302624,
+          "resolved": true
+        },
+        "sympy__sympy-13757": {
+          "api_calls": 88,
+          "cost": 0.24923082000000002,
+          "resolved": true
+        },
+        "sympy__sympy-13798": {
+          "api_calls": 127,
+          "cost": 0.49196243999999995,
+          "resolved": false
+        },
+        "sympy__sympy-13852": {
+          "api_calls": 100,
+          "cost": 0.5198641500000001,
+          "resolved": false
+        },
+        "sympy__sympy-13877": {
+          "api_calls": 135,
+          "cost": 0.9414333600000001,
+          "resolved": false
+        },
+        "sympy__sympy-13878": {
+          "api_calls": 146,
+          "cost": 0.9997880299999999,
+          "resolved": true
+        },
+        "sympy__sympy-13974": {
+          "api_calls": 84,
+          "cost": 0.5352717400000001,
+          "resolved": true
+        },
+        "sympy__sympy-14248": {
+          "api_calls": 127,
+          "cost": 0.7322959600000001,
+          "resolved": false
+        },
+        "sympy__sympy-14531": {
+          "api_calls": 111,
+          "cost": 0.49991092999999986,
+          "resolved": true
+        },
+        "sympy__sympy-14711": {
+          "api_calls": 76,
+          "cost": 0.20725359000000002,
+          "resolved": true
+        },
+        "sympy__sympy-14976": {
+          "api_calls": 151,
+          "cost": 1.07313698,
+          "resolved": false
+        },
+        "sympy__sympy-15017": {
+          "api_calls": 103,
+          "cost": 0.4602021,
+          "resolved": true
+        },
+        "sympy__sympy-15345": {
+          "api_calls": 40,
+          "cost": 0.09717925999999999,
+          "resolved": true
+        },
+        "sympy__sympy-15349": {
+          "api_calls": 46,
+          "cost": 0.20315413999999996,
+          "resolved": true
+        },
+        "sympy__sympy-15599": {
+          "api_calls": 88,
+          "cost": 0.45917407999999993,
+          "resolved": false
+        },
+        "sympy__sympy-15809": {
+          "api_calls": 50,
+          "cost": 0.16495758000000002,
+          "resolved": true
+        },
+        "sympy__sympy-15875": {
+          "api_calls": 96,
+          "cost": 0.46276826000000004,
+          "resolved": false
+        },
+        "sympy__sympy-15976": {
+          "api_calls": 83,
+          "cost": 0.43396774000000005,
+          "resolved": false
+        },
+        "sympy__sympy-16450": {
+          "api_calls": 54,
+          "cost": 0.16286175,
+          "resolved": true
+        },
+        "sympy__sympy-16597": {
+          "api_calls": 91,
+          "cost": 0.44969252,
+          "resolved": false
+        },
+        "sympy__sympy-16766": {
+          "api_calls": 83,
+          "cost": 0.3312370499999998,
+          "resolved": true
+        },
+        "sympy__sympy-16792": {
+          "api_calls": 88,
+          "cost": 0.4503265199999999,
+          "resolved": true
+        },
+        "sympy__sympy-16886": {
+          "api_calls": 34,
+          "cost": 0.07819954,
+          "resolved": true
+        },
+        "sympy__sympy-17139": {
+          "api_calls": 63,
+          "cost": 0.23501728,
+          "resolved": true
+        },
+        "sympy__sympy-17318": {
+          "api_calls": 90,
+          "cost": 0.35800325000000005,
+          "resolved": false
+        },
+        "sympy__sympy-17630": {
+          "api_calls": 174,
+          "cost": 1.2459764000000004,
+          "resolved": false
+        },
+        "sympy__sympy-17655": {
+          "api_calls": 61,
+          "cost": 0.21659475999999997,
+          "resolved": true
+        },
+        "sympy__sympy-18189": {
+          "api_calls": 58,
+          "cost": 0.24776593999999996,
+          "resolved": true
+        },
+        "sympy__sympy-18199": {
+          "api_calls": 52,
+          "cost": 0.16739685,
+          "resolved": false
+        },
+        "sympy__sympy-18211": {
+          "api_calls": 161,
+          "cost": 1.1267925500000002,
+          "resolved": false
+        },
+        "sympy__sympy-18698": {
+          "api_calls": 92,
+          "cost": 0.5319005299999997,
+          "resolved": true
+        },
+        "sympy__sympy-18763": {
+          "api_calls": 71,
+          "cost": 0.2501444499999999,
+          "resolved": false
+        },
+        "sympy__sympy-19040": {
+          "api_calls": 112,
+          "cost": 0.7581156199999999,
+          "resolved": true
+        },
+        "sympy__sympy-19346": {
+          "api_calls": 71,
+          "cost": 0.24728565999999996,
+          "resolved": true
+        },
+        "sympy__sympy-19495": {
+          "api_calls": 99,
+          "cost": 0.5758463500000001,
+          "resolved": true
+        },
+        "sympy__sympy-19637": {
+          "api_calls": 37,
+          "cost": 0.09388901,
+          "resolved": true
+        },
+        "sympy__sympy-19783": {
+          "api_calls": 91,
+          "cost": 0.42366647,
+          "resolved": true
+        },
+        "sympy__sympy-19954": {
+          "api_calls": 51,
+          "cost": 0.24194228999999998,
+          "resolved": true
+        },
+        "sympy__sympy-20154": {
+          "api_calls": 62,
+          "cost": 0.2859281200000001,
+          "resolved": true
+        },
+        "sympy__sympy-20428": {
+          "api_calls": 80,
+          "cost": 0.4079993100000001,
+          "resolved": false
+        },
+        "sympy__sympy-20438": {
+          "api_calls": 117,
+          "cost": 0.72988848,
+          "resolved": false
+        },
+        "sympy__sympy-20590": {
+          "api_calls": 107,
+          "cost": 0.4100904800000002,
+          "resolved": true
+        },
+        "sympy__sympy-20801": {
+          "api_calls": 103,
+          "cost": 0.6175641200000002,
+          "resolved": true
+        },
+        "sympy__sympy-20916": {
+          "api_calls": 98,
+          "cost": 0.6001368200000001,
+          "resolved": false
+        },
+        "sympy__sympy-21379": {
+          "api_calls": 100,
+          "cost": 0.40575725000000007,
+          "resolved": true
+        },
+        "sympy__sympy-21596": {
+          "api_calls": 81,
+          "cost": 0.49377606000000024,
+          "resolved": false
+        },
+        "sympy__sympy-21612": {
+          "api_calls": 66,
+          "cost": 0.28130001000000004,
+          "resolved": false
+        },
+        "sympy__sympy-21847": {
+          "api_calls": 40,
+          "cost": 0.12176904,
+          "resolved": true
+        },
+        "sympy__sympy-21930": {
+          "api_calls": 76,
+          "cost": 0.29524758000000006,
+          "resolved": false
+        },
+        "sympy__sympy-22080": {
+          "api_calls": 97,
+          "cost": 0.4595818,
+          "resolved": false
+        },
+        "sympy__sympy-22456": {
+          "api_calls": 162,
+          "cost": 1.0797233400000006,
+          "resolved": true
+        },
+        "sympy__sympy-22714": {
+          "api_calls": 70,
+          "cost": 0.22317095999999992,
+          "resolved": true
+        },
+        "sympy__sympy-22914": {
+          "api_calls": 104,
+          "cost": 0.5483589900000001,
+          "resolved": true
+        },
+        "sympy__sympy-23262": {
+          "api_calls": 86,
+          "cost": 0.32143187000000006,
+          "resolved": true
+        },
+        "sympy__sympy-23413": {
+          "api_calls": 108,
+          "cost": 0.9696589699999999,
+          "resolved": true
+        },
+        "sympy__sympy-23534": {
+          "api_calls": 38,
+          "cost": 0.11652861000000002,
+          "resolved": true
+        },
+        "sympy__sympy-23824": {
+          "api_calls": 38,
+          "cost": 0.12500077,
+          "resolved": true
+        },
+        "sympy__sympy-23950": {
+          "api_calls": 84,
+          "cost": 0.33185515000000004,
+          "resolved": false
+        },
+        "sympy__sympy-24066": {
+          "api_calls": 85,
+          "cost": 0.38587293999999994,
+          "resolved": true
+        },
+        "sympy__sympy-24213": {
+          "api_calls": 85,
+          "cost": 0.33832981000000006,
+          "resolved": true
+        },
+        "sympy__sympy-24443": {
+          "api_calls": 52,
+          "cost": 0.18476963000000002,
+          "resolved": true
+        },
+        "sympy__sympy-24539": {
+          "api_calls": 66,
+          "cost": 0.19961817999999995,
+          "resolved": true
+        },
+        "sympy__sympy-24562": {
+          "api_calls": 48,
+          "cost": 0.22675191,
+          "resolved": false
+        },
+        "sympy__sympy-24661": {
+          "api_calls": 82,
+          "cost": 0.33376932000000004,
+          "resolved": true
+        }
+      }
+    }
+  ]
+}

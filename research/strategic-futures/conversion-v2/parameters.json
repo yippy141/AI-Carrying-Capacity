@@ -1,0 +1,545 @@
+{
+  "version": "parameters-v2-2026-09-22",
+  "records": [
+    {
+      "id": "budget",
+      "value": 24,
+      "unit": "million 2026 USD/year",
+      "range": [
+        10.0,
+        60.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "engineers",
+      "value": 40,
+      "unit": "full-time engineering staff",
+      "range": [
+        10.0,
+        80.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "power",
+      "value": 10,
+      "unit": "MW delivered locally",
+      "range": [
+        1.0,
+        30.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "opening_compute",
+      "value": 16,
+      "unit": "8-GPU reference systems",
+      "range": [
+        0.0,
+        100.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "opening_industry",
+      "value": 12,
+      "unit": "qualified handling cells",
+      "range": [
+        0.0,
+        100.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "capability_odds",
+      "value": 1,
+      "unit": "task-success odds multiplier after intervention",
+      "range": [
+        0.25,
+        4.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "transfer",
+      "value": 0.25,
+      "unit": "future capability-to-task transfer exponent",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "review_hours",
+      "value": 4,
+      "unit": "staff hours/valid candidate",
+      "range": [
+        0.5,
+        24.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "review_pass",
+      "value": 0.9,
+      "unit": "conditional receiving acceptance given benchmark-valid candidate",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "triage_hours",
+      "value": 3,
+      "unit": "staff hours/attempt, including failures",
+      "range": [
+        0.1,
+        8.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "deployment_hours",
+      "value": 1,
+      "unit": "staff hours/verified change",
+      "range": [
+        0.1,
+        8.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "tokens_per_attempt",
+      "value": 2000000,
+      "unit": "reference-equivalent tokens/attempt; provisional mapping",
+      "range": [
+        100000.0,
+        100000000.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "access",
+      "value": 0.8,
+      "unit": "eligible cohort with access",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "affordability",
+      "value": 0.8,
+      "unit": "accessible cohort able to afford stated service",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "compute_delay",
+      "value": 1,
+      "unit": "years; physical integration floor",
+      "range": [
+        0.5,
+        4.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "external_drive_kits",
+      "value": 2,
+      "unit": "qualified auxiliary-drive kits/year",
+      "range": [
+        0.0,
+        20.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "test_slots",
+      "value": 1,
+      "unit": "dedicated validation rigs; only one serves this campaign",
+      "range": [
+        0.0,
+        2.0
+      ],
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "one hypothetical receiving programme",
+      "author": "model-proposed; not Jinhua belief",
+      "update_trigger": "matched production measurement or explicit scenario revision"
+    },
+    {
+      "id": "reference_tokens",
+      "value": 21605.79,
+      "unit": "output tokens/s/reference system",
+      "basis": "benchmark observation",
+      "source_id": "mlperf-nvidia",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "benchmark_availability",
+      "value": 0.7,
+      "unit": "fraction",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "asset_cost",
+      "value": [
+        0.6,
+        0.25,
+        12
+      ],
+      "unit": "million 2026 USD/unit in compute, industry, science order",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "asset_work",
+      "value": [
+        0.8,
+        2,
+        10
+      ],
+      "unit": "engineer-years/unit in compute, industry, science order",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "asset_delay",
+      "value": [
+        1,
+        1.5,
+        4
+      ],
+      "unit": "years in compute, industry, science order",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "retirement",
+      "value": [
+        0.12,
+        0.04,
+        0
+      ],
+      "unit": "continuous annual hazard in compute, industry, science order",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "unit_power",
+      "value": [
+        0.012,
+        0.025,
+        5
+      ],
+      "unit": "MW/unit in compute, industry, science order",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "staff_cost",
+      "value": 0.12,
+      "unit": "million 2026 USD/staff-year",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "electricity_cost",
+      "value": 8e-05,
+      "unit": "million 2026 USD/MWh",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "attempt_cost",
+      "value": 2e-05,
+      "unit": "million 2026 USD/attempt, consumable cost proxy",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "required_exposure",
+      "value": 3,
+      "unit": "full-power years",
+      "basis": "source design target with conditional transfer",
+      "source_id": "dones",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "analysis_work",
+      "value": 12,
+      "unit": "engineer-years",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "analysis_floor",
+      "value": 1,
+      "unit": "years after exposure",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "service_price",
+      "value": 0.18,
+      "unit": "million 2026 USD/reference-system-year",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "service_performance",
+      "value": 0.7,
+      "unit": "reference-task fraction",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "receiver_capacity",
+      "value": 20,
+      "unit": "reference-system equivalents",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "service_integration_hours",
+      "value": 100,
+      "unit": "staff hours/reference-system-year",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "route_kits",
+      "value": 10,
+      "unit": "externally qualified auxiliary-drive kits/year",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "drive_cohort",
+      "value": 0.25,
+      "unit": "eligible auxiliary-drive share of new handling cells",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "industrial_acceptance",
+      "value": 0.98,
+      "unit": "conditional accepted share of operating hours",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "eligible_teams",
+      "value": 1000,
+      "unit": "stipulated teams",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "issues_per_team",
+      "value": 12,
+      "unit": "eligible fixes/team-year",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "purchaser_budget",
+      "value": 0.25,
+      "unit": "million 2026 USD/year, separate recipient envelope",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "charge_per_issue",
+      "value": 0.0001,
+      "unit": "million 2026 USD/accepted issue, scenario charge",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "review_lag",
+      "value": 0.25,
+      "unit": "years, independent of timestep",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    },
+    {
+      "id": "release_lag",
+      "value": 0.25,
+      "unit": "years, independent of timestep",
+      "basis": "provisional assumption",
+      "source_id": "assumption-v2",
+      "scope": "reference system or hypothetical programme, never national coefficient",
+      "author": "model-proposed exact use; approval pending",
+      "update_trigger": "primary source or scope-matched production evidence"
+    }
+  ],
+  "route_stage_work_engineer_years": [
+    6.0,
+    4.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "route_stage_cash_million_usd": [
+    0.8,
+    0.6,
+    0.8,
+    1.0,
+    4.0
+  ],
+  "route_stage_floor_years": [
+    0.5,
+    1.0,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "route_basis": "All stage resources/floors provisional; no company production-speed multiplier"
+}

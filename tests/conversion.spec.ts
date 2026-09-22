@@ -4,7 +4,7 @@ import {mkdirSync,readFileSync} from 'node:fs';
 const screenshots='reports/conversion-v1/screenshots';
 test('real trajectories, resource effects, pin/reset and export reproduce saved runs',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+ await page.goto('/model/reference-v1');await page.evaluate(()=>document.fonts.ready);
  await expect(page.getByRole('heading',{level:1})).toContainText('usable capacity');
  await expect(page.getByTestId('model-result')).toContainText('Opening compute lead');
  const initial=await page.locator('[data-series="cn-project"]').getAttribute('d');
@@ -36,7 +36,7 @@ test('real trajectories, resource effects, pin/reset and export reproduce saved 
  expect(errors).toEqual([]);
 });
 test('pairwise grid, keyboard, accessible layouts, static and changed print',async({page,browser},info)=>{
- await page.goto('/model');await page.getByLabel('Investment',{exact:true}).selectOption('36');
+ await page.goto('/model/reference-v1');await page.getByLabel('Investment',{exact:true}).selectOption('36');
  await page.getByLabel('Engineering staff',{exact:true}).selectOption('60');
  await expect(page.getByTestId('model-result')).toContainText('$36m/year · 60 engineers');
  await page.getByRole('button',{name:'Industrial operation',exact:true}).click();
@@ -52,12 +52,12 @@ test('pairwise grid, keyboard, accessible layouts, static and changed print',asy
  await page.emulateMedia({media:'print'});await expect(page.getByTestId('comparison-table')).toContainText('2,563,882.5');
  if(info.project.name==='desktop')await page.pdf({path:'reports/conversion-v1/comparison.pdf',format:'A4',printBackground:true});
  await page.emulateMedia({media:'screen'});
- const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();await staticPage.goto('http://127.0.0.1:3100/');
+ const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();await staticPage.goto('http://127.0.0.1:3181/model/reference-v1');
  await expect(staticPage.getByTestId('trajectory-chart')).toBeVisible();await expect(staticPage.getByTestId('comparison-table')).toContainText('1,837,674.6');await context.close();
  for(const route of ['/work','/evidence','/narrative','/paper','/methods']){await page.goto(route);await expect(page.locator('main')).toBeVisible();}
 });
 test('saved URL and tampered import do not silently replace valid data',async({page})=>{
- await page.goto('/?run=lower-power');await expect(page.getByTestId('model-result')).toContainText('5 MW');
+ await page.goto('/model/reference-v1?run=lower-power');await expect(page.getByTestId('model-result')).toContainText('5 MW');
  const run=JSON.parse(readFileSync('public/reader/conversion-v1/baseline.json','utf8'));run.series['us-project'][1].output.compute=123;
  await page.getByLabel('Restore exported comparison').setInputFiles({name:'tampered.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'finf-comparison-1',run,pinned:run}))});
  await expect(page.locator('main [role=alert]')).toContainText('differs from the saved calculation');

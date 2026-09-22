@@ -1,3 +1,51 @@
+# Design — current AI Conversion Model workspace
+
+22 September 2026. The owner's continuation explicitly replaces the old default
+presentation. This document describes the built UI, not source/method authority.
+
+## Current surface
+
+`/` and `/model` are an Operate surface for a reader testing a comparative
+mechanism. Inter carries headings, controls and prose; no oversized serif hero.
+The work scene is a researcher reading and editing assumptions on a laptop or
+phone under ordinary light. White working space and pale cool-gray controls
+separate editing from calculated output. Teal and amber distinguish neutral
+programme traces; they are not evidence of national calibration.
+
+Five modes share selected/pinned input and output state. Controls sit beside the
+plot on desktop and before it on mobile. The mobile quick view exposes both
+actors' capability odds; More assumptions expands review/allocation and other
+parameters. Changed inputs do not silently relabel the old plot: a dirty-state
+message requires Run changes. The single Python kernel supplies all numbers.
+
+Ticks use readable magnitudes, raw precision remains in JSON, and overlapping
+series have a common line with an explicit equality label. Solid/dashed encodes
+selected/pinned; a text comparison table disambiguates coincident final values.
+Task, quality limits and conditional-projection status remain adjacent to charts.
+Science uses exposure plus a phase ledger and explicit unreached acceptance.
+
+## Tokens and interaction
+
+- Background #ffffff; control surface #eef3f5; ink #192b34; muted #465b64;
+  rule #cbd6da; active/Portfolio A #146c70; Portfolio B #995400.
+- Body 15px desktop,14px mobile; primary title26px/21px; secondary headings20px.
+- Native number fields and selects, clear labels and focus outlines.
+- No decorative imagery, animation, new fonts or color-based country score.
+- Reduced motion disables transitions. Static initial output and download links
+  survive no-JS. Print captures the selected view and pinned summary.
+
+Desktop and390px screenshots are in reports/conversion-v2/screenshots. The
+mechanical detector's two warnings concern selected-tab and legend line borders;
+these are data/navigation encodings with zero-rounded tabs, not accented cards.
+Its output is not an aesthetic approval. Root performed the bounded visual check
+and corrections; the user explicitly limited delegation to read-only research
+and numerical review, so no extra UI-writing agent was created.
+
+The archived `/model/reference-v1`, narrative and evidence retain their original
+figure language. The previous design record follows for historical context.
+
+---
+
 # Design
 
 ## Direction

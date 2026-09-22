@@ -21,7 +21,12 @@
     "build:model": "python3 scripts/run_conversion.py",
     "check:model": "python3 scripts/run_conversion.py --check",
     "test:model": "python3 -m unittest scripts.conversion.test_engine -v",
-    "test:model-browser": "playwright test tests/conversion.spec.ts --config playwright.conversion.config.ts"
+    "test:model-browser": "playwright test tests/conversion.spec.ts --config playwright.conversion.config.ts",
+    "build:model:v2": "python3 scripts/run_conversion_v2.py",
+    "check:model:v2": "python3 scripts/run_conversion_v2.py --check",
+    "test:model:v2": "python3 -m unittest scripts.conversion.test_extension -v",
+    "start:model": "ACM_LOCAL_RUNS=1 READER_EDITION_MODE=review-preview next start --hostname 127.0.0.1",
+    "test:model-browser:v2": "playwright test --config playwright.conversion-v2.config.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

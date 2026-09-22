@@ -20,12 +20,12 @@ const ibmPlexMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Frontier Is Not Fate",
-    template: "%s | Frontier Is Not Fate"
+    default: "AI Conversion Model",
+    template: "%s | AI Conversion Model"
   },
   robots: { index: false, follow: false },
   description:
-    "When does an advanced-AI lead become lasting power? Explore US–China, international dependencies and alternative futures through 2040."
+    "Explore how AI capability, resources and institutions change what becomes possible. Conditional scenarios with inspectable evidence and assumptions."
 };
 
 export default function RootLayout({

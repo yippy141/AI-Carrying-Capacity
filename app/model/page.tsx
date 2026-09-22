@@ -1,7 +1,6 @@
-import {ConversionView} from '@/components/conversion/ConversionView';
-import {loadConversion} from '@/lib/conversion/data';
+import {ModelWorkspace} from '@/components/conversion/ModelWorkspace';
+import {loadV2} from '@/lib/conversion/dataV2';
 export default function ModelPage(){
  const mode=process.env.READER_EDITION_MODE==='review-preview'?'review-preview':'publication';
- const {catalog,baseline}=loadConversion(mode);
- return <ConversionView catalog={catalog} baseline={baseline} mode={mode}/>;
+ return <ModelWorkspace catalog={loadV2(mode)} mode={mode}/>;
 }

@@ -62,6 +62,10 @@ test('temporary synthetic records exercise every refusal and full approved publi
     const conversionFile=path.join(fixture,'research/strategic-futures/conversion-v1/use-review.json');
     const conversionReview={model_version:'conversion-1.0.0',exactUseReview:'approved',reviewer:'SYNTHETIC TEST REVIEWER',artifact_digest:createHash('sha256').update(readFileSync(path.join(fixture,'public/reader/conversion-v1/catalog.json'))).digest('hex')};
     write(conversionFile,conversionReview);
+    const v2File=path.join(fixture,'research/strategic-futures/conversion-v2/use-review.json');
+    const v2Review={model_version:'conversion-2.0.0',exactUseReview:'approved',reviewer:'SYNTHETIC TEST REVIEWER',artifact_digest:createHash('sha256').update(readFileSync(path.join(fixture,'public/reader/conversion-v2/catalog.json'))).digest('hex')};
+    write(v2File,v2Review);
+
     const strategicFile=path.join(fixture,'research/strategic-futures/prototype.json');
     const strategic=JSON.parse(realStrategic);
     strategic.status='approved';strategic.humanReview='author_reviewed';
@@ -99,6 +103,10 @@ test('temporary synthetic records exercise every refusal and full approved publi
     const unreviewedModel=invoke(fixture,[],{VERCEL_ENV:'production'});
     assert.notEqual(unreviewedModel.status,0);assert.match(output(unreviewedModel),/Conversion model exact-use review pending/);
     write(conversionFile,conversionReview);
+    write(v2File,{...v2Review,exactUseReview:'pending'});
+    const unreviewedV2=invoke(fixture,[],{VERCEL_ENV:'production'});
+    assert.notEqual(unreviewedV2.status,0);assert.match(output(unreviewedV2),/v2 exact-use review pending/);
+    write(v2File,v2Review);
     const valid=invoke(fixture,[],{VERCEL:'1',VERCEL_ENV:'production'});
     assert.equal(valid.status,0,output(valid));
     assert.match(output(valid),/Reader publication gate passed/);

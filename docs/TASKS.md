@@ -248,3 +248,24 @@ publisher-figure/raw-dataset reuse still blocks those specific uses.
 - [ ] Batch B: connect the five product modes, selected actor/case/model state, four event trajectories, sharing and accessible/print/browser journeys using these foundations.
 - [ ] Consequential evidence: matched achieved serving workload; qualified robot task/intensity; accepted alternative fusion assurance; repeatable research effects; distribution/entry/public-service outcomes. Missing values remain visible; no blanket source-promotion gate before interface work.
 - [ ] At Batch B’s authorized conclusion, prepare one replacement draft PR against main; no duplicate partial PR from Batch A.
+
+
+## AI Conversion Model continuation — 22 September 2026
+
+- [x] Preserve main, draft PR43, existing unpushed work and immutable v1 inputs/runs.
+- [x] Make before-edit local review bundle and audit assumption-to-output behavior.
+- [x] Implement task passage, conditional receiving review, fixed-duration queues,
+  shared allocation, conditional alternate route, source/receiver bounds and access.
+- [x] Add matched experiments, evidence-anchored/country-linked case scope and
+  reproducible within-benchmark check; retain external-validation limitations.
+- [x] Connect five-mode workspace to the Python engine with local-only execution.
+- [ ] Author and specialist review of task transfer, specimen admissibility and
+  auxiliary-drive application; no approval is inferred from implementation/tests.
+- [ ] Identify representative national cohorts/weights before any national total.
+- [ ] Complete empirical production validation and full economic closure before
+  profit, reinvestment or household-benefit claims.
+- [ ] Address exact remaining items in reports/conversion-v2/CONTINUATION.md.
+
+- [x] Finish the substantive review/correction, desktop/mobile and export tests,
+  preserve original v1 screenshots, verify an extracted review ZIP, and record
+  exact continuation with material missing mechanisms and national coverage.
