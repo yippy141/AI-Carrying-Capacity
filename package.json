@@ -26,7 +26,9 @@
     "check:model:v2": "python3 scripts/run_conversion_v2.py --check",
     "test:model:v2": "python3 -m unittest scripts.conversion.test_extension -v",
     "start:model": "ACM_LOCAL_RUNS=1 READER_EDITION_MODE=review-preview next start --hostname 127.0.0.1",
-    "test:model-browser:v2": "playwright test --config playwright.conversion-v2.config.ts"
+    "test:model-browser:v2": "playwright test --config playwright.conversion-v2.config.ts",
+    "test:acm": "node --test --experimental-strip-types lib/conversionEngine.test.ts",
+    "test:acm-browser": "playwright test --config tests/acm/playwright.config.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

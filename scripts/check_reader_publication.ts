@@ -1,3 +1,4 @@
+import {requireAcmReview} from '../lib/acmReview.ts';
 import {loadV2} from '../lib/conversion/dataV2.ts';
 import {loadConversion} from '../lib/conversion/data.ts';
 import {loadStrategic} from '../lib/strategicFutures.ts';
@@ -16,6 +17,7 @@ const approval=loadPublicationReview();
 if (mode==='publication') requirePublicationReview(approval);
 loadConversion(mode);
 loadV2(mode);
+if(mode==='publication') requireAcmReview();
 
 const roots=['app/layout.tsx',...READER_ROUTES.map(r=>`app${r==='/'?'':r}/page.tsx`)];
 const seen=new Set<string>();
@@ -58,7 +60,8 @@ if(process.argv.includes('--rendered')) {
   if(['/narrative', '/paper','/assumptions'].includes(route)&&!html.includes('data-strategic-id="strategic-prototype-1"'))throw new Error(`Strategic prototype missing in ${route}`);
   const strategicIds=[...html.matchAll(/data-strategic-source="([^"]+)"/g)].map(m=>m[1]);
   if(strategicIds.some(id=>!strategic.sources.some(s=>s.id===id)))throw new Error(`Unknown strategic source in ${route}`);
-  if(['/','/model'].includes(route)&&!html.includes('data-conversion-model="conversion-2.0.0"'))throw new Error(`Conversion model missing in ${route}`);
+  if(['/','/model'].includes(route)&&!html.includes('data-acm-model="acm-flagship-1.0.0"'))throw new Error(`Flagship model missing in ${route}`);
+  if(route==='/model/programme'&&!html.includes('data-conversion-model="conversion-2.0.0"'))throw new Error('Preserved programme model missing');
   if(mode==='publication' && html.includes('data-use-status="staged"'))throw new Error(`Staged public claim ${route}`);
   if(mode==='publication' && html.includes('data-model-review="pending"'))throw new Error(`Pending conversion use in ${route}`);
   if(mode==='publication' && /data-author-status="pending"|review preview|Draft use · author review pending/.test(html))throw new Error(`Unapproved rendered state in ${route}`);

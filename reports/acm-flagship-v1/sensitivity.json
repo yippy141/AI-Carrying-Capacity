@@ -1,0 +1,4554 @@
+[
+  {
+    "name": "baseline",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": false,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q2",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q3",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.029231460400833,
+        "chips": 18.17414536944306,
+        "power": 5.875150846954195,
+        "efficiency": 4.941018914510121,
+        "research": 232.52432014109718,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1331.5684107844127,
+            "pipeline": 79.85660569952029,
+            "starts": 269.5893251870474,
+            "completions": 265.03717566620315,
+            "depreciation": 79.89410464706475,
+            "velocity": 13.47946625935237,
+            "speedup": 13.47946625935237,
+            "cognitive": 42.174785750671404,
+            "physical": 1.657971377189739,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.05367562781754
+          },
+          "robotics_mfg": {
+            "capacity": 145.93797265498117,
+            "pipeline": 43.00500553915436,
+            "starts": 18.300508373440408,
+            "completions": 15.832222887676998,
+            "depreciation": 5.8375189061992465,
+            "velocity": 1.5250423644533675,
+            "speedup": 2.1079175217253283,
+            "cognitive": 28.771376025805097,
+            "physical": 0.9947828263138434,
+            "integration": 0.4565108726514018,
+            "duration": 2.7162961161080723,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.19969811531421622,
+                "floor": 0.15,
+                "saved": 0.7003018846857838
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.6355840648574222,
+                "floor": 0.5,
+                "saved": 0.5644159351425777
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.14891105089797,
+                "floor": 1,
+                "saved": 0.3510889491020299
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.533703836540636
+          },
+          "grid_energy": {
+            "capacity": 183.82894750537096,
+            "pipeline": 52.18613747682045,
+            "starts": 22.76397932688578,
+            "completions": 20.288743841784274,
+            "depreciation": 4.595723687634274,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.898330075184414
+          },
+          "fusion_materials": {
+            "capacity": 129.7553404938527,
+            "pipeline": 111.459586956022,
+            "starts": 22.76397932688578,
+            "completions": 12.1508153880649,
+            "depreciation": 3.243883512346318,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 9.173012953970382,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.31041339517678174,
+                "floor": 0.2,
+                "saved": 1.1895866048232182
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.6589793315632804,
+                "floor": 1.2,
+                "saved": 1.3410206684367196
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.265814807778478,
+                "floor": 3.5,
+                "saved": 0.7341851922215223
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.898330075184414
+          },
+          "bio_health": {
+            "capacity": 127.01210424869187,
+            "pipeline": 93.17340890067392,
+            "starts": 21.479020392189696,
+            "completions": 12.920166559925397,
+            "depreciation": 4.445423648704216,
+            "velocity": 2.1479020392189696,
+            "speedup": 2.1479020392189696,
+            "cognitive": 21.221605175975146,
+            "physical": 1.657971377189739,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.1589522444643316
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.96021734850932,
+        "compute": 24.64886681731647,
+        "chips": 3.677241943253598,
+        "power": 8.905840041544787,
+        "efficiency": 6.703085409579367,
+        "research": 167.05829710110976,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1223.4392238208088,
+            "pipeline": 105.2074462455199,
+            "starts": 357.2512363102455,
+            "completions": 342.29244380099874,
+            "depreciation": 73.40635342924853,
+            "velocity": 21.014778606485027,
+            "speedup": 36.06750977564065,
+            "cognitive": 36.70498366350927,
+            "physical": 4.935511986088619,
+            "integration": 0.6001603315022178,
+            "duration": 0.3073612875506103,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03814861005319903,
+                "floor": 0.03,
+                "saved": 0.26185138994680096
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.030882098780390485,
+                "floor": 0.02,
+                "saved": 0.3691179012196095
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.058999688980515747,
+                "floor": 0.05,
+                "saved": 0.24100031101948424
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06624359190112959,
+                "floor": 0.06,
+                "saved": 0.1337564080988704
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11308729783537547,
+                "floor": 0.1,
+                "saved": 0.18691270216462452
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 119.2332985163325
+          },
+          "robotics_mfg": {
+            "capacity": 315.439220099302,
+            "pipeline": 196.9344233835629,
+            "starts": 122.62262384354707,
+            "completions": 78.636010441384,
+            "depreciation": 12.61756880397208,
+            "velocity": 8.174841589569805,
+            "speedup": 9.114125504019036,
+            "cognitive": 26.278455051589283,
+            "physical": 5.675838784001911,
+            "integration": 0.41760237818992246,
+            "duration": 2.5043796382620354,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10088367454445174,
+                "floor": 0.08,
+                "saved": 0.5991163254555483
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.17827152951581582,
+                "floor": 0.15,
+                "saved": 0.7217284704841842
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5765067690919166,
+                "floor": 0.5,
+                "saved": 0.6234932309080834
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.0834764910331434,
+                "floor": 1,
+                "saved": 0.41652350896685664
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5652411740767079,
+                "floor": 0.5,
+                "saved": 0.634758825923292
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.75070969094466
+          },
+          "grid_energy": {
+            "capacity": 271.4895232048276,
+            "pipeline": 135.64167243627313,
+            "starts": 89.46980987747338,
+            "completions": 59.23195110482863,
+            "depreciation": 6.787238080120691,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 2.2900085157791725,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.18378974864607117,
+                "floor": 0.15,
+                "saved": 0.5662102513539289
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.18587404094104304,
+                "floor": 0.15,
+                "saved": 0.5641259590589569
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6726107217298543,
+                "floor": 0.5,
+                "saved": 0.5773892782701457
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7826385100788946,
+                "floor": 0.65,
+                "saved": 0.7173614899211054
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4650954943833093,
+                "floor": 0.4,
+                "saved": 0.2849045056166907
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.651020861111624
+          },
+          "fusion_materials": {
+            "capacity": 160.6755629638723,
+            "pipeline": 255.22446009954606,
+            "starts": 89.46980987747338,
+            "completions": 30.718516985509353,
+            "depreciation": 4.016889074096808,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 8.308488987926776,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14540816730581302,
+                "floor": 0.1,
+                "saved": 0.854591832694187
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.26919109893531795,
+                "floor": 0.2,
+                "saved": 1.230808901064682
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.4808815507553061,
+                "floor": 1.2,
+                "saved": 1.5191184492446939
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.95271291298406,
+                "floor": 3.5,
+                "saved": 1.04728708701594
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.460295257946278,
+                "floor": 2,
+                "saved": 1.539704742053722
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.651020861111624
+          },
+          "bio_health": {
+            "capacity": 126.27162878862057,
+            "pipeline": 169.7293485021197,
+            "starts": 61.92108993023158,
+            "completions": 23.157109427002453,
+            "depreciation": 4.41950700760172,
+            "velocity": 6.192108993023158,
+            "speedup": 7.199657966032815,
+            "cognitive": 18.45789816614146,
+            "physical": 4.935511986088619,
+            "integration": 0.2824097675778058,
+            "duration": 7.329470417590462,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23523150502453213,
+                "floor": 0.15,
+                "saved": 1.2647684949754678
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9355005261168725,
+                "floor": 0.8,
+                "saved": 1.0644994738831275
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.046290903594967,
+                "floor": 3.5,
+                "saved": 0.9537090964050332
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8898086605114809,
+                "floor": 0.75,
+                "saved": 0.6101913394885191
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2226388223426101,
+                "floor": 1,
+                "saved": 0.7773611776573899
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.4268508048720125
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "diffusion_24_months",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 2,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": false,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2030 Q1",
+      "grid_energy": "2031 Q2",
+      "fusion_materials": "2033 Q1",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.029231460400833,
+        "chips": 18.17414536944306,
+        "power": 5.875150846954195,
+        "efficiency": 4.941018914510121,
+        "research": 232.52432014109718,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1331.5684107844127,
+            "pipeline": 79.85660569952029,
+            "starts": 269.5893251870474,
+            "completions": 265.03717566620315,
+            "depreciation": 79.89410464706475,
+            "velocity": 13.47946625935237,
+            "speedup": 13.47946625935237,
+            "cognitive": 42.174785750671404,
+            "physical": 1.657971377189739,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.05367562781754
+          },
+          "robotics_mfg": {
+            "capacity": 145.93797265498117,
+            "pipeline": 43.00500553915436,
+            "starts": 18.300508373440408,
+            "completions": 15.832222887676998,
+            "depreciation": 5.8375189061992465,
+            "velocity": 1.5250423644533675,
+            "speedup": 2.1079175217253283,
+            "cognitive": 28.771376025805097,
+            "physical": 0.9947828263138434,
+            "integration": 0.4565108726514018,
+            "duration": 2.7162961161080723,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.19969811531421622,
+                "floor": 0.15,
+                "saved": 0.7003018846857838
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.6355840648574222,
+                "floor": 0.5,
+                "saved": 0.5644159351425777
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.14891105089797,
+                "floor": 1,
+                "saved": 0.3510889491020299
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.533703836540636
+          },
+          "grid_energy": {
+            "capacity": 183.82894750537096,
+            "pipeline": 52.18613747682045,
+            "starts": 22.76397932688578,
+            "completions": 20.288743841784274,
+            "depreciation": 4.595723687634274,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.898330075184414
+          },
+          "fusion_materials": {
+            "capacity": 129.7553404938527,
+            "pipeline": 111.459586956022,
+            "starts": 22.76397932688578,
+            "completions": 12.1508153880649,
+            "depreciation": 3.243883512346318,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 9.173012953970382,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.31041339517678174,
+                "floor": 0.2,
+                "saved": 1.1895866048232182
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.6589793315632804,
+                "floor": 1.2,
+                "saved": 1.3410206684367196
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.265814807778478,
+                "floor": 3.5,
+                "saved": 0.7341851922215223
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.898330075184414
+          },
+          "bio_health": {
+            "capacity": 127.01210424869187,
+            "pipeline": 93.17340890067392,
+            "starts": 21.479020392189696,
+            "completions": 12.920166559925397,
+            "depreciation": 4.445423648704216,
+            "velocity": 2.1479020392189696,
+            "speedup": 2.1479020392189696,
+            "cognitive": 21.221605175975146,
+            "physical": 1.657971377189739,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.1589522444643316
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.825090213148734,
+        "compute": 22.298768470336356,
+        "chips": 3.677241943253598,
+        "power": 8.808149185435642,
+        "efficiency": 6.063992746315344,
+        "research": 145.53805581545956,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1093.6235265953042,
+            "pipeline": 102.15800731523632,
+            "starts": 346.79512092086645,
+            "completions": 332.0276993562346,
+            "depreciation": 65.61741159571825,
+            "velocity": 20.399712995345084,
+            "speedup": 35.01187719640403,
+            "cognitive": 36.45634862952991,
+            "physical": 4.626833088243177,
+            "integration": 0.6001603315022178,
+            "duration": 0.30767917108515197,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.0382040153220318,
+                "floor": 0.03,
+                "saved": 0.26179598467796816
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.03095620851954449,
+                "floor": 0.02,
+                "saved": 0.3690437914804555
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.059060511413765726,
+                "floor": 0.05,
+                "saved": 0.24093948858623426
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06628540896992383,
+                "floor": 0.06,
+                "saved": 0.13371459103007619
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11317302685988614,
+                "floor": 0.1,
+                "saved": 0.18682697314011384
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 111.77615865399659
+          },
+          "robotics_mfg": {
+            "capacity": 293.4505026910674,
+            "pipeline": 186.1494093842334,
+            "starts": 115.54432050649592,
+            "completions": 74.29088037712253,
+            "depreciation": 11.738020107642697,
+            "velocity": 7.702954700433061,
+            "speedup": 8.588019122119135,
+            "cognitive": 26.139900657914865,
+            "physical": 5.320858051479653,
+            "integration": 0.41760237818992246,
+            "duration": 2.505683179944615,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10099389981461121,
+                "floor": 0.08,
+                "saved": 0.5990061001853888
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.17841996298970755,
+                "floor": 0.15,
+                "saved": 0.7215800370102925
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5768705434619106,
+                "floor": 0.5,
+                "saved": 0.6231294565380894
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.0838401277149372,
+                "floor": 1,
+                "saved": 0.4161598722850628
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5655586459634484,
+                "floor": 0.5,
+                "saved": 0.6344413540365516
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.203419069347591
+          },
+          "grid_energy": {
+            "capacity": 258.8946690287725,
+            "pipeline": 128.43943377341702,
+            "starts": 83.97892886470106,
+            "completions": 56.0463242111434,
+            "depreciation": 6.472366725719313,
+            "velocity": 5.248683054043816,
+            "speedup": 6.048168750507923,
+            "cognitive": 17.427715760179588,
+            "physical": 4.626833088243177,
+            "integration": 0.24757763683919995,
+            "duration": 2.291665610211063,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.1839410367345959,
+                "floor": 0.15,
+                "saved": 0.5660589632654041
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.1860339074921962,
+                "floor": 0.15,
+                "saved": 0.5639660925078038
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6732022933572871,
+                "floor": 0.5,
+                "saved": 0.5767977066427129
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7831524303516199,
+                "floor": 0.65,
+                "saved": 0.7168475696483801
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.46533594227536396,
+                "floor": 0.4,
+                "saved": 0.28466405772463604
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.297592301718756
+          },
+          "fusion_materials": {
+            "capacity": 154.045047826407,
+            "pipeline": 241.36622628613833,
+            "starts": 83.97892886470106,
+            "completions": 29.034698932761366,
+            "depreciation": 3.851126195660175,
+            "velocity": 5.248683054043816,
+            "speedup": 6.048168750507923,
+            "cognitive": 17.427715760179588,
+            "physical": 4.626833088243177,
+            "integration": 0.24757763683919995,
+            "duration": 8.313026659759583,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14561308494979902,
+                "floor": 0.1,
+                "saved": 0.854386915050201
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.2695021847388519,
+                "floor": 0.2,
+                "saved": 1.230497815261148
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.4819698525093126,
+                "floor": 1.2,
+                "saved": 1.5180301474906874
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.9540687552755203,
+                "floor": 3.5,
+                "saved": 1.0459312447244797
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.4618727822860986,
+                "floor": 2,
+                "saved": 1.5381272177139014
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.297592301718756
+          },
+          "bio_health": {
+            "capacity": 120.45101581425433,
+            "pipeline": 159.9647622929068,
+            "starts": 58.24367962783707,
+            "completions": 21.811969838322188,
+            "depreciation": 4.215785553498902,
+            "velocity": 5.824367962783707,
+            "speedup": 6.77207995653981,
+            "cognitive": 18.367512416941338,
+            "physical": 4.626833088243177,
+            "integration": 0.2824097675778058,
+            "duration": 7.333806321878335,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23564693430069927,
+                "floor": 0.15,
+                "saved": 1.2643530656993007
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9361257166462837,
+                "floor": 0.8,
+                "saved": 1.0638742833537163
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.04809511991724,
+                "floor": 3.5,
+                "saved": 0.9519048800827603
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8904000588117799,
+                "floor": 0.75,
+                "saved": 0.6095999411882201
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2235384922023318,
+                "floor": 1,
+                "saved": 0.7764615077976682
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.0248999578967295
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "us_reform",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 1,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": false,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q3",
+      "grid_energy": "2031 Q2",
+      "fusion_materials": "2033 Q1",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 86.88642108479586,
+        "chips": 18.17414536944306,
+        "power": 17.447737583319263,
+        "efficiency": 4.97981017136931,
+        "research": 232.66097864056803,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1343.6906785529095,
+            "pipeline": 80.76567289295056,
+            "starts": 272.65992013501267,
+            "completions": 268.0542911487237,
+            "depreciation": 80.62144071317456,
+            "velocity": 13.632996006750634,
+            "speedup": 13.632996006750634,
+            "cognitive": 42.174785750671404,
+            "physical": 1.6921544161130957,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.87947779294895
+          },
+          "robotics_mfg": {
+            "capacity": 149.7747089235426,
+            "pipeline": 40.03755879929503,
+            "starts": 18.674805902588684,
+            "completions": 16.12548970094272,
+            "depreciation": 5.9909883569417035,
+            "velocity": 1.5562338252157237,
+            "speedup": 2.1510304398984212,
+            "cognitive": 28.771376025805097,
+            "physical": 1.0152926496678574,
+            "integration": 0.4565108726514018,
+            "duration": 2.4828739803761977,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.09908115144303856,
+                "floor": 0.08,
+                "saved": 0.6009188485569614
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.17584301996339244,
+                "floor": 0.15,
+                "saved": 0.7241569800366076
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5705037137258595,
+                "floor": 0.5,
+                "saved": 0.6294962862741404
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.0774337464669443,
+                "floor": 1,
+                "saved": 0.42256625353305566
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5600123487769626,
+                "floor": 0.5,
+                "saved": 0.6399876512230374
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.5653248033815914
+          },
+          "grid_energy": {
+            "capacity": 191.19007383838243,
+            "pipeline": 45.99007890461442,
+            "starts": 23.232591030264167,
+            "completions": 20.664781508649277,
+            "depreciation": 4.779751845959561,
+            "velocity": 1.936049252522014,
+            "speedup": 1.936049252522014,
+            "cognitive": 21.13381674332732,
+            "physical": 1.6921544161130957,
+            "integration": 0.29847256729185156,
+            "duration": 2.225529405445937,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.178058601848392,
+                "floor": 0.15,
+                "saved": 0.5719413981516079
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.1798129932345242,
+                "floor": 0.15,
+                "saved": 0.5701870067654757
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6492510391998522,
+                "floor": 0.5,
+                "saved": 0.6007489608001478
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7627049247505389,
+                "floor": 0.65,
+                "saved": 0.7372950752494611
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.45570184641262973,
+                "floor": 0.4,
+                "saved": 0.29429815358737027
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.9374686826068155
+          },
+          "fusion_materials": {
+            "capacity": 136.24762629207683,
+            "pipeline": 106.57906430378539,
+            "starts": 23.232591030264167,
+            "completions": 13.109409640140322,
+            "depreciation": 3.406190657301921,
+            "velocity": 1.936049252522014,
+            "speedup": 1.936049252522014,
+            "cognitive": 21.13381674332732,
+            "physical": 1.6921544161130957,
+            "integration": 0.29847256729185156,
+            "duration": 8.129966736064597,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1376560469153519,
+                "floor": 0.1,
+                "saved": 0.8623439530846481
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.2574149654919265,
+                "floor": 0.2,
+                "saved": 1.2425850345080736
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.4386692524129057,
+                "floor": 1.2,
+                "saved": 1.5613307475870943
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.898223700044808,
+                "floor": 3.5,
+                "saved": 1.1017762999551919
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.398002771199606,
+                "floor": 2,
+                "saved": 1.601997228800394
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.9374686826068155
+          },
+          "bio_health": {
+            "capacity": 127.60788151403224,
+            "pipeline": 94.66032534957004,
+            "starts": 21.918069793729337,
+            "completions": 13.12635423092615,
+            "depreciation": 4.466275852991129,
+            "velocity": 2.1918069793729336,
+            "speedup": 2.1918069793729336,
+            "cognitive": 21.221605175975146,
+            "physical": 1.6921544161130957,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.2034642002323994
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.96021734850932,
+        "compute": 24.64886681731647,
+        "chips": 3.677241943253598,
+        "power": 8.905840041544787,
+        "efficiency": 6.703085409579367,
+        "research": 167.05829710110976,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1223.4392238208088,
+            "pipeline": 105.2074462455199,
+            "starts": 357.2512363102455,
+            "completions": 342.29244380099874,
+            "depreciation": 73.40635342924853,
+            "velocity": 21.014778606485027,
+            "speedup": 36.06750977564065,
+            "cognitive": 36.70498366350927,
+            "physical": 4.935511986088619,
+            "integration": 0.6001603315022178,
+            "duration": 0.3073612875506103,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03814861005319903,
+                "floor": 0.03,
+                "saved": 0.26185138994680096
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.030882098780390485,
+                "floor": 0.02,
+                "saved": 0.3691179012196095
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.058999688980515747,
+                "floor": 0.05,
+                "saved": 0.24100031101948424
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06624359190112959,
+                "floor": 0.06,
+                "saved": 0.1337564080988704
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11308729783537547,
+                "floor": 0.1,
+                "saved": 0.18691270216462452
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 119.2332985163325
+          },
+          "robotics_mfg": {
+            "capacity": 315.439220099302,
+            "pipeline": 196.9344233835629,
+            "starts": 122.62262384354707,
+            "completions": 78.636010441384,
+            "depreciation": 12.61756880397208,
+            "velocity": 8.174841589569805,
+            "speedup": 9.114125504019036,
+            "cognitive": 26.278455051589283,
+            "physical": 5.675838784001911,
+            "integration": 0.41760237818992246,
+            "duration": 2.5043796382620354,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10088367454445174,
+                "floor": 0.08,
+                "saved": 0.5991163254555483
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.17827152951581582,
+                "floor": 0.15,
+                "saved": 0.7217284704841842
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5765067690919166,
+                "floor": 0.5,
+                "saved": 0.6234932309080834
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.0834764910331434,
+                "floor": 1,
+                "saved": 0.41652350896685664
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5652411740767079,
+                "floor": 0.5,
+                "saved": 0.634758825923292
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.75070969094466
+          },
+          "grid_energy": {
+            "capacity": 271.4895232048276,
+            "pipeline": 135.64167243627313,
+            "starts": 89.46980987747338,
+            "completions": 59.23195110482863,
+            "depreciation": 6.787238080120691,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 2.2900085157791725,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.18378974864607117,
+                "floor": 0.15,
+                "saved": 0.5662102513539289
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.18587404094104304,
+                "floor": 0.15,
+                "saved": 0.5641259590589569
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6726107217298543,
+                "floor": 0.5,
+                "saved": 0.5773892782701457
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7826385100788946,
+                "floor": 0.65,
+                "saved": 0.7173614899211054
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4650954943833093,
+                "floor": 0.4,
+                "saved": 0.2849045056166907
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.651020861111624
+          },
+          "fusion_materials": {
+            "capacity": 160.6755629638723,
+            "pipeline": 255.22446009954606,
+            "starts": 89.46980987747338,
+            "completions": 30.718516985509353,
+            "depreciation": 4.016889074096808,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 8.308488987926776,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14540816730581302,
+                "floor": 0.1,
+                "saved": 0.854591832694187
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.26919109893531795,
+                "floor": 0.2,
+                "saved": 1.230808901064682
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.4808815507553061,
+                "floor": 1.2,
+                "saved": 1.5191184492446939
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.95271291298406,
+                "floor": 3.5,
+                "saved": 1.04728708701594
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.460295257946278,
+                "floor": 2,
+                "saved": 1.539704742053722
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.651020861111624
+          },
+          "bio_health": {
+            "capacity": 126.27162878862057,
+            "pipeline": 169.7293485021197,
+            "starts": 61.92108993023158,
+            "completions": 23.157109427002453,
+            "depreciation": 4.41950700760172,
+            "velocity": 6.192108993023158,
+            "speedup": 7.199657966032815,
+            "cognitive": 18.45789816614146,
+            "physical": 4.935511986088619,
+            "integration": 0.2824097675778058,
+            "duration": 7.329470417590462,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23523150502453213,
+                "floor": 0.15,
+                "saved": 1.2647684949754678
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9355005261168725,
+                "floor": 0.8,
+                "saved": 1.0644994738831275
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.046290903594967,
+                "floor": 3.5,
+                "saved": 0.9537090964050332
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8898086605114809,
+                "floor": 0.75,
+                "saved": 0.6101913394885191
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2226388223426101,
+                "floor": 1,
+                "saved": 0.7773611776573899
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.4268508048720125
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "china_chip_constraint",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": -1,
+      "verification": false,
+      "bypass": false,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q3",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q4",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.029231460400833,
+        "chips": 18.17414536944306,
+        "power": 5.875150846954195,
+        "efficiency": 4.941018914510121,
+        "research": 232.52432014109718,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1331.5684107844127,
+            "pipeline": 79.85660569952029,
+            "starts": 269.5893251870474,
+            "completions": 265.03717566620315,
+            "depreciation": 79.89410464706475,
+            "velocity": 13.47946625935237,
+            "speedup": 13.47946625935237,
+            "cognitive": 42.174785750671404,
+            "physical": 1.657971377189739,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.05367562781754
+          },
+          "robotics_mfg": {
+            "capacity": 145.93797265498117,
+            "pipeline": 43.00500553915436,
+            "starts": 18.300508373440408,
+            "completions": 15.832222887676998,
+            "depreciation": 5.8375189061992465,
+            "velocity": 1.5250423644533675,
+            "speedup": 2.1079175217253283,
+            "cognitive": 28.771376025805097,
+            "physical": 0.9947828263138434,
+            "integration": 0.4565108726514018,
+            "duration": 2.7162961161080723,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.19969811531421622,
+                "floor": 0.15,
+                "saved": 0.7003018846857838
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.6355840648574222,
+                "floor": 0.5,
+                "saved": 0.5644159351425777
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.14891105089797,
+                "floor": 1,
+                "saved": 0.3510889491020299
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.533703836540636
+          },
+          "grid_energy": {
+            "capacity": 183.82894750537096,
+            "pipeline": 52.18613747682045,
+            "starts": 22.76397932688578,
+            "completions": 20.288743841784274,
+            "depreciation": 4.595723687634274,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.898330075184414
+          },
+          "fusion_materials": {
+            "capacity": 129.7553404938527,
+            "pipeline": 111.459586956022,
+            "starts": 22.76397932688578,
+            "completions": 12.1508153880649,
+            "depreciation": 3.243883512346318,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 9.173012953970382,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.31041339517678174,
+                "floor": 0.2,
+                "saved": 1.1895866048232182
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.6589793315632804,
+                "floor": 1.2,
+                "saved": 1.3410206684367196
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.265814807778478,
+                "floor": 3.5,
+                "saved": 0.7341851922215223
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.898330075184414
+          },
+          "bio_health": {
+            "capacity": 127.01210424869187,
+            "pipeline": 93.17340890067392,
+            "starts": 21.479020392189696,
+            "completions": 12.920166559925397,
+            "depreciation": 4.445423648704216,
+            "velocity": 2.1479020392189696,
+            "speedup": 2.1479020392189696,
+            "cognitive": 21.221605175975146,
+            "physical": 1.657971377189739,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.1589522444643316
+          }
+        }
+      },
+      "CN": {
+        "accessible": 12.912950903901836,
+        "compute": 4.294552665621498,
+        "chips": 0.7424223441668019,
+        "power": 8.859507021738624,
+        "efficiency": 5.784514298853901,
+        "research": 127.0405734936718,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1036.8544669546986,
+            "pipeline": 91.19174910424887,
+            "starts": 293.5961489290897,
+            "completions": 281.98531923059375,
+            "depreciation": 62.21126801728192,
+            "velocity": 17.270361701711156,
+            "speedup": 29.64099461476574,
+            "cognitive": 27.27517562508414,
+            "physical": 4.794970588365634,
+            "integration": 0.6001603315022178,
+            "duration": 0.323391832429676,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.040954387606097147,
+                "floor": 0.03,
+                "saved": 0.25904561239390284
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.03463710560505529,
+                "floor": 0.02,
+                "saved": 0.36536289439494474
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.062073572456787976,
+                "floor": 0.05,
+                "saved": 0.23792642754321203
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06835067820142338,
+                "floor": 0.06,
+                "saved": 0.13164932179857664
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11737608856031223,
+                "floor": 0.1,
+                "saved": 0.18262391143968776
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 115.83806526072706
+          },
+          "robotics_mfg": {
+            "capacity": 305.68405863057023,
+            "pipeline": 192.98858943669043,
+            "starts": 116.70010209653447,
+            "completions": 75.18910864880513,
+            "depreciation": 12.22736234522281,
+            "velocity": 7.780006806435631,
+            "speedup": 8.673924464352607,
+            "cognitive": 20.85929216440634,
+            "physical": 5.5142161766204785,
+            "integration": 0.41760237818992246,
+            "duration": 2.566709366619913,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10628042502904667,
+                "floor": 0.08,
+                "saved": 0.5937195749709533
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.18552937702310174,
+                "floor": 0.15,
+                "saved": 0.7144706229768982
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5938837575132119,
+                "floor": 0.5,
+                "saved": 0.6061162424867881
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.1005304533437972,
+                "floor": 1,
+                "saved": 0.3994695466562028
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5804853537107556,
+                "floor": 0.5,
+                "saved": 0.6195146462892444
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.501528456150806
+          },
+          "grid_energy": {
+            "capacity": 265.51600990750427,
+            "pipeline": 135.49072012621065,
+            "starts": 86.53379680124507,
+            "completions": 57.23634696426476,
+            "depreciation": 6.6379002476876074,
+            "velocity": 5.408362300077817,
+            "speedup": 6.232170530768486,
+            "cognitive": 14.362721061315986,
+            "physical": 4.794970588365634,
+            "integration": 0.24757763683919995,
+            "duration": 2.3672146688677325,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.1910601145045032,
+                "floor": 0.15,
+                "saved": 0.5589398854954968
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.19354910391683208,
+                "floor": 0.15,
+                "saved": 0.5564508960831679
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6997065539058731,
+                "floor": 0.5,
+                "saved": 0.5502934460941269
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.80665747266194,
+                "floor": 0.65,
+                "saved": 0.69334252733806
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.47624142387858437,
+                "floor": 0.4,
+                "saved": 0.27375857612141563
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.4901049576307015
+          },
+          "fusion_materials": {
+            "capacity": 157.49496676844578,
+            "pipeline": 252.05350630191927,
+            "starts": 86.53379680124507,
+            "completions": 29.592911414502165,
+            "depreciation": 3.937374169211145,
+            "velocity": 5.408362300077817,
+            "speedup": 6.232170530768486,
+            "cognitive": 14.362721061315986,
+            "physical": 4.794970588365634,
+            "integration": 0.24757763683919995,
+            "duration": 8.517360889959583,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.15527216223523815,
+                "floor": 0.1,
+                "saved": 0.8447278377647618
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.2841538815400695,
+                "floor": 0.2,
+                "saved": 1.2158461184599305
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.5317452362252848,
+                "floor": 1.2,
+                "saved": 1.4682547637747152
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.01363879954333,
+                "floor": 3.5,
+                "saved": 0.9863612004566704
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.5325508104156613,
+                "floor": 2,
+                "saved": 1.4674491895843387
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.4901049576307015
+          },
+          "bio_health": {
+            "capacity": 123.48868862917128,
+            "pipeline": 166.87540111035023,
+            "starts": 59.40258072931782,
+            "completions": 22.158957358538004,
+            "depreciation": 4.322104102020996,
+            "velocity": 5.9402580729317815,
+            "speedup": 6.906827125178494,
+            "cognitive": 14.895198262275246,
+            "physical": 4.794970588365634,
+            "integration": 0.2824097675778058,
+            "duration": 7.530832719710612,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.25537886081963956,
+                "floor": 0.15,
+                "saved": 1.2446211391803605
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9654524475074407,
+                "floor": 0.8,
+                "saved": 1.0345475524925591
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.127741181946223,
+                "floor": 3.5,
+                "saved": 0.8722588180537771
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.917642736114541,
+                "floor": 0.75,
+                "saved": 0.582357263885459
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.264617493322768,
+                "floor": 1,
+                "saved": 0.7353825066772319
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.24384272027619
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "bypass",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": true,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q2",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q3",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.36100362406386,
+        "chips": 18.17414536944306,
+        "power": 5.885084252764404,
+        "efficiency": 4.989054083681486,
+        "research": 232.52432014109718,
+        "discovery": 2027.25,
+        "qualification": 2030.25,
+        "routeState": "qualified",
+        "domains": {
+          "software_rd": {
+            "capacity": 1346.5794011504645,
+            "pipeline": 83.10201933661708,
+            "starts": 281.6583766807774,
+            "completions": 275.8084231630133,
+            "depreciation": 80.79476406902786,
+            "velocity": 14.08291883403887,
+            "speedup": 14.08291883403887,
+            "cognitive": 42.174785750671404,
+            "physical": 1.7951229828974353,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 43.36701746376754
+          },
+          "robotics_mfg": {
+            "capacity": 175.12246434548157,
+            "pipeline": 63.80563176399732,
+            "starts": 32.79126210999709,
+            "completions": 27.236189485418404,
+            "depreciation": 7.004898573819263,
+            "velocity": 2.732605175833091,
+            "speedup": 3.7770139796480557,
+            "cognitive": 28.771376025805097,
+            "physical": 1.7951229828974353,
+            "integration": 0.4565108726514018,
+            "duration": 2.3426783617494404,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.15768000223306922,
+                "floor": 0.105,
+                "saved": 0.7423199977669308
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5146377930411555,
+                "floor": 0.35,
+                "saved": 0.6853622069588444
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 0.938257681436752,
+                "floor": 0.7,
+                "saved": 0.561742318563248
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 2.7676261924765737
+          },
+          "grid_energy": {
+            "capacity": 184.73198439720807,
+            "pipeline": 54.20042131609931,
+            "starts": 24.643893939484716,
+            "completions": 21.07185006147579,
+            "depreciation": 4.618299609930202,
+            "velocity": 2.053657828290393,
+            "speedup": 2.053657828290393,
+            "cognitive": 21.13381674332732,
+            "physical": 1.7951229828974353,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 2.055364763211455
+          },
+          "fusion_materials": {
+            "capacity": 132.73676228850718,
+            "pipeline": 111.28305038660271,
+            "starts": 24.643893939484716,
+            "completions": 13.349733878649994,
+            "depreciation": 3.3184190572126795,
+            "velocity": 2.053657828290393,
+            "speedup": 2.053657828290393,
+            "cognitive": 21.13381674332732,
+            "physical": 1.7951229828974353,
+            "integration": 0.29847256729185156,
+            "duration": 8.335975188582285,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.25550939803109474,
+                "floor": 0.13999999999999999,
+                "saved": 1.2444906019689053
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.3907751978759366,
+                "floor": 0.84,
+                "saved": 1.6092248021240634
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.7518851732234113,
+                "floor": 2.4499999999999997,
+                "saved": 1.2481148267765887
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 2.055364763211455
+          },
+          "bio_health": {
+            "capacity": 127.3740979848331,
+            "pipeline": 95.5501393303093,
+            "starts": 23.239380597485166,
+            "completions": 13.249742920619335,
+            "depreciation": 4.458093429469159,
+            "velocity": 2.3239380597485164,
+            "speedup": 2.3239380597485164,
+            "cognitive": 21.221605175975146,
+            "physical": 1.7951229828974353,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.3375462606507953
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.96021734850932,
+        "compute": 24.796004252310958,
+        "chips": 3.677241943253598,
+        "power": 8.918905736814883,
+        "efficiency": 6.743098396830431,
+        "research": 167.05829710110976,
+        "discovery": 2028.5,
+        "qualification": 2031.5,
+        "routeState": "qualified",
+        "domains": {
+          "software_rd": {
+            "capacity": 1231.5668618561815,
+            "pipeline": 107.01742161506516,
+            "starts": 363.75860527016323,
+            "completions": 348.1811989658704,
+            "depreciation": 73.8940117113709,
+            "velocity": 21.397565015891956,
+            "speedup": 36.72448327137885,
+            "cognitive": 36.70498366350927,
+            "physical": 5.169482600611408,
+            "integration": 0.6001603315022178,
+            "duration": 0.3073612875506103,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03814861005319903,
+                "floor": 0.03,
+                "saved": 0.26185138994680096
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.030882098780390485,
+                "floor": 0.02,
+                "saved": 0.3691179012196095
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.058999688980515747,
+                "floor": 0.05,
+                "saved": 0.24100031101948424
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06624359190112959,
+                "floor": 0.06,
+                "saved": 0.1337564080988704
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11308729783537547,
+                "floor": 0.1,
+                "saved": 0.18691270216462452
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 124.88561750655622
+          },
+          "robotics_mfg": {
+            "capacity": 337.0631457874864,
+            "pipeline": 181.20124211290548,
+            "starts": 127.88724778601696,
+            "completions": 87.21845792486857,
+            "depreciation": 13.482525831499457,
+            "velocity": 8.525816519067797,
+            "speedup": 9.505427221753884,
+            "cognitive": 26.278455051589283,
+            "physical": 5.944904990703118,
+            "integration": 0.41760237818992246,
+            "duration": 2.077556132315424,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10088367454445174,
+                "floor": 0.08,
+                "saved": 0.5991163254555483
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.13496782128676477,
+                "floor": 0.105,
+                "saved": 0.7650321787132353
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.4429010767544701,
+                "floor": 0.35,
+                "saved": 0.7570989232455299
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 0.8335623856530294,
+                "floor": 0.7,
+                "saved": 0.6664376143469706
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5652411740767079,
+                "floor": 0.5,
+                "saved": 0.634758825923292
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 9.165541815691137
+          },
+          "grid_energy": {
+            "capacity": 273.1740260660964,
+            "pipeline": 139.5153988904657,
+            "starts": 93.6104763859247,
+            "completions": 60.92352841884335,
+            "depreciation": 6.829350651652411,
+            "velocity": 5.850654774120294,
+            "speedup": 6.741833524808021,
+            "cognitive": 17.506864849296928,
+            "physical": 5.169482600611408,
+            "integration": 0.24757763683919995,
+            "duration": 2.2900085157791725,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.18378974864607117,
+                "floor": 0.15,
+                "saved": 0.5662102513539289
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.18587404094104304,
+                "floor": 0.15,
+                "saved": 0.5641259590589569
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6726107217298543,
+                "floor": 0.5,
+                "saved": 0.5773892782701457
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7826385100788946,
+                "floor": 0.65,
+                "saved": 0.7173614899211054
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4650954943833093,
+                "floor": 0.4,
+                "saved": 0.2849045056166907
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.918910560758206
+          },
+          "fusion_materials": {
+            "capacity": 169.3607841739269,
+            "pipeline": 251.82867472226542,
+            "starts": 93.6104763859247,
+            "completions": 34.9046610659707,
+            "depreciation": 4.234019604348172,
+            "velocity": 5.850654774120294,
+            "speedup": 6.741833524808021,
+            "cognitive": 17.506864849296928,
+            "physical": 5.169482600611408,
+            "integration": 0.24757763683919995,
+            "duration": 7.214757772502154,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14540816730581302,
+                "floor": 0.1,
+                "saved": 0.854591832694187
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.21238453427079415,
+                "floor": 0.13999999999999999,
+                "saved": 1.2876154657292058
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.1770578609063675,
+                "floor": 0.84,
+                "saved": 1.8229421390936325
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.219611952072902,
+                "floor": 2.4499999999999997,
+                "saved": 1.7803880479270981
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.460295257946278,
+                "floor": 2,
+                "saved": 1.539704742053722
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.918910560758206
+          },
+          "bio_health": {
+            "capacity": 126.69784443478439,
+            "pipeline": 173.06035914885894,
+            "starts": 64.67337842655306,
+            "completions": 23.611577547747565,
+            "depreciation": 4.434424555217454,
+            "velocity": 6.467337842655306,
+            "speedup": 7.519670676075358,
+            "cognitive": 18.45789816614146,
+            "physical": 5.169482600611408,
+            "integration": 0.2824097675778058,
+            "duration": 7.329470417590462,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23523150502453213,
+                "floor": 0.15,
+                "saved": 1.2647684949754678
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9355005261168725,
+                "floor": 0.8,
+                "saved": 1.0644994738831275
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.046290903594967,
+                "floor": 3.5,
+                "saved": 0.9537090964050332
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8898086605114809,
+                "floor": 0.75,
+                "saved": 0.6101913394885191
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2226388223426101,
+                "floor": 1,
+                "saved": 0.7773611776573899
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.73151914252382
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "bypass_failed",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": true,
+      "softwareFeedback": true,
+      "bypassDelay": 0,
+      "bypassFailure": true
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q2",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q3",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.029231460400833,
+        "chips": 18.17414536944306,
+        "power": 5.875150846954195,
+        "efficiency": 4.941018914510121,
+        "research": 232.52432014109718,
+        "discovery": 2027.25,
+        "qualification": 2030.25,
+        "routeState": "failed",
+        "domains": {
+          "software_rd": {
+            "capacity": 1331.5684107844127,
+            "pipeline": 79.85660569952029,
+            "starts": 269.5893251870474,
+            "completions": 265.03717566620315,
+            "depreciation": 79.89410464706475,
+            "velocity": 13.47946625935237,
+            "speedup": 13.47946625935237,
+            "cognitive": 42.174785750671404,
+            "physical": 1.657971377189739,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.05367562781754
+          },
+          "robotics_mfg": {
+            "capacity": 145.93797265498117,
+            "pipeline": 43.00500553915436,
+            "starts": 18.300508373440408,
+            "completions": 15.832222887676998,
+            "depreciation": 5.8375189061992465,
+            "velocity": 1.5250423644533675,
+            "speedup": 2.1079175217253283,
+            "cognitive": 28.771376025805097,
+            "physical": 0.9947828263138434,
+            "integration": 0.4565108726514018,
+            "duration": 2.7162961161080723,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.19969811531421622,
+                "floor": 0.15,
+                "saved": 0.7003018846857838
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.6355840648574222,
+                "floor": 0.5,
+                "saved": 0.5644159351425777
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.14891105089797,
+                "floor": 1,
+                "saved": 0.3510889491020299
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.533703836540636
+          },
+          "grid_energy": {
+            "capacity": 183.82894750537096,
+            "pipeline": 52.18613747682045,
+            "starts": 22.76397932688578,
+            "completions": 20.288743841784274,
+            "depreciation": 4.595723687634274,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.898330075184414
+          },
+          "fusion_materials": {
+            "capacity": 129.7553404938527,
+            "pipeline": 111.459586956022,
+            "starts": 22.76397932688578,
+            "completions": 12.1508153880649,
+            "depreciation": 3.243883512346318,
+            "velocity": 1.8969982772404819,
+            "speedup": 1.8969982772404819,
+            "cognitive": 21.13381674332732,
+            "physical": 1.657971377189739,
+            "integration": 0.29847256729185156,
+            "duration": 9.173012953970382,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.31041339517678174,
+                "floor": 0.2,
+                "saved": 1.1895866048232182
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.6589793315632804,
+                "floor": 1.2,
+                "saved": 1.3410206684367196
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.265814807778478,
+                "floor": 3.5,
+                "saved": 0.7341851922215223
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.898330075184414
+          },
+          "bio_health": {
+            "capacity": 127.01210424869187,
+            "pipeline": 93.17340890067392,
+            "starts": 21.479020392189696,
+            "completions": 12.920166559925397,
+            "depreciation": 4.445423648704216,
+            "velocity": 2.1479020392189696,
+            "speedup": 2.1479020392189696,
+            "cognitive": 21.221605175975146,
+            "physical": 1.657971377189739,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.1589522444643316
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.96021734850932,
+        "compute": 24.64886681731647,
+        "chips": 3.677241943253598,
+        "power": 8.905840041544787,
+        "efficiency": 6.703085409579367,
+        "research": 167.05829710110976,
+        "discovery": 2028.5,
+        "qualification": 2031.5,
+        "routeState": "failed",
+        "domains": {
+          "software_rd": {
+            "capacity": 1223.4392238208088,
+            "pipeline": 105.2074462455199,
+            "starts": 357.2512363102455,
+            "completions": 342.29244380099874,
+            "depreciation": 73.40635342924853,
+            "velocity": 21.014778606485027,
+            "speedup": 36.06750977564065,
+            "cognitive": 36.70498366350927,
+            "physical": 4.935511986088619,
+            "integration": 0.6001603315022178,
+            "duration": 0.3073612875506103,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03814861005319903,
+                "floor": 0.03,
+                "saved": 0.26185138994680096
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.030882098780390485,
+                "floor": 0.02,
+                "saved": 0.3691179012196095
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.058999688980515747,
+                "floor": 0.05,
+                "saved": 0.24100031101948424
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06624359190112959,
+                "floor": 0.06,
+                "saved": 0.1337564080988704
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11308729783537547,
+                "floor": 0.1,
+                "saved": 0.18691270216462452
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 119.2332985163325
+          },
+          "robotics_mfg": {
+            "capacity": 315.439220099302,
+            "pipeline": 196.9344233835629,
+            "starts": 122.62262384354707,
+            "completions": 78.636010441384,
+            "depreciation": 12.61756880397208,
+            "velocity": 8.174841589569805,
+            "speedup": 9.114125504019036,
+            "cognitive": 26.278455051589283,
+            "physical": 5.675838784001911,
+            "integration": 0.41760237818992246,
+            "duration": 2.5043796382620354,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10088367454445174,
+                "floor": 0.08,
+                "saved": 0.5991163254555483
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.17827152951581582,
+                "floor": 0.15,
+                "saved": 0.7217284704841842
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5765067690919166,
+                "floor": 0.5,
+                "saved": 0.6234932309080834
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.0834764910331434,
+                "floor": 1,
+                "saved": 0.41652350896685664
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5652411740767079,
+                "floor": 0.5,
+                "saved": 0.634758825923292
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.75070969094466
+          },
+          "grid_energy": {
+            "capacity": 271.4895232048276,
+            "pipeline": 135.64167243627313,
+            "starts": 89.46980987747338,
+            "completions": 59.23195110482863,
+            "depreciation": 6.787238080120691,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 2.2900085157791725,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.18378974864607117,
+                "floor": 0.15,
+                "saved": 0.5662102513539289
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.18587404094104304,
+                "floor": 0.15,
+                "saved": 0.5641259590589569
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6726107217298543,
+                "floor": 0.5,
+                "saved": 0.5773892782701457
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7826385100788946,
+                "floor": 0.65,
+                "saved": 0.7173614899211054
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4650954943833093,
+                "floor": 0.4,
+                "saved": 0.2849045056166907
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.651020861111624
+          },
+          "fusion_materials": {
+            "capacity": 160.6755629638723,
+            "pipeline": 255.22446009954606,
+            "starts": 89.46980987747338,
+            "completions": 30.718516985509353,
+            "depreciation": 4.016889074096808,
+            "velocity": 5.591863117342086,
+            "speedup": 6.44362241255345,
+            "cognitive": 17.506864849296928,
+            "physical": 4.935511986088619,
+            "integration": 0.24757763683919995,
+            "duration": 8.308488987926776,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14540816730581302,
+                "floor": 0.1,
+                "saved": 0.854591832694187
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.26919109893531795,
+                "floor": 0.2,
+                "saved": 1.230808901064682
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.4808815507553061,
+                "floor": 1.2,
+                "saved": 1.5191184492446939
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.95271291298406,
+                "floor": 3.5,
+                "saved": 1.04728708701594
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.460295257946278,
+                "floor": 2,
+                "saved": 1.539704742053722
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.651020861111624
+          },
+          "bio_health": {
+            "capacity": 126.27162878862057,
+            "pipeline": 169.7293485021197,
+            "starts": 61.92108993023158,
+            "completions": 23.157109427002453,
+            "depreciation": 4.41950700760172,
+            "velocity": 6.192108993023158,
+            "speedup": 7.199657966032815,
+            "cognitive": 18.45789816614146,
+            "physical": 4.935511986088619,
+            "integration": 0.2824097675778058,
+            "duration": 7.329470417590462,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23523150502453213,
+                "floor": 0.15,
+                "saved": 1.2647684949754678
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9355005261168725,
+                "floor": 0.8,
+                "saved": 1.0644994738831275
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.046290903594967,
+                "floor": 3.5,
+                "saved": 0.9537090964050332
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8898086605114809,
+                "floor": 0.75,
+                "saved": 0.6101913394885191
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2226388223426101,
+                "floor": 1,
+                "saved": 0.7773611776573899
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.4268508048720125
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "bypass_delayed",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": true,
+      "softwareFeedback": true,
+      "bypassDelay": 3,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q2",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q3",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 17.999999999999996,
+        "compute": 29.05196538824222,
+        "chips": 18.17414536944306,
+        "power": 5.875527191702594,
+        "efficiency": 4.944571685289677,
+        "research": 232.52432014109718,
+        "discovery": 2027.25,
+        "qualification": 2033.25,
+        "routeState": "qualified",
+        "domains": {
+          "software_rd": {
+            "capacity": 1332.678651653024,
+            "pipeline": 80.59289387379135,
+            "starts": 272.8701330494783,
+            "completions": 267.48085251016397,
+            "depreciation": 79.96071909918143,
+            "velocity": 13.643506652473915,
+            "speedup": 13.643506652473915,
+            "cognitive": 42.174785750671404,
+            "physical": 1.694512100361559,
+            "integration": 0.6882247889244103,
+            "duration": 0.30130341337508976,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03709456396255689,
+                "floor": 0.03,
+                "saved": 0.2629054360374431
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.029472518692717577,
+                "floor": 0.02,
+                "saved": 0.37052748130728247
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05784163920954956,
+                "floor": 0.05,
+                "saved": 0.24215836079045044
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06544643844144982,
+                "floor": 0.06,
+                "saved": 0.1345535615585502
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11144825306881588,
+                "floor": 0.1,
+                "saved": 0.1885517469311841
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 40.93643530224011
+          },
+          "robotics_mfg": {
+            "capacity": 153.82103710504626,
+            "pipeline": 54.89356614273078,
+            "starts": 30.98336675464425,
+            "completions": 23.431968741000343,
+            "depreciation": 6.152841484201851,
+            "velocity": 2.5819472295536876,
+            "speedup": 3.568774174543796,
+            "cognitive": 28.771376025805097,
+            "physical": 1.694512100361559,
+            "integration": 0.4565108726514018,
+            "duration": 2.3426783617494404,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.11669452200584338,
+                "floor": 0.08,
+                "saved": 0.5833054779941566
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.15768000223306922,
+                "floor": 0.105,
+                "saved": 0.7423199977669308
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5146377930411555,
+                "floor": 0.35,
+                "saved": 0.6853622069588444
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 0.938257681436752,
+                "floor": 0.7,
+                "saved": 0.561742318563248
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.6154083630326203,
+                "floor": 0.5,
+                "saved": 0.5845916369673797
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 2.6125096258639426
+          },
+          "grid_energy": {
+            "capacity": 183.86316066431633,
+            "pipeline": 52.43339538766744,
+            "starts": 23.264910591766753,
+            "completions": 20.384871906794977,
+            "depreciation": 4.596579016607908,
+            "velocity": 1.9387425493138961,
+            "speedup": 1.9387425493138961,
+            "cognitive": 21.13381674332732,
+            "physical": 1.694512100361559,
+            "integration": 0.29847256729185156,
+            "duration": 2.5721719335498787,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.20395884970844616,
+                "floor": 0.15,
+                "saved": 0.5460411502915539
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.20733267929716193,
+                "floor": 0.15,
+                "saved": 0.5426673207028381
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.7870212292304849,
+                "floor": 0.5,
+                "saved": 0.4629787707695151
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8667402399048824,
+                "floor": 0.65,
+                "saved": 0.6332597600951176
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5071189354089034,
+                "floor": 0.4,
+                "saved": 0.2428810645910966
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.9401681640201995
+          },
+          "fusion_materials": {
+            "capacity": 131.3436181112503,
+            "pipeline": 110.12429826984948,
+            "starts": 23.264910591766753,
+            "completions": 13.21072769274623,
+            "depreciation": 3.2835904527812576,
+            "velocity": 1.9387425493138961,
+            "speedup": 1.9387425493138961,
+            "cognitive": 21.13381674332732,
+            "physical": 1.694512100361559,
+            "integration": 0.29847256729185156,
+            "duration": 8.335975188582285,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.1724154748372152,
+                "floor": 0.1,
+                "saved": 0.8275845251627848
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.25550939803109474,
+                "floor": 0.13999999999999999,
+                "saved": 1.2444906019689053
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.3907751978759366,
+                "floor": 0.84,
+                "saved": 1.6092248021240634
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.7518851732234113,
+                "floor": 2.4499999999999997,
+                "saved": 1.2481148267765887
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.7653899446146264,
+                "floor": 2,
+                "saved": 1.2346100553853736
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.9401681640201995
+          },
+          "bio_health": {
+            "capacity": 127.02420981228241,
+            "pipeline": 93.42508392568968,
+            "starts": 21.94834467406877,
+            "completions": 12.955065822285148,
+            "depreciation": 4.445847343429885,
+            "velocity": 2.194834467406877,
+            "speedup": 2.194834467406877,
+            "cognitive": 21.221605175975146,
+            "physical": 1.694512100361559,
+            "integration": 0.3242284364607905,
+            "duration": 7.211471188743864,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2242232765047998,
+                "floor": 0.15,
+                "saved": 1.2757767234952002
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9188151476731125,
+                "floor": 0.8,
+                "saved": 1.0811848523268877
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 3.9963336630419732,
+                "floor": 3.5,
+                "saved": 1.0036663369580268
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8738563661740978,
+                "floor": 0.75,
+                "saved": 0.6261436338259022
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.19824273534988,
+                "floor": 1,
+                "saved": 0.8017572646501201
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.2065342940651327
+          }
+        }
+      },
+      "CN": {
+        "accessible": 17.96021734850932,
+        "compute": 24.64886681731647,
+        "chips": 3.677241943253598,
+        "power": 8.905840041544787,
+        "efficiency": 6.703085409579367,
+        "research": 167.05829710110976,
+        "discovery": 2028.5,
+        "qualification": 2034.5,
+        "routeState": "qualified",
+        "domains": {
+          "software_rd": {
+            "capacity": 1223.4392238208088,
+            "pipeline": 105.46900312145127,
+            "starts": 359.248393330762,
+            "completions": 343.1434191402021,
+            "depreciation": 73.40635342924853,
+            "velocity": 21.13225843122129,
+            "speedup": 36.26913953374851,
+            "cognitive": 36.70498366350927,
+            "physical": 5.0062406491960045,
+            "integration": 0.6001603315022178,
+            "duration": 0.3073612875506103,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03814861005319903,
+                "floor": 0.03,
+                "saved": 0.26185138994680096
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.030882098780390485,
+                "floor": 0.02,
+                "saved": 0.3691179012196095
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.058999688980515747,
+                "floor": 0.05,
+                "saved": 0.24100031101948424
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06624359190112959,
+                "floor": 0.06,
+                "saved": 0.1337564080988704
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11308729783537547,
+                "floor": 0.1,
+                "saved": 0.18691270216462452
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 120.94197875573099
+          },
+          "robotics_mfg": {
+            "capacity": 322.334932304082,
+            "pipeline": 190.2047669074092,
+            "starts": 124.21976040166825,
+            "completions": 91.5521674475419,
+            "depreciation": 12.893397292163279,
+            "velocity": 8.281317360111217,
+            "speedup": 9.232835270467566,
+            "cognitive": 26.278455051589283,
+            "physical": 5.7571767465754045,
+            "integration": 0.41760237818992246,
+            "duration": 2.077556132315424,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10088367454445174,
+                "floor": 0.08,
+                "saved": 0.5991163254555483
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.13496782128676477,
+                "floor": 0.105,
+                "saved": 0.7650321787132353
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.4429010767544701,
+                "floor": 0.35,
+                "saved": 0.7570989232455299
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 0.8335623856530294,
+                "floor": 0.7,
+                "saved": 0.6664376143469706
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5652411740767079,
+                "floor": 0.5,
+                "saved": 0.634758825923292
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.876112283305066
+          },
+          "grid_energy": {
+            "capacity": 271.4895232048276,
+            "pipeline": 135.7988962000602,
+            "starts": 90.72298439363485,
+            "completions": 59.300607514926554,
+            "depreciation": 6.787238080120691,
+            "velocity": 5.670186524602178,
+            "speedup": 6.533876135124642,
+            "cognitive": 17.506864849296928,
+            "physical": 5.0062406491960045,
+            "integration": 0.24757763683919995,
+            "duration": 2.2900085157791725,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.18378974864607117,
+                "floor": 0.15,
+                "saved": 0.5662102513539289
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.18587404094104304,
+                "floor": 0.15,
+                "saved": 0.5641259590589569
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.6726107217298543,
+                "floor": 0.5,
+                "saved": 0.5773892782701457
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.7826385100788946,
+                "floor": 0.65,
+                "saved": 0.7173614899211054
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4650954943833093,
+                "floor": 0.4,
+                "saved": 0.2849045056166907
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.732003168889409
+          },
+          "fusion_materials": {
+            "capacity": 162.72988469528107,
+            "pipeline": 253.32104493369124,
+            "starts": 90.72298439363485,
+            "completions": 35.111510728632105,
+            "depreciation": 4.068247117382027,
+            "velocity": 5.670186524602178,
+            "speedup": 6.533876135124642,
+            "cognitive": 17.506864849296928,
+            "physical": 5.0062406491960045,
+            "integration": 0.24757763683919995,
+            "duration": 7.214757772502154,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.14540816730581302,
+                "floor": 0.1,
+                "saved": 0.854591832694187
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.21238453427079415,
+                "floor": 0.13999999999999999,
+                "saved": 1.2876154657292058
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.1770578609063675,
+                "floor": 0.84,
+                "saved": 1.8229421390936325
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 3.219611952072902,
+                "floor": 2.4499999999999997,
+                "saved": 1.7803880479270981
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.460295257946278,
+                "floor": 2,
+                "saved": 1.539704742053722
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.732003168889409
+          },
+          "bio_health": {
+            "capacity": 126.27162878862057,
+            "pipeline": 169.83441715679058,
+            "starts": 62.755256195631915,
+            "completions": 23.17144452199359,
+            "depreciation": 4.41950700760172,
+            "velocity": 6.275525619563192,
+            "speedup": 7.296647728397337,
+            "cognitive": 18.45789816614146,
+            "physical": 5.0062406491960045,
+            "integration": 0.2824097675778058,
+            "duration": 7.329470417590462,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.23523150502453213,
+                "floor": 0.15,
+                "saved": 1.2647684949754678
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9355005261168725,
+                "floor": 0.8,
+                "saved": 1.0644994738831275
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.046290903594967,
+                "floor": 3.5,
+                "saved": 0.9537090964050332
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8898086605114809,
+                "floor": 0.75,
+                "saved": 0.6101913394885191
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2226388223426101,
+                "floor": 1,
+                "saved": 0.7773611776573899
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.518951192167286
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "no_software_feedback",
+    "controls": {
+      "trajectory": "baseline",
+      "diffusionLag": 0.75,
+      "usReform": 0,
+      "chinaAdaptation": 0,
+      "verification": false,
+      "bypass": false,
+      "softwareFeedback": false,
+      "bypassDelay": 0,
+      "bypassFailure": false
+    },
+    "crossovers": {
+      "software_rd": "No crossover by 2035",
+      "robotics_mfg": "2029 Q2",
+      "grid_energy": "2030 Q4",
+      "fusion_materials": "2032 Q3",
+      "bio_health": "No crossover by 2035"
+    },
+    "final": {
+      "US": {
+        "accessible": 14.42995303606855,
+        "compute": 5.8613730587887645,
+        "chips": 18.17414536944306,
+        "power": 5.8613730587887645,
+        "efficiency": 1,
+        "research": 205.01297089277531,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1258.7059339151501,
+            "pipeline": 75.1005260081687,
+            "starts": 245.63165238814693,
+            "completions": 242.069654023252,
+            "depreciation": 75.52235603490901,
+            "velocity": 12.281582619407347,
+            "speedup": 12.281582619407347,
+            "cognitive": 34.565755712073326,
+            "physical": 1.6512517240701634,
+            "integration": 0.6882247889244103,
+            "duration": 0.31024345579869717,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.03865130063594513,
+                "floor": 0.03,
+                "saved": 0.26134869936405486
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.03155455326781649,
+                "floor": 0.02,
+                "saved": 0.36844544673218355
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.05955134768416558,
+                "floor": 0.05,
+                "saved": 0.2404486523158344
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.06662268778527507,
+                "floor": 0.06,
+                "saved": 0.13337731221472493
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11386356642549489,
+                "floor": 0.1,
+                "saved": 0.1861364335745051
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 39.89134061402548
+          },
+          "robotics_mfg": {
+            "capacity": 145.0820263346369,
+            "pipeline": 43.6355643673341,
+            "starts": 18.202589696823082,
+            "completions": 15.646825821914886,
+            "depreciation": 5.803281053385477,
+            "velocity": 1.5168824747352567,
+            "speedup": 2.0966389009387396,
+            "cognitive": 24.64650380870822,
+            "physical": 0.9907510344420981,
+            "integration": 0.4565108726514018,
+            "duration": 2.788780604064646,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.12280820520318497,
+                "floor": 0.08,
+                "saved": 0.577191794796815
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.2079321379174214,
+                "floor": 0.15,
+                "saved": 0.6920678620825786
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.6558132752516596,
+                "floor": 0.5,
+                "saved": 0.5441867247483404
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.1691741592114577,
+                "floor": 1,
+                "saved": 0.33082584078854227
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.633052826480922,
+                "floor": 0.5,
+                "saved": 0.566947173519078
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 1.5274878319029783
+          },
+          "grid_energy": {
+            "capacity": 182.57642130851357,
+            "pipeline": 53.23461006690043,
+            "starts": 22.666724486795243,
+            "completions": 20.02937244736377,
+            "depreciation": 4.56441053271284,
+            "velocity": 1.8888937072329368,
+            "speedup": 1.8888937072329368,
+            "cognitive": 18.508592116056516,
+            "physical": 1.6512517240701634,
+            "integration": 0.29847256729185156,
+            "duration": 2.65782715892864,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.21151027468945885,
+                "floor": 0.15,
+                "saved": 0.5384897253105412
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.21532077807414773,
+                "floor": 0.15,
+                "saved": 0.5346792219258523
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.8181892595832311,
+                "floor": 0.5,
+                "saved": 0.4318107404167689
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8931944035455661,
+                "floor": 0.65,
+                "saved": 0.6068055964544339
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.5196124430362365,
+                "floor": 0.4,
+                "saved": 0.23038755696376345
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 1.8906362634653489
+          },
+          "fusion_materials": {
+            "capacity": 128.93449814715203,
+            "pipeline": 112.02554993852723,
+            "starts": 22.666724486795243,
+            "completions": 11.903738625262877,
+            "depreciation": 3.223362453678801,
+            "velocity": 1.8888937072329368,
+            "speedup": 1.8888937072329368,
+            "cognitive": 18.508592116056516,
+            "physical": 1.6512517240701634,
+            "integration": 0.29847256729185156,
+            "duration": 9.410955117981121,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.18262545969136612,
+                "floor": 0.1,
+                "saved": 0.8173745403086339
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.3259263195263528,
+                "floor": 0.2,
+                "saved": 1.1740736804736471
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.7149999133906106,
+                "floor": 1.2,
+                "saved": 1.2850000866093894
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.338898733150843,
+                "floor": 3.5,
+                "saved": 0.6611012668491574
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.8485046922219492,
+                "floor": 2,
+                "saved": 1.1514953077780508
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 1.8906362634653489
+          },
+          "bio_health": {
+            "capacity": 126.39780170799868,
+            "pipeline": 93.4404948743524,
+            "starts": 21.364046382495594,
+            "completions": 12.74220652430169,
+            "depreciation": 4.423923059779955,
+            "velocity": 2.1364046382495596,
+            "speedup": 2.1364046382495596,
+            "cognitive": 18.38117621178764,
+            "physical": 1.6512517240701634,
+            "integration": 0.3242284364607905,
+            "duration": 7.333148673751637,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2355838733882835,
+                "floor": 0.15,
+                "saved": 1.2644161266117164
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9360308354514837,
+                "floor": 0.8,
+                "saved": 1.0639691645485163
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.047821608683942,
+                "floor": 3.5,
+                "saved": 0.9521783913160577
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.8903103351417155,
+                "floor": 0.75,
+                "saved": 0.6096896648582845
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2234020210862115,
+                "floor": 1,
+                "saved": 0.7765979789137885
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 2.1502021475783892
+          }
+        }
+      },
+      "CN": {
+        "accessible": 12.23029676023777,
+        "compute": 3.677241943253598,
+        "chips": 3.677241943253598,
+        "power": 8.865686861545997,
+        "efficiency": 1,
+        "research": 127.47199718087226,
+        "discovery": null,
+        "qualification": null,
+        "routeState": "off",
+        "domains": {
+          "software_rd": {
+            "capacity": 1040.1431985452325,
+            "pipeline": 89.48385944544832,
+            "starts": 284.9427735280212,
+            "completions": 274.0715841213943,
+            "depreciation": 62.408591912713945,
+            "velocity": 16.761339619295363,
+            "speedup": 28.76736376300492,
+            "cognitive": 25.973944092619355,
+            "physical": 4.816389281871717,
+            "integration": 0.6001603315022178,
+            "duration": 0.326498129064753,
+            "stages": [
+              {
+                "name": "Problem framing & design",
+                "reference": 0.3,
+                "duration": 0.04150083822544859,
+                "floor": 0.03,
+                "saved": 0.2584991617745514
+              },
+              {
+                "name": "Code & model development",
+                "reference": 0.4,
+                "duration": 0.03536890619218065,
+                "floor": 0.02,
+                "saved": 0.3646310938078194
+              },
+              {
+                "name": "Evaluation & verification",
+                "reference": 0.3,
+                "duration": 0.06267076512465303,
+                "floor": 0.05,
+                "saved": 0.23732923487534696
+              },
+              {
+                "name": "Security & assurance",
+                "reference": 0.2,
+                "duration": 0.0687585579565589,
+                "floor": 0.06,
+                "saved": 0.13124144204344113
+              },
+              {
+                "name": "Deployment & workflow change",
+                "reference": 0.3,
+                "duration": 0.11819906156591187,
+                "floor": 0.1,
+                "saved": 0.18180093843408812
+              }
+            ],
+            "bottleneck": "Deployment & workflow change",
+            "ceiling": 116.35550326591051
+          },
+          "robotics_mfg": {
+            "capacity": 307.25725388704825,
+            "pipeline": 193.7930162852978,
+            "starts": 116.63378378369515,
+            "completions": 75.16950950272869,
+            "depreciation": 12.29029015548193,
+            "velocity": 7.775585585579677,
+            "speedup": 8.66899524813225,
+            "cognitive": 20.081105311699062,
+            "physical": 5.538847674152475,
+            "integration": 0.41760237818992246,
+            "duration": 2.578080096136094,
+            "stages": [
+              {
+                "name": "Robot design & simulation",
+                "reference": 0.7,
+                "duration": 0.10729324505894991,
+                "floor": 0.08,
+                "saved": 0.5927067549410501
+              },
+              {
+                "name": "Actuator & magnet discovery",
+                "reference": 0.9,
+                "duration": 0.18688928803927005,
+                "floor": 0.15,
+                "saved": 0.71311071196073
+              },
+              {
+                "name": "Component supply & fabrication",
+                "reference": 1.2,
+                "duration": 0.5970490784453297,
+                "floor": 0.5,
+                "saved": 0.6029509215546702
+              },
+              {
+                "name": "Reliability qualification",
+                "reference": 1.5,
+                "duration": 1.1035688318549388,
+                "floor": 1,
+                "saved": 0.3964311681450612
+              },
+              {
+                "name": "Factory integration & ramp",
+                "reference": 1.2,
+                "duration": 0.5832796527376056,
+                "floor": 0.5,
+                "saved": 0.6167203472623943
+              }
+            ],
+            "bottleneck": "Reliability qualification",
+            "ceiling": 8.539504003441412
+          },
+          "grid_energy": {
+            "capacity": 266.31274958514905,
+            "pipeline": 136.373278180406,
+            "starts": 86.81542396038435,
+            "completions": 57.27830488151405,
+            "depreciation": 6.657818739628727,
+            "velocity": 5.425963997524022,
+            "speedup": 6.252453339875813,
+            "cognitive": 13.902202918890808,
+            "physical": 4.816389281871717,
+            "integration": 0.24757763683919995,
+            "duration": 2.3808888629387317,
+            "stages": [
+              {
+                "name": "System planning & siting",
+                "reference": 0.75,
+                "duration": 0.19239622647009258,
+                "floor": 0.15,
+                "saved": 0.5576037735299074
+              },
+              {
+                "name": "Engineering & interconnection design",
+                "reference": 0.75,
+                "duration": 0.1949579129764084,
+                "floor": 0.15,
+                "saved": 0.5550420870235916
+              },
+              {
+                "name": "Permitting & land access",
+                "reference": 1.25,
+                "duration": 0.704406288391443,
+                "floor": 0.5,
+                "saved": 0.545593711608557
+              },
+              {
+                "name": "Construction & equipment qualification",
+                "reference": 1.5,
+                "duration": 0.8109257688511113,
+                "floor": 0.65,
+                "saved": 0.6890742311488887
+              },
+              {
+                "name": "Grid testing & energization",
+                "reference": 0.75,
+                "duration": 0.4782026662496764,
+                "floor": 0.4,
+                "saved": 0.2717973337503236
+              }
+            ],
+            "bottleneck": "Construction & equipment qualification",
+            "ceiling": 5.514628752560547
+          },
+          "fusion_materials": {
+            "capacity": 157.94906018384688,
+            "pipeline": 253.34231777080112,
+            "starts": 86.81542396038435,
+            "completions": 29.617414510412654,
+            "depreciation": 3.948726504596172,
+            "velocity": 5.425963997524022,
+            "speedup": 6.252453339875813,
+            "cognitive": 13.902202918890808,
+            "physical": 4.816389281871717,
+            "integration": 0.24757763683919995,
+            "duration": 8.553829628907447,
+            "stages": [
+              {
+                "name": "Plasma simulation & control",
+                "reference": 1,
+                "duration": 0.15708856579444616,
+                "floor": 0.1,
+                "saved": 0.8429114342055538
+              },
+              {
+                "name": "Materials candidate search",
+                "reference": 1.5,
+                "duration": 0.28690658329035057,
+                "floor": 0.2,
+                "saved": 1.2130934167096494
+              },
+              {
+                "name": "Supply chain & component fab",
+                "reference": 3,
+                "duration": 1.540783981096471,
+                "floor": 1.2,
+                "saved": 1.459216018903529
+              },
+              {
+                "name": "Neutron irradiation & qualification",
+                "reference": 5,
+                "duration": 4.0239670630156645,
+                "floor": 3.5,
+                "saved": 0.9760329369843355
+              },
+              {
+                "name": "Tritium / blanket qualification & licensing",
+                "reference": 4,
+                "duration": 2.5450834357105148,
+                "floor": 2,
+                "saved": 1.4549165642894852
+              }
+            ],
+            "bottleneck": "Neutron irradiation & qualification",
+            "ceiling": 5.514628752560547
+          },
+          "bio_health": {
+            "capacity": 123.88762833053102,
+            "pipeline": 167.6908587507236,
+            "starts": 59.47728750696054,
+            "completions": 22.162712359244527,
+            "depreciation": 4.336066991568586,
+            "velocity": 5.947728750696054,
+            "speedup": 6.915513394224761,
+            "cognitive": 14.378505906543687,
+            "physical": 4.816389281871717,
+            "integration": 0.2824097675778058,
+            "duration": 7.56635090653858,
+            "stages": [
+              {
+                "name": "Target & therapeutic discovery",
+                "reference": 1.5,
+                "duration": 0.2591197429750136,
+                "floor": 0.15,
+                "saved": 1.2408802570249864
+              },
+              {
+                "name": "Preclinical validation",
+                "reference": 2,
+                "duration": 0.9709321926935992,
+                "floor": 0.8,
+                "saved": 1.0290678073064008
+              },
+              {
+                "name": "Clinical trials & follow-up",
+                "reference": 5,
+                "duration": 4.1416149971244085,
+                "floor": 3.5,
+                "saved": 0.8583850028755915
+              },
+              {
+                "name": "Regulatory review & production",
+                "reference": 1.5,
+                "duration": 0.9226270380280726,
+                "floor": 0.75,
+                "saved": 0.5773729619719274
+              },
+              {
+                "name": "Care delivery & workforce",
+                "reference": 2,
+                "duration": 1.2720569357174865,
+                "floor": 1,
+                "saved": 0.7279430642825135
+              }
+            ],
+            "bottleneck": "Clinical trials & follow-up",
+            "ceiling": 6.271733392609046
+          }
+        }
+      }
+    }
+  }
+]

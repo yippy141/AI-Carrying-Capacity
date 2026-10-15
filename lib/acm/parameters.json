@@ -1,0 +1,338 @@
+{
+  "version": "acm-flagship-1.0.0",
+  "basis": "Scenario assumptions, not estimated national coefficients or harmonized survey data.",
+  "start": 2025,
+  "end": 2035,
+  "dt": 0.25,
+  "computeExponent": 0.35,
+  "computeRequirementGrowth": 0.24,
+  "softwareFeedback": 0.32,
+  "energyFeedback": 1.1,
+  "roboticsFeedback": 0.32,
+  "verificationGrowthUplift": 0.15,
+  "bypassThreshold": 8,
+  "qualificationLag": 3,
+  "bypassFloorMultiplier": 0.7,
+  "countries": {
+    "US": {
+      "compute": 1,
+      "chipGrowth": 0.29,
+      "powerGrowth": 0.16,
+      "industrialGrowth": 0.025,
+      "roboticsSupply": 0.6,
+      "integration": [
+        0.22,
+        0.12,
+        0.08,
+        0.08,
+        0.1
+      ],
+      "capacity": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "investment": [
+        20.0,
+        12.0,
+        12.0,
+        12.0,
+        10.0
+      ],
+      "lag": 0,
+      "bypassRelief": 1,
+      "permitVelocity": 0.65,
+      "initialPipeline": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CN": {
+      "compute": 0.55,
+      "chipGrowth": 0.19,
+      "powerGrowth": 0.26,
+      "industrialGrowth": 0.06,
+      "roboticsSupply": 1.15,
+      "integration": [
+        0.14,
+        0.1,
+        0.06,
+        0.06,
+        0.08
+      ],
+      "capacity": [
+        65.0,
+        78.0,
+        78.0,
+        78.0,
+        75.0
+      ],
+      "investment": [
+        17.0,
+        15.0,
+        16.0,
+        16.0,
+        10.0
+      ],
+      "lag": 0.75,
+      "bypassRelief": 1.15,
+      "permitVelocity": 1.25,
+      "initialPipeline": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "sectors": {
+    "software_rd": {
+      "name": "Software & AI R&D / Cyber",
+      "short": "Software",
+      "alpha": 0.82,
+      "sigma": 0.65,
+      "beta": 0.9,
+      "depreciation": 0.06,
+      "integrationGrowth": 0.25,
+      "integrationCeiling": 0.85,
+      "stages": [
+        {
+          "name": "Problem framing & design",
+          "duration": 0.3,
+          "floor": 0.03,
+          "cognitive": 0.9,
+          "bypass": false
+        },
+        {
+          "name": "Code & model development",
+          "duration": 0.4,
+          "floor": 0.02,
+          "cognitive": 0.95,
+          "bypass": false
+        },
+        {
+          "name": "Evaluation & verification",
+          "duration": 0.3,
+          "floor": 0.05,
+          "cognitive": 0.75,
+          "bypass": false
+        },
+        {
+          "name": "Security & assurance",
+          "duration": 0.2,
+          "floor": 0.06,
+          "cognitive": 0.6,
+          "bypass": false
+        },
+        {
+          "name": "Deployment & workflow change",
+          "duration": 0.3,
+          "floor": 0.1,
+          "cognitive": 0.4,
+          "bypass": false
+        }
+      ]
+    },
+    "robotics_mfg": {
+      "name": "Embodied AI & Manufacturing",
+      "short": "Robotics",
+      "alpha": 0.45,
+      "sigma": 0.42,
+      "beta": 0.7,
+      "depreciation": 0.04,
+      "integrationGrowth": 0.21,
+      "integrationCeiling": 0.75,
+      "stages": [
+        {
+          "name": "Robot design & simulation",
+          "duration": 0.7,
+          "floor": 0.08,
+          "cognitive": 0.9,
+          "bypass": false
+        },
+        {
+          "name": "Actuator & magnet discovery",
+          "duration": 0.9,
+          "floor": 0.15,
+          "cognitive": 0.8,
+          "bypass": true
+        },
+        {
+          "name": "Component supply & fabrication",
+          "duration": 1.2,
+          "floor": 0.5,
+          "cognitive": 0.25,
+          "bypass": true
+        },
+        {
+          "name": "Reliability qualification",
+          "duration": 1.5,
+          "floor": 1.0,
+          "cognitive": 0.15,
+          "bypass": true
+        },
+        {
+          "name": "Factory integration & ramp",
+          "duration": 1.2,
+          "floor": 0.5,
+          "cognitive": 0.3,
+          "bypass": false
+        }
+      ]
+    },
+    "grid_energy": {
+      "name": "Energized Grid & Power Delivery",
+      "short": "Grid / power",
+      "alpha": 0.25,
+      "sigma": 0.32,
+      "beta": 0.6,
+      "depreciation": 0.025,
+      "integrationGrowth": 0.18,
+      "integrationCeiling": 0.65,
+      "stages": [
+        {
+          "name": "System planning & siting",
+          "duration": 0.75,
+          "floor": 0.15,
+          "cognitive": 0.8,
+          "bypass": false
+        },
+        {
+          "name": "Engineering & interconnection design",
+          "duration": 0.75,
+          "floor": 0.15,
+          "cognitive": 0.75,
+          "bypass": false
+        },
+        {
+          "name": "Permitting & land access",
+          "duration": 1.25,
+          "floor": 0.5,
+          "cognitive": 0.15,
+          "bypass": false
+        },
+        {
+          "name": "Construction & equipment qualification",
+          "duration": 1.5,
+          "floor": 0.65,
+          "cognitive": 0.25,
+          "bypass": false
+        },
+        {
+          "name": "Grid testing & energization",
+          "duration": 0.75,
+          "floor": 0.4,
+          "cognitive": 0.2,
+          "bypass": false
+        }
+      ]
+    },
+    "fusion_materials": {
+      "name": "Fusion & Materials Qualification",
+      "short": "Fusion / materials",
+      "alpha": 0.25,
+      "sigma": 0.32,
+      "beta": 0.6,
+      "depreciation": 0.025,
+      "integrationGrowth": 0.18,
+      "integrationCeiling": 0.65,
+      "stages": [
+        {
+          "name": "Plasma simulation & control",
+          "duration": 1.0,
+          "floor": 0.1,
+          "cognitive": 0.9,
+          "bypass": false
+        },
+        {
+          "name": "Materials candidate search",
+          "duration": 1.5,
+          "floor": 0.2,
+          "cognitive": 0.85,
+          "bypass": true
+        },
+        {
+          "name": "Supply chain & component fab",
+          "duration": 3.0,
+          "floor": 1.2,
+          "cognitive": 0.25,
+          "bypass": true
+        },
+        {
+          "name": "Neutron irradiation & qualification",
+          "duration": 5.0,
+          "floor": 3.5,
+          "cognitive": 0.1,
+          "bypass": true
+        },
+        {
+          "name": "Tritium / blanket qualification & licensing",
+          "duration": 4,
+          "floor": 2,
+          "cognitive": 0.15,
+          "bypass": false
+        }
+      ]
+    },
+    "bio_health": {
+      "name": "Therapeutics & Healthcare",
+      "short": "Bio / health",
+      "alpha": 0.35,
+      "sigma": 0.38,
+      "beta": 0.65,
+      "depreciation": 0.035,
+      "integrationGrowth": 0.17,
+      "integrationCeiling": 0.65,
+      "stages": [
+        {
+          "name": "Target & therapeutic discovery",
+          "duration": 1.5,
+          "floor": 0.15,
+          "cognitive": 0.85,
+          "bypass": false
+        },
+        {
+          "name": "Preclinical validation",
+          "duration": 2.0,
+          "floor": 0.8,
+          "cognitive": 0.45,
+          "bypass": false
+        },
+        {
+          "name": "Clinical trials & follow-up",
+          "duration": 5.0,
+          "floor": 3.5,
+          "cognitive": 0.1,
+          "bypass": false
+        },
+        {
+          "name": "Regulatory review & production",
+          "duration": 1.5,
+          "floor": 0.75,
+          "cognitive": 0.25,
+          "bypass": false
+        },
+        {
+          "name": "Care delivery & workforce",
+          "duration": 2.0,
+          "floor": 1.0,
+          "cognitive": 0.2,
+          "bypass": false
+        }
+      ]
+    }
+  },
+  "integrationReference": [
+    0.22,
+    0.12,
+    0.08,
+    0.08,
+    0.1
+  ]
+}

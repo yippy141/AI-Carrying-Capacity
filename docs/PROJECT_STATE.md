@@ -1,5 +1,14 @@
 # Project State
 
+## Latest continuation — 2026-10-15
+
+ACM flagship V1 is implemented locally on `codex/acm-flagship-v1`, descending
+from `82ef42d`. `/` and `/model` are the macro scenario workspace; the original
+v2 workspace is retained at `/model/programme`. See `docs/ACM_FLAGSHIP.md` and
+`reports/acm-flagship-v1/REVIEW.md` for the current contract and verification.
+Historical registers and model engines are preserved. No publication authorized.
+The earlier checkpoints below remain historical.
+
 Updated 2026-09-22 · AI Conversion Model continuation · no publication authorized
 
 

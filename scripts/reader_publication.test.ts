@@ -1,3 +1,4 @@
+import {ACM_REVIEW_FILES} from '../lib/acmReview.ts';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -59,6 +60,11 @@ test('temporary synthetic records exercise every refusal and full approved publi
     const approved={edition:'SYNTHETIC',authorCopyStatus:'approved',authorReviewer:'SYNTHETIC TEST REVIEWER — not a person',bylineAssent:'approved',outsideReaders:[],exactUseReview:'approved',publicationAuthorized:true};
     const write=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2));
     write(useFile,uses);write(reviewFile,approved);
+    const acmFile=path.join(fixture,'lib/acm/review.json');
+    const acmHash=createHash('sha256');
+    for(const file of ACM_REVIEW_FILES)acmHash.update(file+'\0').update(readFileSync(path.join(fixture,file))).update('\0');
+    const acmReview={version:'acm-flagship-1.0.0',exactUseReview:'approved',reviewer:'SYNTHETIC TEST REVIEWER',artifactDigest:acmHash.digest('hex')};
+    write(acmFile,acmReview);
     const conversionFile=path.join(fixture,'research/strategic-futures/conversion-v1/use-review.json');
     const conversionReview={model_version:'conversion-1.0.0',exactUseReview:'approved',reviewer:'SYNTHETIC TEST REVIEWER',artifact_digest:createHash('sha256').update(readFileSync(path.join(fixture,'public/reader/conversion-v1/catalog.json'))).digest('hex')};
     write(conversionFile,conversionReview);
@@ -111,11 +117,16 @@ test('temporary synthetic records exercise every refusal and full approved publi
     assert.equal(valid.status,0,output(valid));
     assert.match(output(valid),/Reader publication gate passed/);
     const html=readFileSync(path.join(fixture,'.next/server/app/index.html'),'utf8');
-    assert.match(html,/data-conversion-model/);
+    assert.match(html,/data-acm-model/);
+    assert.match(readFileSync(path.join(fixture,'.next/server/app/model/programme.html'),'utf8'),/data-conversion-model/);
     assert.match(readFileSync(path.join(fixture,'.next/server/app/narrative.html'),'utf8'),/SYNTHETIC future opening/);
     const workHtml=readFileSync(path.join(fixture,'.next/server/app/work.html'),'utf8');
     assert.match(workHtml,/SYNTHETIC fixture finding/);
     assert.doesNotMatch(html,/data-author-status="pending"|data-use-status="staged"/);
+    write(acmFile,{...acmReview,artifactDigest:'wrong'});
+    const unreviewedAcm=invoke(fixture,['--production']);
+    assert.notEqual(unreviewedAcm.status,0);assert.match(output(unreviewedAcm),/ACM flagship exact-use review pending/);
+    write(acmFile,acmReview);
     // A corrupt rendered artifact fails the actual postflight, too.
     writeFileSync(path.join(fixture,'.next/server/app/work.html'),workHtml.replace('data-use-status="approved"','data-use-status="staged"'));
     const damaged=spawnSync(process.execPath,['--experimental-strip-types','scripts/check_reader_publication.ts','--publication','--rendered'],{cwd:fixture,env:cleanEnv,encoding:'utf8'});

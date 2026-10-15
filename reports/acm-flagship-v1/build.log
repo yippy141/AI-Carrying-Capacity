@@ -1,0 +1,76 @@
+
+> ai-conversion-atlas@0.1.0 build
+> node --experimental-strip-types scripts/build_reader.ts --preview
+
+Reader build target: review-preview
+29 runs, 0 failures, verified
+baseline {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1814783.0830080935, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": null}}}
+integration {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1814783.0830080935, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": null}}}
+investment {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 2563882.503376825, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}}
+slow-build {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1716558.347149049, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2033.0, "industry": 2029.0, "science": null}}}
+lower-transfer {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1296273.6307200668, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2034.5, "industry": 2029.0, "science": null}}}
+lower-power {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1575422.1875, "industry": 96000.0, "science": 0.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": null}}}
+more-power {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1814783.0830080935, "industry": 300000.0, "science": 0.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": null}}}
+science-priority {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1148916.931569221, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2032.75, "industry": 2029.0, "science": null}}}
+rolling-tests {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": null}}, "cn-project": {"final": {"compute": 1814783.0830080935, "industry": 192000.0, "science": 0.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": null}}}
+second-source {"us-project": {"final": {"compute": 1837674.5777240063, "industry": 192000.0, "science": 1.0}, "milestones": {"compute": 2031.0, "industry": 2029.0, "science": 2038.0}}, "cn-project": {"final": {"compute": 1814783.0830080935, "industry": 192000.0, "science": 1.0}, "milestones": {"compute": 2031.25, "industry": 2029.0, "science": 2038.0}}}
+{"runs": 20, "grid": 12, "checked": true, "baseline": {"a": {"final": {"compute": 736281.9819312694, "industry": 96400.78379068688, "science": 0.0, "software": 1822.5, "access": 151.875}, "cumulative": {"attempts": 35279.99999999999, "valid": 28057.63109560041, "verified": 24279.87948317086, "deployed": 23824.25448317086, "served": 1985.3545402642378, "tokens": 244867.6641159839, "industry": 997741.4984615212, "operating_cost": 23.74214196517868, "capital_cost": 106.52800000000008, "staff_cost": 67.20000000000007, "route_cost": 0.8, "service_cost": 0.0}, "science_acceptance": {"status": "right-censored", "year": null}, "software_1000_year": 2026.5, "route_stage": "proposal", "route_events": [{"stage": "proposal", "completed": 2027.0, "conditional_success": false}], "unreviewed": 1079.9872254105628, "undeployed": 455.625}, "b": {"final": {"compute": 736281.9819312694, "industry": 96400.78379068688, "science": 0.0, "software": 1822.5, "access": 151.875}, "cumulative": {"attempts": 35279.99999999999, "valid": 28057.63109560041, "verified": 24279.87948317086, "deployed": 23824.25448317086, "served": 1985.3545402642378, "tokens": 244867.6641159839, "industry": 997741.4984615212, "operating_cost": 23.74214196517868, "capital_cost": 106.52800000000008, "staff_cost": 67.20000000000007, "route_cost": 0.8, "service_cost": 0.0}, "science_acceptance": {"status": "right-censored", "year": null}, "software_1000_year": 2026.5, "route_stage": "proposal", "route_events": [{"stage": "proposal", "completed": 2027.0, "conditional_success": false}], "unreviewed": 1079.9872254105628, "undeployed": 455.625}}, "experiment": [{"capability_changed": false, "conversion_changed": false, "input_hash": "9c7799231b8148160affe57e10f4b845efaaa32c50abb32d8e74e665449492c9", "result": {"a": 23824.25448317086, "b": 23824.25448317086}}, {"capability_changed": true, "conversion_changed": false, "input_hash": "bcc81afc4d945c3913a4088eb353ef54cb8dec6bf0927642ffdbf92ec1f13a80", "result": {"a": 24603.75, "b": 24603.75}}, {"capability_changed": false, "conversion_changed": true, "input_hash": "9094c9795156413a6c30f314af7f09719bb0d695cbe0faa2d57f1d0cc081729b", "result": {"a": 47648.50896634172, "b": 47648.50896634172}}, {"capability_changed": true, "conversion_changed": true, "input_hash": "1ad495eee851f8210654c6fa40cf17878d13d567955f7abf89cf9b59294d4ef2", "result": {"a": 49207.5, "b": 49207.5}}]}
+Reader review-preview gate passed: 14 reading routes, strategic canvas plus 4 supporting figures, 10 adoption marks, 3 exact candidate uses. Publication approval is false.
+(node:15922) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/scripts/check_reader_publication.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.3.4 (webpack)
+✓ Running next.config.ts took 20ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.9s
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/22) ...
+  Generating static pages using 7 workers (5/22) 
+  Generating static pages using 7 workers (10/22) 
+  Generating static pages using 7 workers (16/22) 
+✓ Generating static pages using 7 workers (22/22) in 488ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/conversion
+├ ○ /assumptions
+├ ƒ /countries/[iso]
+├ ○ /evidence
+├ ○ /findings
+├ ○ /forecasts
+├ ○ /lab
+├ ○ /methods
+├ ○ /methods/archive
+├ ○ /model
+├ ○ /model/programme
+├ ○ /model/reference-v1
+├ ○ /narrative
+├ ○ /paper
+├ ○ /scenarios
+├ ○ /sectors/compute-energy
+├ ○ /sectors/manufacturing
+├ ○ /sources
+├ ○ /work
+└ ○ /work/paper
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Reader review-preview gate passed: 14 reading routes, strategic canvas plus 4 supporting figures, 10 adoption marks, 3 exact candidate uses. Publication approval is false.
+(node:16070) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/scripts/check_reader_publication.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15901) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/scripts/build_reader.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

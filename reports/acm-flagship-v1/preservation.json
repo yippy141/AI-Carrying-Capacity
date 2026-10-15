@@ -1,0 +1,29 @@
+{
+  "parent": "82ef42d9b5490cdd07b7097b807f663f590479d0",
+  "protectedPaths": [
+    "data",
+    "research",
+    "scripts/conversion",
+    "lib/conversion",
+    "tests/conversion.spec.ts",
+    "tests/conversion-v2.spec.ts",
+    "public/reader/conversion-v1",
+    "public/reader/conversion-v2"
+  ],
+  "changedProtectedPaths": [],
+  "retainedPages": {
+    "app/model/programme/page.tsx": {
+      "identicalToParent": true,
+      "sha256": "e188dbc5991fe98bd58d17c3be8d91d2e3e4041eb86903ded01026aaaf515038"
+    },
+    "app/methods/archive/page.tsx": {
+      "identicalToParent": true,
+      "sha256": "f85881b21642b0a0deed82be108b6022d235bc2f41c946e0b1733cdd052a53a5"
+    }
+  },
+  "preservedHeads": {
+    "main": "5dcf523e250b1989a92c034d8f4e40706df94051",
+    "release/first-reader-edition": "b6177e5c3a91f931f43b85381eddae67f5723339",
+    "codex/conversion-v1": "82ef42d9b5490cdd07b7097b807f663f590479d0"
+  }
+}

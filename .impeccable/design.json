@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-15T04:26:10.662475+00:00",
+  "title": "Design System: AI Conversion Model",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "displayName": "Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0337 232.53)",
+          "oklch(26% 0.0337 232.53)",
+          "oklch(38% 0.0337 232.53)",
+          "oklch(49% 0.0337 232.53)",
+          "oklch(61% 0.0337 232.53)",
+          "oklch(72% 0.0337 232.53)",
+          "oklch(84% 0.0337 232.53)",
+          "oklch(95% 0.0337 232.53)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "muted": {
+        "displayName": "Muted",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0244 227.98)",
+          "oklch(26% 0.0244 227.98)",
+          "oklch(38% 0.0244 227.98)",
+          "oklch(49% 0.0244 227.98)",
+          "oklch(61% 0.0244 227.98)",
+          "oklch(72% 0.0244 227.98)",
+          "oklch(84% 0.0244 227.98)",
+          "oklch(95% 0.0244 227.98)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "paper": {
+        "displayName": "Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "line": {
+        "displayName": "Line",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0112 225.99)",
+          "oklch(26% 0.0112 225.99)",
+          "oklch(38% 0.0112 225.99)",
+          "oklch(49% 0.0112 225.99)",
+          "oklch(61% 0.0112 225.99)",
+          "oklch(72% 0.0112 225.99)",
+          "oklch(84% 0.0112 225.99)",
+          "oklch(95% 0.0112 225.99)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "wash": {
+        "displayName": "Wash",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0045 214.33)",
+          "oklch(26% 0.0045 214.33)",
+          "oklch(38% 0.0045 214.33)",
+          "oklch(49% 0.0045 214.33)",
+          "oklch(61% 0.0045 214.33)",
+          "oklch(72% 0.0045 214.33)",
+          "oklch(84% 0.0045 214.33)",
+          "oklch(95% 0.0045 214.33)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "control-surface": {
+        "displayName": "Control Surface",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0035 219.53)",
+          "oklch(26% 0.0035 219.53)",
+          "oklch(38% 0.0035 219.53)",
+          "oklch(49% 0.0035 219.53)",
+          "oklch(61% 0.0035 219.53)",
+          "oklch(72% 0.0035 219.53)",
+          "oklch(84% 0.0035 219.53)",
+          "oklch(95% 0.0035 219.53)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "primary": {
+        "displayName": "Primary",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0453 236.80)",
+          "oklch(26% 0.0453 236.80)",
+          "oklch(38% 0.0453 236.80)",
+          "oklch(49% 0.0453 236.80)",
+          "oklch(61% 0.0453 236.80)",
+          "oklch(72% 0.0453 236.80)",
+          "oklch(84% 0.0453 236.80)",
+          "oklch(95% 0.0453 236.80)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "link": {
+        "displayName": "Link",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0804 238.85)",
+          "oklch(26% 0.0804 238.85)",
+          "oklch(38% 0.0804 238.85)",
+          "oklch(49% 0.0804 238.85)",
+          "oklch(61% 0.0804 238.85)",
+          "oklch(72% 0.0804 238.85)",
+          "oklch(84% 0.0804 238.85)",
+          "oklch(95% 0.0804 238.85)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "focus": {
+        "displayName": "Focus",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.1314 253.62)",
+          "oklch(26% 0.1314 253.62)",
+          "oklch(38% 0.1314 253.62)",
+          "oklch(49% 0.1314 253.62)",
+          "oklch(61% 0.1314 253.62)",
+          "oklch(72% 0.1314 253.62)",
+          "oklch(84% 0.1314 253.62)",
+          "oklch(95% 0.1314 253.62)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "us": {
+        "displayName": "Us",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.1910 267.01)",
+          "oklch(26% 0.1910 267.01)",
+          "oklch(38% 0.1910 267.01)",
+          "oklch(49% 0.1910 267.01)",
+          "oklch(61% 0.1910 267.01)",
+          "oklch(72% 0.1910 267.01)",
+          "oklch(84% 0.1910 267.01)",
+          "oklch(95% 0.1910 267.01)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "cn": {
+        "displayName": "Cn",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.1684 33.33)",
+          "oklch(26% 0.1684 33.33)",
+          "oklch(38% 0.1684 33.33)",
+          "oklch(49% 0.1684 33.33)",
+          "oklch(61% 0.1684 33.33)",
+          "oklch(72% 0.1684 33.33)",
+          "oklch(84% 0.1684 33.33)",
+          "oklch(95% 0.1684 33.33)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "grid-energy": {
+        "displayName": "Grid Energy",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.1097 80.80)",
+          "oklch(26% 0.1097 80.80)",
+          "oklch(38% 0.1097 80.80)",
+          "oklch(49% 0.1097 80.80)",
+          "oklch(61% 0.1097 80.80)",
+          "oklch(72% 0.1097 80.80)",
+          "oklch(84% 0.1097 80.80)",
+          "oklch(95% 0.1097 80.80)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "fusion-materials": {
+        "displayName": "Fusion Materials",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0845 173.34)",
+          "oklch(26% 0.0845 173.34)",
+          "oklch(38% 0.0845 173.34)",
+          "oklch(49% 0.0845 173.34)",
+          "oklch(61% 0.0845 173.34)",
+          "oklch(72% 0.0845 173.34)",
+          "oklch(84% 0.0845 173.34)",
+          "oklch(95% 0.0845 173.34)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "bio-health": {
+        "displayName": "Bio Health",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0907 307.40)",
+          "oklch(26% 0.0907 307.40)",
+          "oklch(38% 0.0907 307.40)",
+          "oklch(49% 0.0907 307.40)",
+          "oklch(61% 0.0907 307.40)",
+          "oklch(72% 0.0907 307.40)",
+          "oklch(84% 0.0907 307.40)",
+          "oklch(95% 0.0907 307.40)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "stage-locked": {
+        "displayName": "Stage Locked",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0395 234.09)",
+          "oklch(26% 0.0395 234.09)",
+          "oklch(38% 0.0395 234.09)",
+          "oklch(49% 0.0395 234.09)",
+          "oklch(61% 0.0395 234.09)",
+          "oklch(72% 0.0395 234.09)",
+          "oklch(84% 0.0395 234.09)",
+          "oklch(95% 0.0395 234.09)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "stage-remaining": {
+        "displayName": "Stage Remaining",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0401 230.72)",
+          "oklch(26% 0.0401 230.72)",
+          "oklch(38% 0.0401 230.72)",
+          "oklch(49% 0.0401 230.72)",
+          "oklch(61% 0.0401 230.72)",
+          "oklch(72% 0.0401 230.72)",
+          "oklch(84% 0.0401 230.72)",
+          "oklch(95% 0.0401 230.72)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      },
+      "stage-saved": {
+        "displayName": "Stage Saved",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0135 167.16)",
+          "oklch(26% 0.0135 167.16)",
+          "oklch(38% 0.0135 167.16)",
+          "oklch(49% 0.0135 167.16)",
+          "oklch(61% 0.0135 167.16)",
+          "oklch(72% 0.0135 167.16)",
+          "oklch(84% 0.0135 167.16)",
+          "oklch(95% 0.0135 167.16)"
+        ],
+        "note": "Synthesized preview-only OKLCH ramp; not an implemented palette scale."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Product title",
+        "purpose": "Inter flagship heading."
+      },
+      "headline": {
+        "displayName": "Chapter title",
+        "purpose": "Newsreader authored story sections."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "180ms ease-out",
+        "purpose": "Button colors and switch-thumb movement; removed for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "split-start",
+        "value": "1100px"
+      },
+      {
+        "name": "tight-desktop",
+        "value": "1250px"
+      },
+      {
+        "name": "wide-desktop",
+        "value": "1700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact export action.",
+      "html": "<button class=\"ds-button-primary\">Share / Export Run JSON</button>",
+      "css": ".ds-button-primary{border:1px solid #acbec8;padding:7px 10px;font:10px Inter,sans-serif;border-radius:3px;cursor:pointer;transition:background .18s ease-out,color .18s ease-out;background:#203c4d;color:#fff;border-color:#203c4d;}.ds-button-primary:hover{background:#dce7ec;color:#182d38}.ds-button-primary:focus-visible{outline:2px solid #2869b1;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Reset the current scenario assumptions.",
+      "html": "<button class=\"ds-button-secondary\">Reset to baseline</button>",
+      "css": ".ds-button-secondary{border:1px solid #acbec8;padding:7px 10px;font:10px Inter,sans-serif;border-radius:3px;cursor:pointer;transition:background .18s ease-out,color .18s ease-out;background:#fff;color:#182d38;}.ds-button-secondary:hover{background:#dce7ec;color:#182d38}.ds-button-secondary:focus-visible{outline:2px solid #2869b1;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "Domain select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native, labeled chart-domain control.",
+      "html": "<label class=\"ds-field\">Domain <select aria-label=\"Domain\"><option>Robotics</option><option>Software</option></select></label>",
+      "css": ".ds-field{font-family:Inter,sans-serif;color:#182d38;font-size:10px;display:flex;align-items:center;gap:6px;color:#52636b}.ds-field select{font:11px Inter,sans-serif;color:#182d38;background:white;border:1px solid #acbec8;border-radius:3px;padding:4px}.ds-field select:focus-visible{outline:2px solid #2869b1;outline-offset:3px}"
+    },
+    {
+      "name": "Chapter navigation",
+      "kind": "nav",
+      "description": "Numbered story navigation with an explicit current step.",
+      "html": "<nav class=\"ds-chapters\" aria-label=\"Guided chapters\"><button aria-current=\"step\"><span>1</span>Adoption</button><button><span>2</span>Bottlenecks</button></nav>",
+      "css": ".ds-chapters{display:flex;gap:6px}.ds-chapters button{font-family:Inter,sans-serif;color:#182d38;font-size:12px;border:0;border-radius:3px;padding:7px 13px 7px 0;background:none;display:flex;align-items:center;gap:8px;color:#52636b;cursor:pointer}.ds-chapters span{display:grid;place-items:center;width:23px;height:23px;border:1px solid #9daeb6;border-radius:50%;font-size:11px}.ds-chapters [aria-current]{color:#182d38;font-weight:600}.ds-chapters [aria-current] span{background:#182d38;color:white;border-color:#182d38}.ds-chapters button:focus-visible{outline:2px solid #2869b1;outline-offset:3px}"
+    },
+    {
+      "name": "Chart tabs",
+      "kind": "nav",
+      "description": "Flat view switch with a ruled selected state.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Trajectories</button><button role=\"tab\" aria-selected=\"false\">Critical path</button></div>",
+      "css": ".ds-tabs{display:flex;border-block:1px solid #d8e1e5;padding:0 14px;gap:8px}.ds-tabs button{font-family:Inter,sans-serif;color:#182d38;border:0;border-bottom:2px solid transparent;padding:11px 8px;color:#52636b;background:none;font-size:12px;flex:1;cursor:pointer}.ds-tabs [aria-selected=true]{color:#182d38;border-bottom-color:#182d38;font-weight:600}.ds-tabs button:hover{background:#f2f6f8}.ds-tabs button:focus-visible{outline:2px solid #2869b1;outline-offset:3px}"
+    },
+    {
+      "name": "Evidence preview",
+      "kind": "card",
+      "refersTo": "evidence-preview",
+      "description": "Flat source context, distinct from calculated scenario output.",
+      "html": "<section class=\"ds-evidence\"><h3>Adoption is not integration.</h3><p>Reported use, intensive use and organizational breadth measure different things.</p><details><summary>Explore the adoption-depth figure</summary><p>Source-specific evidence and denominators.</p></details></section>",
+      "css": ".ds-evidence{font-family:Inter,sans-serif;color:#182d38;background:#f0f4f5;padding:22px}.ds-evidence h3{font:600 17px/1.4 Inter,sans-serif;margin:0}.ds-evidence p{font-size:13px;line-height:1.65;margin:10px 0 16px}.ds-evidence summary{font-size:13px;font-weight:600;cursor:pointer}.ds-evidence summary:focus-visible{outline:2px solid #2869b1;outline-offset:3px}"
+    },
+    {
+      "name": "Verification switch",
+      "kind": "input",
+      "description": "Native checkbox with a compact switch treatment.",
+      "html": "<label class=\"ds-switch\">AI-assisted verification<input type=\"checkbox\" role=\"switch\" checked></label>",
+      "css": ".ds-switch{font-family:Inter,sans-serif;color:#182d38;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px}.ds-switch input{appearance:none;width:30px;height:18px;border-radius:14px;background:#bac7ce;position:relative;cursor:pointer;margin:0;flex-shrink:0}.ds-switch input:before{content:\"\";position:absolute;width:12px;height:12px;background:white;border-radius:50%;left:3px;top:3px;transition:transform .18s ease-out}.ds-switch input:checked{background:#255d78}.ds-switch input:checked:before{transform:translateX(12px)}.ds-switch input:focus-visible{outline:2px solid #2869b1;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-switch input:before{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Read a mechanism, run its scenario, inspect the assumptions.",
+    "overview": "The flagship uses the user-selected AFM-style Operate/Read composition: an authored story beside a persistent simulation. White working space, blue and rust traces, restrained rules and inherited publication typography make the model inspectable. The atmosphere is careful and exacting, with compact controls and generous narrative spacing.\n\nThis record merges the previous design guidance with the implemented flagship at `/` and `/model` (15 October 2026). Its normative tokens describe `components/acm/acm.css`, `Workspace.tsx` and `Charts.tsx`; fonts come from `app/layout.tsx`. The preserved programme, reference, narrative and evidence surfaces retain their existing designs. This document records visual behavior, not method authority, calibration or publication approval.",
+    "keyCharacteristics": [
+      "An authored narrative paired with one persistent simulation canvas.",
+      "Flat white and cool-gray surfaces separated by fine rules.",
+      "Serif chapter voices, sans-serif controls, and monospaced equations.",
+      "Labels, units, baseline styles and data tables that make encodings inspectable."
+    ],
+    "rules": [
+      {
+        "name": "The Local Legend Rule",
+        "body": "Read colors through the current chart's labels and units; never infer country, empirical status or superiority from a hue alone.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the flagship's narrative/canvas relationship and its mobile reading return path.",
+      "**Do** label each chart's scope, units and local color meanings.",
+      "**Do** retain textual values, visible focus and reduced-motion behavior alongside visual interactions.",
+      "**Do** keep legacy evidence and programme styles scoped to their preserved surfaces."
+    ],
+    "donts": [
+      "**Don't** present conditional scenario traces or summary metrics as observed national performance.",
+      "**Don't** erase baseline distinctions, stage floors or source-specific denominator context for visual simplicity.",
+      "**Don't** add gradients, shadows or decorative imagery to the flagship's ruled working surface.",
+      "**Don't** treat this visual record as evidence approval or permission to publish."
+    ]
+  }
+}

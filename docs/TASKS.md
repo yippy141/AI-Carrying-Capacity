@@ -269,3 +269,16 @@ publisher-figure/raw-dataset reuse still blocks those specific uses.
 - [x] Finish the substantive review/correction, desktop/mobile and export tests,
   preserve original v1 screenshots, verify an extracted review ZIP, and record
   exact continuation with material missing mechanisms and national coverage.
+
+## 2026-10-15 — ACM flagship V1
+
+- [x] Continue in isolated descendant of `82ef42d`; preserve main, PR #43 and legacy engines/registers.
+- [x] Five-domain deterministic quarterly TS/Python model with common sector units, coupled pipeline, separate grid/fusion, qualification delay/failure and symmetry invariants.
+- [x] Root/model narrative workspace, four plots, six primary controls, advanced settings, pinned baseline, share/export/restore and inspectable programme model.
+- [x] Keep adoption source corrections and NBS restriction; label national inputs as assumptions.
+- [x] Document mean-residence pipeline limitation, exogenous paths, task-velocity interpretation and Benjamin Jones reference.
+- [ ] Future structural variant: age-structured project cohorts if a hard minimum qualification time per project is required.
+- [ ] Future empirical work: calibrate national initial stocks, investment and integration before treating crossover dates as forecasts.
+- [x] Verify full TS/Python mirror, legacy Python, desktop/mobile browser and accessibility checks, preview/publication gates, and protected-file integrity; save screenshots and local review report.
+- [x] Fresh visual review and one correction batch: mobile final tick, advanced-settings discoverability and chapter-reading link; final verdict pass.
+- [ ] P2: enlarge secondary mobile stage labels in a future responsive legibility pass.

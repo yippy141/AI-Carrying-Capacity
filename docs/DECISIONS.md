@@ -1065,3 +1065,25 @@ An explicitly enabled loopback-only endpoint executes the sole Python kernel.
 Publication still requires the existing reviews plus an artifact-bound v2 review.
 Local ZIP bundles, reports and reproducible inputs are the PM handoff. No push,
 merge, publication, hosting changes, paid service or background work authorized.
+
+## 2026-10-15 — ACM flagship continuation from 82ef42d
+
+Owner accepted the PM reconciliation and authorized an isolated descendant,
+`codex/acm-flagship-v1`. The new macro workspace replaces `/` and `/model` only;
+retained v2 moves to `/model/programme`, earlier methods to `/methods/archive`.
+Historical registers and v1/v2 engines/tests remain unchanged.
+
+Adopt five separate domain stocks, corrected CES ceiling, normalized cognitive
+inputs, actor-relative speedup versus common-unit stock, independent TS/Python
+implementations, and the requested Euler P/D qualification pipeline. Permitting
+is a serial delay, not also a CES factor. Grid stock powers compute; fusion
+qualification does not. Bypass has a fixed elapsed qualification gate and explicit
+delay/failure sensitivity. Crossovers emerge from assumed inputs and are never
+acceptance targets. Country labels have no mathematical effect.
+
+All national coefficients are scenario assumptions. Adoption observations retain
+source-specific denominators and the NBS restriction. Frontier paths are exogenous;
+pacing outputs are structural task velocities, not welfare or offense/defense.
+The PM-requested pipeline has a mean residence time rather than a hard per-project
+waiting time; this distinction is visible in methods and chart interpretation.
+See `docs/ACM_FLAGSHIP.md` and `reports/acm-flagship-v1/REVIEW.md`.

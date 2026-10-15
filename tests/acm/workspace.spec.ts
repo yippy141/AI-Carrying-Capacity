@@ -1,0 +1,83 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import {readFileSync} from 'node:fs';
+const dest='reports/acm-flagship-v1/screenshots';
+test('controls, pinned baseline, share/export and restore',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+ await expect(page.getByRole('heading',{level:1})).toContainText('AI Conversion Model');
+ await expect(page.getByTestId('crossover')).toHaveText('2029 Q2');
+ await page.screenshot({path:`${dest}/${info.project.name}-initial.png`});
+ await page.locator('.acm-canvas').screenshot({path:`${dest}/${info.project.name}-canvas.png`});
+ await page.locator('.acm-controls').screenshot({path:`${dest}/${info.project.name}-controls.png`});
+ await page.getByLabel('Diffusion lag',{exact:true}).fill('2');
+ await expect(page.getByTestId('crossover')).toHaveText('2030 Q1');
+ await expect(page.locator('.acm-legend')).toContainText('pinned baseline');
+ await page.getByLabel('US permitting and grid reform').fill('0.5');
+ await page.getByLabel('China compute adaptation',{exact:true}).fill('-0.5');
+ await page.getByLabel('Upstream AI trajectory').selectOption('rapid');
+ await page.getByRole('switch',{name:'AI-assisted verification'}).check();
+ await page.getByRole('switch',{name:'Tech-tree route bypass'}).check();
+ await page.getByRole('button',{name:'Share / Export Run JSON'}).click();
+ await page.getByRole('button',{name:'View JSON',exact:true}).click();
+ const run=JSON.parse(await page.getByLabel('Exported run JSON').inputValue());
+ expect(run.controls).toMatchObject({trajectory:'rapid',diffusionLag:2,usReform:.5,chinaAdaptation:-.5,verification:true,bypass:true});
+ expect(run.snapshots).toHaveLength(41);
+ await page.getByLabel('Diffusion lag',{exact:true}).fill('1.5');
+ expect(JSON.parse(await page.getByLabel('Exported run JSON').inputValue()).controls.diffusionLag).toBe(1.5);
+ await page.getByRole('button',{name:'Copy share link'}).click();
+ const url=await page.getByLabel('Shareable run link').inputValue();
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download JSON'}).click();
+ const file=await(await download).path();const saved=JSON.parse(readFileSync(file!,'utf8'));
+ expect(saved.controls.diffusionLag).toBe(1.5);
+ await page.getByRole('button',{name:'Reset to baseline'}).click();
+ await expect(page.getByTestId('crossover')).toHaveText('2029 Q2');
+ await page.getByLabel('Restore run JSON').setInputFiles(file!);
+ await expect(page.locator('.acm-notice')).toContainText('Run restored');
+ await expect(page.getByLabel('Diffusion lag',{exact:true})).toHaveValue('1.5');
+ await page.goto(url);await page.reload();await expect(page.locator('.acm-notice')).toContainText('Shared run restored');
+ await expect(page.getByLabel('Upstream AI trajectory')).toHaveValue('rapid');
+ await page.getByRole('button',{name:'Share / Export Run JSON'}).click();
+ await page.getByLabel('Restore run JSON').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":"old"}')});
+ await expect(page.locator('.acm-notice')).toContainText('Unsupported model version');
+ expect(errors).toEqual([]);
+});
+test('four plots, keyboard, advanced settings, responsive accessibility',async({page},info)=>{
+ await page.goto('/model');
+ for(const label of ['Trajectories','Speedup & ceiling','Critical path','Divergence']){
+  await page.getByRole('tab',{name:label,exact:true}).click();
+  await expect(page.getByRole('tabpanel')).toBeVisible();
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.screenshot({path:`${dest}/${info.project.name}-${label.split(' ')[0].toLowerCase()}.png`});
+ }
+ await page.getByRole('tab',{name:'Divergence',exact:true}).focus();await page.keyboard.press('Home');
+ await expect(page.getByRole('tab',{name:'Trajectories',exact:true})).toBeFocused();
+ await page.keyboard.press('ArrowRight');
+ await page.getByRole('button',{name:'Fixed-complement ceiling',exact:true}).click();
+ await expect(page.locator('.acm-readout')).toContainText('10.65×');
+ await page.getByText('View chart data',{exact:true}).click();await expect(page.getByRole('columnheader',{name:'Cognitive input'})).toBeVisible();
+ await page.getByText('Model equations, advanced settings & evidence sources',{exact:true}).click();
+ await page.getByLabel('Software output → effective compute efficiency').uncheck();
+ await page.getByLabel('Additional bypass delay').selectOption('2');
+ await page.getByLabel('Route fails qualification (no relief)').check();
+ await expect(page.getByLabel('Additional bypass delay')).toHaveValue('2');
+});
+test('chapter presets, supporting pages, retained programme, static rendering',async({page,browser,baseURL})=>{
+ await page.goto('/');
+ await page.getByRole('navigation',{name:'Guided chapters'}).getByRole('button',{name:'4 Route bypass'}).click();
+ await expect(page.getByRole('switch',{name:'Tech-tree route bypass'})).toBeChecked();
+ await expect(page.getByRole('tab',{name:'Critical path',exact:true})).toHaveAttribute('aria-selected','true');
+ await page.getByRole('navigation',{name:'Guided chapters'}).getByRole('button',{name:'5 Divergence'}).click();
+ await expect(page.getByLabel('Upstream AI trajectory')).toHaveValue('rapid');
+ for(const route of ['/evidence','/methods','/model/programme','/model/reference-v1']){
+  await page.goto(route);await expect(page.locator('main')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ await page.goto('/model/programme');
+ await page.getByRole('button',{name:'Compare',exact:true}).click();await expect(page.getByTestId('matched-experiment')).toContainText('23,824');
+ await page.getByRole('button',{name:'Pathways',exact:true}).click();await page.getByLabel('Outcome',{exact:true}).selectOption('science');await expect(page.locator('main')).toContainText('Acceptance not reached within the modeled period');
+ const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();
+ await staticPage.goto(baseURL!);await expect(staticPage.getByTestId('crossover')).toHaveText('2029 Q2');await expect(staticPage.locator('.acm-line-chart')).toBeVisible();await context.close();
+});
