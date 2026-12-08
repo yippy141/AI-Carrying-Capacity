@@ -28,6 +28,7 @@
     "start:model": "ACM_LOCAL_RUNS=1 READER_EDITION_MODE=review-preview next start --hostname 127.0.0.1",
     "test:model-browser:v2": "playwright test --config playwright.conversion-v2.config.ts",
     "test:acm": "node --test --experimental-strip-types lib/conversionEngine.test.ts",
+    "test:acm:v2": "node --test --experimental-strip-types lib/acm-v2/engine.test.ts",
     "test:acm-browser": "playwright test --config tests/acm/playwright.config.ts"
   },
   "dependencies": {

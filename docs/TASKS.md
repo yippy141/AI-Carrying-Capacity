@@ -1,5 +1,18 @@
 # Tasks
 
+## ACM v2.0 consolidation — 2026-12-09
+
+- [x] Snapshot dirty `main` state onto `archive/dec-8-main-snapshot` (`16835b3`) and branch `feat/acm-v2-flagship` from `e08e54a`.
+- [x] Bank the three 8 December 2026 Deep Research reports under `research/deep-research/2026-12/`.
+- [x] Streamline `AGENTS.md` to lock product altitude, calibrated transparency (`observed / estimated / official_claim / prior / missing`), and one-gate review convergence.
+- [x] Build `lib/acm-v2/engine.ts` + mirrored `scripts/acm_v2_engine.py` + `lib/acm-v2/parameters.json` + `lib/acm-v2/sources.ts` and verify `< 1e-9` parity across 18 preset × rival runs, symmetry, strict monotonicity, VCAD pacing delay, and cohort-queue aging.
+- [x] Build warm-paper editorial print-instrument UI across `/`, `/model`, `/domains`, `/domains/[slug]`, and `/evidence`.
+- [ ] Optional: user approval to import Group A/B historical reports from `~/Downloads/deep research reports` (24 unintegrated files; exclude 29 unrelated-project files).
+- [ ] Draft and publish companion Substack launch essay with live deep-links to `/model?v=2&...`.
+- [ ] Prune redundant legacy June/July git worktrees (`aicc-*`, `.claude/worktrees/*`) after owner inspects `feat/acm-v2-flagship`.
+- [ ] Conduct uncoached human reader beta (5 readers) and optional blind external model audit on `docs/ACM_V2.md`.
+- [ ] Obtain owner decision before merging `feat/acm-v2-flagship` into `main` / pushing to Vercel.
+
 ## Active delivery — model-led V1 Task 1, 19 September 2026
 
 Execution amendment: `EXEC-2026-09-19` in DECISIONS; no method-authority change.

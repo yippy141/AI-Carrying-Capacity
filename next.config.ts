@@ -14,11 +14,13 @@ const nextConfig: NextConfig = {
     {key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"}
   ]}],
   redirects: async () => [
-    {
-      source: "/methodology",
-      destination: "/methods",
-      permanent: true
-    }
+    { source: "/methodology", destination: "/evidence#equations", permanent: false },
+    { source: "/methods", destination: "/evidence#equations", permanent: false },
+    { source: "/sources", destination: "/evidence#register", permanent: false },
+    { source: "/findings", destination: "/#findings", permanent: false },
+    { source: "/forecasts", destination: "/#signposts", permanent: false },
+    { source: "/scenarios", destination: "/model", permanent: false },
+    { source: "/about", destination: "/evidence#about", permanent: false }
   ]
 };
 

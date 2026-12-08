@@ -1,5 +1,11 @@
 # Decision Log
 
+## 2026-12-09: Consolidate onto AI Conversion Model (ACM v2.0) and retire "Frontier Is Not Fate"
+
+Decision: Retire the tagline/title "Frontier Is Not Fate" in favor of **AI Conversion Model (ACM)** as the canonical product name; adopt `feat/acm-v2-flagship` with a 4-route warm-paper editorial print-instrument UI, endogenous R&D compute allocation (5 buckets + VCAD 20% cap), 4-layer CTS/state-command denominator switcher, 3 selectable structural rivals (`bottleneck_ces`, `broad_automation`, `cohort_queue`), and explicit parameter tags (`observed`, `estimated`, `official_claim`, `prior`, `missing`).
+
+Reasoning: Audits revealed altitude drift (shrinking grand strategy into adoption surveys, palletizing cartons, and weather-forecast replays — note NOAA reports AI weather forecasting uses ~0.3% of conventional physics compute) and verified structural flaws in v1 (`min(1)` compute clamp discarding surplus US compute in 33/41 quarters; copy-pasted grid/fusion CES parameters; empty opening pipelines). Calibrated judgmental priors with `p10/p50/p90` sensitivity allow modeling the macro question transparently without manufacturing false certainty.
+
 ## 2026-06-26: Use AI Conversion Atlas as repo identity
 
 Decision: Use "AI Conversion Atlas" as the product/repo identity.

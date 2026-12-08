@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/v2/styles.css";
 
 @theme inline {
   --color-paper: var(--paper);

@@ -1,5 +1,14 @@
 # Project State
 
+## Current flagship — ACM v2.0 · 2026-12-09
+
+Branch `feat/acm-v2-flagship` (descended from `e08e54a`). The prior dirty `main` state (including `reports/strategic-compute-2026-12-08/RESEARCH_NOTE.md` and Nov 2026 recovery artifacts) is preserved intact on local branch `archive/dec-8-main-snapshot` (`16835b3`). `main` itself remains untouched at `5dcf523`; nothing has been pushed to `origin`.
+
+- **Locked public name:** **AI Conversion Model (ACM)** (retiring "Frontier Is Not Fate").
+- **New December 2026 empirical corpus:** three open-ended bilingual Deep Research syntheses banked under `research/deep-research/2026-12/` (`2026-12-08-compute-to-state-command.md`, `2026-12-08-empirical-domain-conversion.md`, `2026-12-08-macro-economics-history-ir.md`).
+- **New engine (`lib/acm-v2/engine.ts` & mirrored `scripts/acm_v2_engine.py`):** removes v1's silent `min(1)` compute clamp (which discarded surplus US compute in 33 of 41 quarters), integrates CTS's 4-layer compute hierarchy (`73x / 11x / 8.1x / 4-factor state command`), adds conserved 5-bucket compute allocation with 1-click VCAD 20% cap (`pacing-ai.com`), endogenous frontier R&D + spillover lag, 3 structural rivals (`bottleneck_ces`, `broad_automation`, `cohort_queue`), 10-parameter tornado sensitivity, finite-difference shadow prices, seeded Monte Carlo bands, and full URL query-param state sharing (`?v=2&...`). See `docs/ACM_V2.md`.
+- **Unified 4-route editorial app:** `/` (Study), `/model` (Workbench), `/domains` + `/domains/[slug]` (5 dossiers), `/evidence` (44 curated primary EN/ZH/JP sources, OECD-style missingness matrix, equations, v1 audit, BibTeX, AI disclosure). Legacy routes remain preserved or redirected; zero server-side Python execution on public routes.
+
 ## Latest continuation — 2026-10-15
 
 ACM flagship V1 is implemented locally on `codex/acm-flagship-v1`, descending
