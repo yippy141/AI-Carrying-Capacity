@@ -1,0 +1,372 @@
+{
+  "cutoff": "2026-12-08",
+  "review_status": "Staged claim extraction by an AI assistant for technical review",
+  "sources": {
+    "ante": {
+      "publisher": "浙江安特磁材股份有限公司",
+      "title": "浙江安特磁材股份有限公司招股说明书（申报稿）",
+      "publication_period": "2026-06",
+      "url": "https://www.bse.cn/disclosure/2026/2026-06-26/3d0f22bf94fd4fe8b8b520540fa640b4.pdf"
+    },
+    "iron": {
+      "publisher": "Metals",
+      "title": "Production of Rare-Earth-Free Iron Nitride Magnets (α″-Fe16N2)",
+      "publication_period": "2024",
+      "url": "https://doi.org/10.3390/met14060734"
+    },
+    "nedo": {
+      "publisher": "NEDO",
+      "title": "Heavy-rare-earth-free and rare-earth-free magnets and motor design (English description)",
+      "publication_period": "2024-07",
+      "url": "https://www.nedo.go.jp/news/press/AA5_101765.html"
+    },
+    "mofcom": {
+      "publisher": "MOFCOM and General Administration of Customs",
+      "title": "中华人民共和国商务部 中华人民共和国海关总署公告2025年第18号",
+      "publication_period": "2025-04-04",
+      "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2025/art_ecdd7db653e340e3aeff02af316cf61d.html"
+    },
+    "bmw": {
+      "publisher": "BMW Group",
+      "title": "The new BMW iX3.",
+      "publication_period": "2025-09",
+      "url": "https://www.press.bmwgroup.com/middle-east/article/attachment/T0452355EN/636850"
+    },
+    "steyr": {
+      "publisher": "BMW Group",
+      "title": "Steyr goes electric: BMW Group launches series production of electric engines for Neue Klasse",
+      "publication_period": "2025-08",
+      "url": "https://www.press.bmwgroup.com/global/article/detail/T0451553EN/steyr-goes-electric%3A-bmw-group-launches-series-production-of-electric-engines-for-neue-klasse?language=en"
+    },
+    "alab": {
+      "publisher": "Nature",
+      "title": "Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials",
+      "publication_period": "2026-01",
+      "url": "https://doi.org/10.1038/s41586-025-09992-y"
+    },
+    "ciclop": {
+      "publisher": "Nuclear Fusion",
+      "title": "Investigating long-duration plasma operation with the international multi-machine CICLOP database",
+      "publication_period": "2026",
+      "url": "https://doi.org/10.1088/1741-4326/ae89cc"
+    },
+    "ornl": {
+      "publisher": "Oak Ridge National Laboratory",
+      "title": "Post-irradiation examination of Eurofer-97 steel irradiated to 20 dpa at 200–400°C in HFIR under the EUROfusion (ORNL-KIT) collaboration program",
+      "publication_period": "2024-11",
+      "url": "https://doi.org/10.2172/2480019"
+    },
+    "batch": {
+      "publisher": "Journal of Nuclear Materials",
+      "title": "Effect of neutron irradiation to 0.7 dpa and 1.4 dpa on the tensile properties and fracture surface of EUROFER97 steel",
+      "publication_period": "2023-12",
+      "url": "https://doi.org/10.1016/j.jnucmat.2023.154742"
+    },
+    "tape": {
+      "publisher": "MIT institutional repository",
+      "title": "Beam heating explains critical current suppression measured during ion irradiation of REBCO tapes",
+      "publication_period": "2024",
+      "url": "https://dspace.mit.edu/entities/publication/18956344-0dc7-4e6f-9ff9-c927500242df"
+    },
+    "dones": {
+      "publisher": "IFMIF-DONES",
+      "title": "IFMIF-DONES construction enters a new phase with the start of site works",
+      "publication_period": "2026-09-17",
+      "url": "https://ifmif-dones.es/dones-updates/ifmif-dones-construction-enters-a-new-phase-with-the-start-of-site-works/"
+    },
+    "d3d": {
+      "publisher": "DIII-D National Fusion Facility",
+      "title": "Research Opportunity Forum",
+      "publication_period": "FY2024–FY2025 programme",
+      "url": "https://d3dfusion.org/rof-fy2024-fy2025/"
+    },
+    "niron": {
+      "publisher": "Niron Magnetics",
+      "title": "Niron Magnetics marks steel raising at Sartell manufacturing site",
+      "publication_period": "2026-09-10",
+      "url": "https://nironmagnetics.com/niron-magnetics-marks-steel-raising-at-sartell-manufacturing-site/"
+    }
+  },
+  "records": [
+    {
+      "id": "ante-capacity",
+      "source": "ante",
+      "subject": "浙江安特磁材股份有限公司, China",
+      "stage": "Permanent-ferrite material",
+      "metric": "Annual production capacity",
+      "value": 167000,
+      "unit": "metric tonnes/year",
+      "denominator": "One issuer's permanent-ferrite material across grades",
+      "period": "FY2025",
+      "evidence_class": "official_claim",
+      "locator": "主营业务情况 → 销售情况和主要客户 → 主要产品的产能、产量、销量情况, FY2025 row. Peer comparison also states sales in 万吨.",
+      "scope_limit": "Issuer disclosure. Grade chemistry, finished part mass, customer duty cycle and national totals require separate evidence."
+    },
+    {
+      "id": "ante-output",
+      "source": "ante",
+      "subject": "浙江安特磁材股份有限公司, China",
+      "stage": "Permanent-ferrite material",
+      "metric": "Material produced",
+      "value": 146132.32,
+      "unit": "metric tonnes",
+      "denominator": "One issuer's permanent-ferrite material across grades",
+      "period": "FY2025",
+      "evidence_class": "official_claim",
+      "locator": "主营业务情况 → 销售情况和主要客户 → 主要产品的产能、产量、销量情况, FY2025 row. Peer comparison also states sales in 万吨.",
+      "scope_limit": "Issuer disclosure. Grade chemistry, finished part mass, customer duty cycle and national totals require separate evidence."
+    },
+    {
+      "id": "ante-sales",
+      "source": "ante",
+      "subject": "浙江安特磁材股份有限公司, China",
+      "stage": "Permanent-ferrite material",
+      "metric": "Material sold",
+      "value": 143778.71,
+      "unit": "metric tonnes",
+      "denominator": "One issuer's permanent-ferrite material across grades",
+      "period": "FY2025",
+      "evidence_class": "official_claim",
+      "locator": "主营业务情况 → 销售情况和主要客户 → 主要产品的产能、产量、销量情况, FY2025 row. Peer comparison also states sales in 万吨.",
+      "scope_limit": "Issuer disclosure. Grade chemistry, finished part mass, customer duty cycle and national totals require separate evidence."
+    },
+    {
+      "id": "powder-ms",
+      "source": "iron",
+      "subject": "Fe–N research specimens, Japan",
+      "stage": "Powder characterization",
+      "metric": "Saturation magnetization",
+      "value": 1.53,
+      "unit": "T",
+      "denominator": "Authors' iron-nitride powder",
+      "period": "2024 publication",
+      "evidence_class": "observed",
+      "locator": "Conclusions, powder result",
+      "scope_limit": "This result characterizes a research specimen."
+    },
+    {
+      "id": "bulk-ms",
+      "source": "iron",
+      "subject": "Fe–N research specimens, Japan",
+      "stage": "Consolidated magnet characterization",
+      "metric": "Saturation magnetization",
+      "value": 1.07,
+      "unit": "T",
+      "denominator": "Authors' bulk specimen consolidated at 373 K by SPS-DC",
+      "period": "2024 publication",
+      "evidence_class": "observed",
+      "locator": "Conclusions, consolidated specimen",
+      "scope_limit": "Matched to the powder row only for this experiment. Separate from Niron."
+    },
+    {
+      "id": "nedo-route",
+      "source": "nedo",
+      "subject": "NEDO, Japan",
+      "stage": "Programme design",
+      "metric": "Technology tracks",
+      "value": "Heavy-rare-earth-free and fully rare-earth-free routes with motor co-design",
+      "unit": "categorical",
+      "denominator": "Tracks named in the programme announcement",
+      "period": "July 2024",
+      "evidence_class": "official_claim",
+      "locator": "Overview, paragraph beginning 本事業では",
+      "scope_limit": "Track-specific milestones and motor performance require separate results."
+    },
+    {
+      "id": "export-scope",
+      "source": "mofcom",
+      "subject": "China",
+      "stage": "Trade policy",
+      "metric": "Named item examples",
+      "value": "Sm-Co permanent magnets and Tb-containing or Dy-containing Nd-Fe-B permanent magnets",
+      "unit": "categorical",
+      "denominator": "Selected product entries in the April notice",
+      "period": "2025-04-04",
+      "evidence_class": "observed",
+      "locator": "Groups 一、三、四, permanent magnet subentries",
+      "scope_limit": "Historical legal scope. License waits, shipment losses and subsequent changes need dated observations."
+    },
+    {
+      "id": "bmw-rotor",
+      "source": "bmw",
+      "subject": "BMW iX3",
+      "stage": "Motor design",
+      "metric": "Rear motor excitation",
+      "value": "Electrically excited synchronous motor",
+      "unit": "categorical",
+      "denominator": "Specified rear axle motor of the Neue Klasse iX3",
+      "period": "September 2025 specification",
+      "evidence_class": "official_claim",
+      "locator": "Drive technology, description of rotor field generation",
+      "scope_limit": "Applies to the identified rotor. Other vehicle systems may contain permanent magnets."
+    },
+    {
+      "id": "steyr-line",
+      "source": "steyr",
+      "subject": "BMW Steyr, Austria",
+      "stage": "Industrialization",
+      "metric": "Production milestone",
+      "value": "Series production began",
+      "unit": "event",
+      "denominator": "Gen6 e-engine line at Steyr",
+      "period": "August 2025",
+      "evidence_class": "official_claim",
+      "locator": "First paragraph of production announcement",
+      "scope_limit": "Event reports do not give accepted units for a full year."
+    },
+    {
+      "id": "alab-confirmed",
+      "source": "alab",
+      "subject": "A-Lab",
+      "stage": "Manual phase re-analysis",
+      "metric": "Previously reported successes confirmed",
+      "value": 36,
+      "unit": "targets",
+      "denominator": "40 previously reported successes re-examined",
+      "period": "January 2026 correction",
+      "evidence_class": "observed",
+      "locator": "Paragraph on manual re-analysis of diffraction patterns",
+      "scope_limit": "Conditional on earlier success calls. No MagNex-specific yield follows."
+    },
+    {
+      "id": "alab-inconclusive",
+      "source": "alab",
+      "subject": "A-Lab",
+      "stage": "Manual phase re-analysis",
+      "metric": "Success calls with inconclusive diffraction",
+      "value": 4,
+      "unit": "targets",
+      "denominator": "Same 40 earlier successes as alab-confirmed",
+      "period": "January 2026 correction",
+      "evidence_class": "observed",
+      "locator": "Paragraph on manual re-analysis of diffraction patterns",
+      "scope_limit": "Retain inconclusive as its own outcome."
+    },
+    {
+      "id": "ciclop-tokamaks",
+      "source": "ciclop",
+      "subject": "International CICLOP study",
+      "stage": "Pulse comparison",
+      "metric": "Tokamaks represented",
+      "value": 10,
+      "unit": "devices",
+      "denominator": "Machines contributing records to this study",
+      "period": "Updated through May 2025, published 2026",
+      "evidence_class": "observed",
+      "locator": "Abstract, database scope",
+      "scope_limit": "Selected operating points. Full run logs would be needed for per-attempt reliability."
+    },
+    {
+      "id": "ciclop-stellarators",
+      "source": "ciclop",
+      "subject": "International CICLOP study",
+      "stage": "Pulse comparison",
+      "metric": "Stellarators represented",
+      "value": 2,
+      "unit": "devices",
+      "denominator": "Machines contributing records to this study",
+      "period": "Updated through May 2025, published 2026",
+      "evidence_class": "observed",
+      "locator": "Abstract, database scope",
+      "scope_limit": "Preserve magnetic configuration when comparing devices."
+    },
+    {
+      "id": "hfirtensile",
+      "source": "ornl",
+      "subject": "ORNL/KIT programme",
+      "stage": "Post-irradiation examination",
+      "metric": "Tensile-test specimen count",
+      "value": 45,
+      "unit": "specimens",
+      "denominator": "Irradiated and unirradiated specimens in the uniaxial tensile subset",
+      "period": "November 2024 report",
+      "evidence_class": "observed",
+      "locator": "Abstract, breakdown of mechanical-property datasets",
+      "scope_limit": "Specific steels, spectrum and temperatures. The count includes baseline specimens."
+    },
+    {
+      "id": "batch-tests",
+      "source": "batch",
+      "subject": "EUROFER97",
+      "stage": "Materials code evidence",
+      "metric": "Reported qualification scope",
+      "value": "Authors describe provisional RCC-MRx coverage and the need for further batch and qualification data",
+      "unit": "categorical",
+      "denominator": "EUROFER97 route discussed by the authors",
+      "period": "December 2023 publication",
+      "evidence_class": "observed",
+      "locator": "Abstract and introduction on batches and design-rule validation",
+      "scope_limit": "Historical statement. Current acceptance needs a named code edition and decision."
+    },
+    {
+      "id": "rebco-heat",
+      "source": "tape",
+      "subject": "REBCO superconducting tapes",
+      "stage": "Ion irradiation and electrical characterization",
+      "metric": "Mechanism identified",
+      "value": "Local beam heating explained the measured suppression of critical current in this experiment",
+      "unit": "categorical",
+      "denominator": "Tested superconducting tape, beam and thermal contact conditions",
+      "period": "2024 publication",
+      "evidence_class": "observed",
+      "locator": "Abstract, results on local temperature and interface thermal resistance",
+      "scope_limit": "Transfer to fusion neutron exposure, coil life or permanent magnets requires separate evidence."
+    },
+    {
+      "id": "dones-site",
+      "source": "dones",
+      "subject": "IFMIF-DONES, Spain",
+      "stage": "Construction",
+      "metric": "Facility milestone",
+      "value": "Preparatory works for the main building began",
+      "unit": "event",
+      "denominator": "Main building site at Escúzar",
+      "period": "September 2026",
+      "evidence_class": "observed",
+      "locator": "Opening paragraphs on earthworks",
+      "scope_limit": "Achieved specimen dose and allocated experiment time require operating records."
+    },
+    {
+      "id": "d3d-access",
+      "source": "d3d",
+      "subject": "DIII-D, United States",
+      "stage": "Facility access",
+      "metric": "Allocation procedure",
+      "value": "Community proposals and Research Council review inform priorities",
+      "unit": "categorical",
+      "denominator": "Research Opportunity Forum process",
+      "period": "FY2024–FY2025 programme",
+      "evidence_class": "observed",
+      "locator": "Opening description of forum",
+      "scope_limit": "An applicant's entitlement, actual experiment hours and waiting time require award and run records."
+    },
+    {
+      "id": "niron-nameplate",
+      "source": "niron",
+      "subject": "Niron, Sartell MN",
+      "stage": "Factory scale-up",
+      "metric": "Planned nameplate capacity",
+      "value": 1500,
+      "unit": "tons/year (company wording)",
+      "denominator": "One facility at full operations",
+      "period": "September 2026 release",
+      "evidence_class": "official_claim",
+      "locator": "Steel-raising release, paragraph on full operations",
+      "scope_limit": "Target. This release does not resolve the mass unit as short tons or metric tonnes."
+    },
+    {
+      "id": "niron-accepted",
+      "source": "niron",
+      "subject": "Niron, Sartell MN",
+      "stage": "Customer acceptance",
+      "metric": "Accepted grade-specific deliveries",
+      "value": null,
+      "unit": "metric tonnes per 12 months",
+      "denominator": "Named grade, application, plant and acceptance window",
+      "period": "Evidence cutoff 2026-12-08",
+      "evidence_class": "missing",
+      "locator": "September release reports construction progress and nameplate capacity",
+      "scope_limit": "Accepted tonnes were not verified in this review. Absence of disclosure has no numeric value."
+    }
+  ]
+}

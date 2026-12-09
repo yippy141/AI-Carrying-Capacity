@@ -1,35 +1,43 @@
-# AI Conversion Model — v2.0 Specification
+# AI Conversion Model — v2.1 Specification
 
-**Release:** 9 December 2026 (`acm-v2.0.0`) · **Evidence cutoff:** 8 December 2026  
+**Release:** 9 December 2026 (`acm-v2.1.0`) · **Evidence cutoff:** 8 December 2026  
 **Code:** `lib/acm-v2/engine.ts` (client-side TypeScript) & `scripts/acm_v2_engine.py` (independent Python mirror)  
 **Parameters:** `lib/acm-v2/parameters.json` · **Sources:** `lib/acm-v2/sources.ts`
 
-## What changed from October ACM v1 (`e08e54a`)
+## What changed in ACM v2.1.0 (following the Dec 9 multi-audit pass)
 
-| Flaw in v1 | Fix in v2 |
+Following the initial `v2.0.0` release, independent code/equation audits, specialist domain reviews, and blind web red-team audits identified P0/P1 accounting, arithmetic, date-alignment, and citation defects. `v2.1.0` resolves all P0 and substantive P1 items:
+
+| Audit finding in v2.0.0 | Fix in v2.1.0 |
 |---|---|
-| `Math.min(1, (compute / requirement)^0.35)` discarded surplus US compute in 33 of 41 quarters (100× starting US compute added only +0.06% to 2035 software). | Removed the `min(1, ...)` clamp. Compute enters both endogenous R&D effort ($C_{\text{rd}}^\alpha L^{1-\alpha}$) and parallel domain inference ($C_{\text{dom}}^{0.22}$). Verified by strict monotonicity tests. |
-| Opening ratio was hard-coded at US `1.0` vs CN `0.55` (`1.82×`). | Parameterized with CTS's 4 December 2026 B300-equivalent hierarchy: `73×` allied fabrication (`33×` designer, `44×` bandwidth), `11×` installed (`5.6×` bandwidth; Epoch cross-check `7.6×`), `8.1×` company use, plus an explicit 4-factor **State Command** layer (`jurisdiction × stack × utilization × legal/contractual re-taskability`). |
-| `grid_energy` and `fusion_materials` shared copy-pasted identical `alpha = 0.25, sigma = 0.32` (capping even infinite AI at `1.145×` physical inputs). | Distinct sector parameters across all 5 domains + selectable **3 structural rivals** (`bottleneck_ces`, `broad_automation` GATE-inspired, and `cohort_queue`). |
-| Exogenous `frontierAt()` prevented modeling pacing or compute reallocation. | Endogenous frontier capability growth fed by a conserved 5-bucket **Compute Allocation** (`capabilities_rd`, `science_rd`, `industrial_inference`, `strategic_cyber`, `safety_idle`) plus a 1-click **VCAD 20% Cap** adapted from Larsen & Dean (`pacing-ai.com`, Nov 2026). |
-| Empty opening pipeline and mean-residence `P/D` let projects partially commission in quarter 1. | Nonzero steady-state opening WIP across all modes, plus an exact quarterly age-bucketed `cohort_queue` rival enforcing minimum residence durations. |
-| Asymmetric nationality logic (`US.coDesign = 0`). | Symmetric `ActorConfig` schema; swapping US and CN configs swaps outputs identically (`< 1e-10`). |
-| Single deterministic curves labeled "binding stage" by longest serial duration. | Seeded Monte Carlo `P10–P90` uncertainty bands, 10-parameter **Tornado sensitivity** sweeps, and **finite-difference `+10%` shadow-price bottleneck elasticities**. |
-| Shared `#run=` link dropped active chart tab, domain, actor, and quarter. | Full URL query-parameter serialization (`?v=2&preset=...&view=...&domain=...&actor=...&y=...`). |
+| **Compute overspent across domains (159% US / 161% CN):** Multiple domains drew from overlapping buckets without splitting shares. | Added strictly conserved `domainBucketShare` weights summing to `1.0` inside each bucket (`industrial_inference` 62% industrial / 38% grid; `science_rd` 50% science / 50% biomed; `strategic_cyber` 100% software). Verified quarterly to `< 1e-11` across every preset. |
+| **End-2026 compute data initialized in 2025 Q1:** Caused ~72% US / ~58% CN pre-anchor accumulation before the evidence date. | Anchored simulation directly at **`2026 Q4` (`2026.75 → 2040.75`, 57 quarters)** using CTS's verified end-2026 estimates while showing CTS's `2024 → 2025 → 2026` historical series explicitly in Figure 1. |
+| **State-Command arithmetic mismatch & double-haircut:** Displayed China factors multiplied to `0.453M` (`10.82×`), not hardcoded `0.91M` (`5.4×`), and `engine.ts` applied utilization/stack efficiency a second time. | Computed Layer 04 directly from `computeStateCommandMetrics()` (`4.91M` vs `0.45M` = `10.8×`) with zero hardcoded totals; under `state_command`, `engine.ts` enters at effective throughput via `mobilizationFactor` (`legalReach × contractualRetask30d`) without double-counting utilization or stack factors. |
+| **Allied chip fabrication (`73×`) treated as runnable US fleet:** Put allied production onto US power and allocation paths. | Marked `allied_mfg` `"runnable": false` (supply-evidence-only in Figure 1; removed from workbench fleet dropdown). |
+| **Non-zero null counterfactual & heuristic TFP/capex outputs:** Disabling frontier growth/inference still gave positive `annualTfpPp` (+0.17 / +0.25 pp) and non-zero opening `deltaY`. | Frozen counterfactual now holds both frontier capability AND exact actor/domain opening inference productivity fixed (`deltaY === 0` and `aiVelocityGainPct === 0` in the null run). Replaced heuristic `annualTfpPp`/`netCapexPp` with counterfactual `aiVelocityGainPct` and grouped external macro tables (no shared axis across incompatible units). |
+| **Soft power elasticity `(C/P)^0.16` & power-coupled chip sensitivity:** Raising chips auto-scaled power; chips could draw output without grid megawatts. | Replaced with strict physical **`E_dom = min(C_dom, P_cap)`**, grid-coupled `P_cap = P_0 * (GridStock/GridStock_0)^1.45 * exp(0.14 * x)` (explicit 14%/yr FLOPS/W efficiency gain), separate offshore cloud rentals, and isolated chip-only vs. power-only perturbations. |
+| **Cohort WIP opening mismatch & non-default pipeline:** Rounded discrete cohort bins differed from continuous `flow × duration`, leaving non-zero drain residuals; `continuous_flow` was default. | Made **`cohort_queue`** the default physical mechanic with orthogonal `deliveryMode × substitutabilityRegime` switches. Opening WIP equals the exact sum of initial `Math.ceil(T_0/dt)` cohort bins (verified exact zero drain residual under zero starts). |
+| **CES underflow near `sigma → 0`:** `cesVelocity(2, 4, 0.5, 1e-4)` returned `1.003` (below `min = 2`). | Rewrote `cesVelocity()` in scale-normalized log-space handling exact limits `0`, `1`, and `Infinity`; strictly verified `min(c,p) <= CES <= max(c,p)`. |
+| **R&D verification missing, 0% R&D positive growth, nuclear/clinical floor leaks:** `rdB300e = 0` clamped to `0.02`; magnet bypass shortened nuclear irradiation (`2.40 → 1.73 yr`). | Added Amdahl verification bottleneck `L_eff = H / (v + (1-v)/S_ai)` with foreign open-weight tool weight (`0.65`), exact `0` R&D growth at `rdB300e === 0`, exposed `capHitYear` (`frontierCap = 1000`), and added `clockLocked: true` on nuclear irradiation (`2.40 yr`, non-bypassable) and clinical trials (`3.20 yr`). |
+| **Misleading labels & hidden composite:** `powellShiftRatePerYr` hid a 5-domain composite; `leadQuarters2035` conflated catch-up lag with live lead duration; `"Shadow prices"` implied economic ROI; BIS cutoff paradox at `dependence = 0`. | Replaced `powellShiftRatePerYr` with per-domain `logRatioShiftPerYr`; replaced `leadQuarters2035` with `computeCatchUpAtYear()` (censored `null` when unreached); renamed `"Shadow prices"` → `"Input sensitivity"` (unpriced +10%); fixed `cutoffHaircut` to retain 100% at zero dependence; aligned BIS rule with CTS Appendix F (`15%` median / `28.6%` severe). |
+| **Empirical & citation corrections + server-side API removal:** Corrected Figure 1 basis bars & CTS App. G `4.9×` BW ratio, Army 155 mm *capacity*, Niron *Sep 26, 2025* vs. Mar 2026, ITER *module #1 (6th installed)*, Rentosertib *18-patient 60 mg QD* arm, Epoch *R&D compute*, Fed *adjusted net exports of computers/peripherals/parts*, IFR Nov 2026 (`US 323 / CN 193`), and non-pooled grid pipelines. | Landed across `sources.ts`, `ComputeLayerChart.tsx`, `DomainCharts.tsx`, `StudyHome.tsx`, and domain dossiers; deleted legacy `app/api/conversion/route.ts` and replaced `/countries/[iso]` V0 placeholder with `US`/`CN` redirects and `404` for unknown codes. |
 
-## Core Equations
+## Core Equations (`acm-v2.1.0`)
 
-1. **Energized & Usable Compute (million B300e):**
-   - Remote-access cutoff: for actors carrying `remoteCutoffDrop > 0`, post-2027 Q1 (`year >= 2027.25`, reflecting the BIS §744.24 window expiring 17 Feb 2027) multiplies chip stock by `(1 - remoteCutoffDrop)`.
-   - Power-chip envelope: when `C <= P`, `E = C`; when `C > P`, `E = P * (C / P)^0.16` (reflecting higher FLOPS-per-watt inside tight grid envelopes without claiming free power).
-   - `usable = E * utilization(t) * stackEfficiency * (1 + 0.12 * ln(1 + softGain))`.
-2. **Endogenous Frontier Capability:**
-   - `effortFlow = (rdCompute / 4.2)^alpha_rd * (humanLabor * (1 + feedback * (ownCap^0.48 - 1)))^(1 - alpha_rd)`.
-   - `d(ln A_own) = baseAlgoGrowth * effortFlow^(1 - phi) * dt`.
-   - Delayed cross-actor spillover: `accessibleRaw = max(ownCap, 1 + (otherOwnCap(t - lag) - 1) * spilloverShare)`.
-   - Dual-use compliance disruption (modeled after June 2026 Fable 5 18-day suspension): damped by `safety_idle` allocation.
-3. **Domain Output & 6-Part Delivery Time:**
-   - `T_delivery = T_cognitive + T_tooling + T_materials + T_verification + T_regulatory + T_deployment`.
-   - Each domain runs a CES velocity aggregator (falling back smoothly to Cobb-Douglas near `sigma = 1`) paired with steady-state WIP or hard `cohort_queue` commissioning.
-4. **National Accounts Separation:**
-   - Expenditure-side `I` net of imported compute (`netCapexPp = grossCapexPp * (1 - importShare)`) is reported strictly separately from production-side `annualTfpPp`.
+1. **Physical Power-Chip Envelope & Usable Compute (million B300e):**
+   - Domestic firm power ceiling scales with domestic energy-grid stock and explicit hardware efficiency: `P_cap(t) = openingPower * (GridStock(t) / GridStock_0)^1.45 * exp(0.14 * x)`.
+   - `E_dom(t) = min(C_dom(t), P_cap(t))`, with `idleChipB300e = max(0, C_dom(t) - P_cap(t))`.
+   - Offshore remote cloud `C_remote(t)` sits outside the domestic grid envelope; post-2027 Q1 (`year >= 2027.0`), BIS §744.24 reduces at-risk Chinese remote rentals (`15%` CTS Appendix F median, or `28.6%` severe toggle).
+   - `usable(t) = (E_dom + C_remote) * util(t) * stackEfficiency * mobilizationFactor * (1 + 0.12 * ln(1 + softGain))`.
+2. **Strict Compute Conservation:**
+   - Every quarter, per actor: `sum_d(domainComputeB300e_d) + rdB300e + safetyB300e === usableB300e`.
+3. **Verification-Limited Endogenous Frontier R&D:**
+   - `S_ai = 1 + aiRdFeedback * (A_tool^0.65 - 1)` where `A_tool = max(A_own, 1 + 0.65 * (A_acc - 1))`.
+   - `L_eff = humanRdLabor / (v + (1 - v) / S_ai)` (bounded by `1/v` as `S_ai → ∞`).
+   - If `rdB300e <= 0`, `effortFlow = 0` and own capability growth halts. Otherwise `effortFlow = (rdB300e / 4.2)^alpha_rd * L_eff^(1 - alpha_rd)` and `d(ln A_own) = baseAlgoGrowth * effortFlow^(1 - phi) * dt` (capped at `frontierCap = 1000`, recording `capHitYear` if hit).
+4. **Scale-Normalized Log-Space CES & Six-Stage Cohort Queue:**
+   - `vel = CES(cog, phys; alpha, sigma)` strictly bounded in `[min(cog, phys), max(cog, phys)]` for all `sigma ∈ [0, ∞]`.
+   - `T_delivery = sum_j(T_j)`; stages with `clockLocked = true` ignore `floorRelaxation` and `bypassEnabled`.
+   - Under default `cohort_queue`, starts enter discrete quarter bin `step + ceil(T_delivery / dt)` and opening WIP equals the exact sum of initial bins.
+5. **Exact Matched Counterfactual (`ΔY` & `aiVelocityGainPct`):**
+   - Frozen counterfactual pins both frontier capability (`1.0`) and each actor/domain's exact opening `infFactor` from step 0. Both `deltaY` and `aiVelocityGainPct` equal `0.00` identically in the null experiment.

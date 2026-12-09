@@ -4,14 +4,15 @@ import {
   DOMAINS,
   PARAMS,
   formatQuarter,
+  formatSigned,
   type Actor,
   type DomainId,
+  type InputSensitivityItem,
   type MonteCarloBand,
   type RunResult,
-  type ShadowPriceItem,
   type TornadoBar
 } from "@/lib/acm-v2/engine";
-import { MACRO_BENCHMARKS } from "@/lib/acm-v2/sources";
+import { MACRO_BENCHMARK_GROUPS } from "@/lib/acm-v2/sources";
 import { EvidenceTag, SourceLink } from "./EvidenceBadge";
 import type { EvidenceClass } from "@/lib/acm-v2/sources";
 
@@ -20,13 +21,32 @@ function niceMax(val: number): number {
   const exp = Math.floor(Math.log10(val));
   const base = Math.pow(10, exp);
   const frac = val / base;
-  const step = frac <= 1.2 ? 1.2 : frac <= 1.5 ? 1.5 : frac <= 2 ? 2 : frac <= 2.5 ? 2.5 : frac <= 3 ? 3 : frac <= 4 ? 4 : frac <= 5 ? 5 : frac <= 6 ? 6 : frac <= 8 ? 8 : 10;
+  const step =
+    frac <= 1.2
+      ? 1.2
+      : frac <= 1.5
+        ? 1.5
+        : frac <= 2
+          ? 2
+          : frac <= 2.5
+            ? 2.5
+            : frac <= 3
+              ? 3
+              : frac <= 4
+                ? 4
+                : frac <= 5
+                  ? 5
+                  : frac <= 6
+                    ? 6
+                    : frac <= 8
+                      ? 8
+                      : 10;
   return step * base;
 }
 
 function fmtNum(v: number): string {
-  if (v >= 1000) return Math.round(v).toLocaleString("en-US");
-  if (v >= 100) return v.toFixed(0);
+  if (Math.abs(v) >= 1000) return Math.round(v).toLocaleString("en-US");
+  if (Math.abs(v) >= 100) return v.toFixed(0);
   return v.toFixed(1);
 }
 
@@ -37,7 +57,7 @@ export function TrajectorySvg({
   domain,
   inspectYear,
   showCutoff,
-  height = 330
+  height = 310
 }: {
   run: RunResult;
   pinnedRun: RunResult | null;
@@ -47,14 +67,19 @@ export function TrajectorySvg({
   showCutoff: boolean;
   height?: number;
 }) {
-  const W = 720;
+  // Compact viewBox (580px) keeps SVG text legible when scaled down to 390px phones
+  const W = 580;
   const H = height;
-  const padL = 52;
-  const padR = 96;
-  const padT = 24;
+  const padL = 48;
+  const padR = 86;
+  const padT = 26;
   const padB = 34;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
+
+  const startYr = PARAMS.startYear;
+  const endYr = PARAMS.endYear;
+  const spanYr = endYr - startYr;
 
   const snaps = run.snapshots;
   let rawMax = 120;
@@ -76,12 +101,12 @@ export function TrajectorySvg({
   }
   if (mcBands) {
     for (const b of mcBands) {
-      rawMax = Math.max(rawMax, b.usP90, b.cnP90);
+      rawMax = Math.max(rawMax, b.usP90, b.cnP90, b.usStructMax, b.cnStructMax);
     }
   }
   const yMax = niceMax(rawMax * 1.06);
 
-  const xOf = (yr: number) => padL + ((yr - 2025) / 15) * plotW;
+  const xOf = (yr: number) => padL + ((yr - startYr) / spanYr) * plotW;
   const yOf = (v: number) => padT + plotH - (Math.max(0, v) / yMax) * plotH;
 
   const linePath = (pts: Array<[number, number]>) =>
@@ -111,26 +136,29 @@ export function TrajectorySvg({
   const endCnVal = last.actors.CN.domains[domain].capacity;
   let endUsY = yOf(endUsVal);
   let endCnY = yOf(endCnVal);
-  if (Math.abs(endUsY - endCnY) < 16) {
+  if (Math.abs(endUsY - endCnY) < 17) {
     const mid = (endUsY + endCnY) / 2;
     if (endUsVal >= endCnVal) {
-      endUsY = mid - 9;
-      endCnY = mid + 9;
+      endUsY = mid - 9.5;
+      endCnY = mid + 9.5;
     } else {
-      endCnY = mid - 9;
-      endUsY = mid + 9;
+      endCnY = mid - 9.5;
+      endUsY = mid + 9.5;
     }
   }
 
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
-  const years = [2025, 2028, 2031, 2034, 2037, 2040];
+  const years = [2027, 2030, 2033, 2036, 2040];
   const cross = run.crossovers[domain];
   const inspSnap =
-    snaps.find((s) => Math.abs(s.year - inspectYear) < 0.01) ?? snaps[40];
+    snaps.find((s) => Math.abs(s.year - inspectYear) < 0.01) ??
+    snaps.find((s) => Math.abs(s.year - 2035) < 0.01) ??
+    snaps[snaps.length - 1];
+  const lastBand = mcBands && mcBands.length > 0 ? mcBands[mcBands.length - 1] : null;
 
   return (
     <svg
-      aria-label={`${PARAMS.domains[domain].name} capacity trajectory 2025 to 2040`}
+      aria-label={`${PARAMS.domains[domain].name} scenario trajectory 2026 Q4 to 2040 Q4`}
       role="img"
       style={{ width: "100%", height: "auto", display: "block" }}
       viewBox={`0 0 ${W} ${H}`}
@@ -151,10 +179,10 @@ export function TrajectorySvg({
             <text
               fill="#59544c"
               fontFamily="var(--font-ibm-plex-mono), monospace"
-              fontSize="10"
+              fontSize="11.5"
               textAnchor="end"
-              x={padL - 8}
-              y={y + 3.5}
+              x={padL - 7}
+              y={y + 4}
             >
               {fmtNum(t)}
             </text>
@@ -167,41 +195,41 @@ export function TrajectorySvg({
         <text
           fill="#59544c"
           fontFamily="var(--font-ibm-plex-mono), monospace"
-          fontSize="10"
+          fontSize="11.5"
           key={yr}
           textAnchor="middle"
           x={xOf(yr)}
-          y={padT + plotH + 20}
+          y={padT + plotH + 22}
         >
           {yr}
         </text>
       ))}
 
-      {/* Post-Feb 2027 BIS rule marker */}
+      {/* Post-Feb 2027 BIS remote-access deadline marker */}
       {run.controls.bisRemoteRuleActive && run.controls.computeLayer === "company_used" && (
         <g>
           <line
             stroke="#8c6239"
             strokeDasharray="2 3"
-            strokeWidth={0.9}
-            x1={xOf(2027.25)}
-            x2={xOf(2027.25)}
+            strokeWidth={1}
+            x1={xOf(2027.0)}
+            x2={xOf(2027.0)}
             y1={padT}
             y2={padT + plotH}
           />
           <text
             fill="#734c0d"
             fontFamily="var(--font-ibm-plex-mono), monospace"
-            fontSize="8.5"
-            x={xOf(2027.25) + 4}
-            y={padT + 10}
+            fontSize="10"
+            x={xOf(2027.0) + 4}
+            y={padT + 11}
           >
-            BIS rule
+            BIS 2027 Q1
           </text>
         </g>
       )}
 
-      {/* Monte Carlo P10–P90 and P25–P75 fans */}
+      {/* Seeded Monte Carlo P10-P90 and P25-P75 fans */}
       {mcBands && (
         <g>
           <path
@@ -235,7 +263,61 @@ export function TrajectorySvg({
         </g>
       )}
 
-      {/* Pinned baseline ghost lines */}
+      {/* Structural-choice 4-variant range whiskers at 2040 Q4 */}
+      {lastBand && (
+        <g opacity={0.7}>
+          <line
+            stroke="#1f4e79"
+            strokeWidth={1.6}
+            x1={padL + plotW + 3}
+            x2={padL + plotW + 3}
+            y1={yOf(lastBand.usStructMax)}
+            y2={yOf(lastBand.usStructMin)}
+          />
+          <line
+            stroke="#1f4e79"
+            strokeWidth={1.2}
+            x1={padL + plotW}
+            x2={padL + plotW + 5}
+            y1={yOf(lastBand.usStructMax)}
+            y2={yOf(lastBand.usStructMax)}
+          />
+          <line
+            stroke="#1f4e79"
+            strokeWidth={1.2}
+            x1={padL + plotW}
+            x2={padL + plotW + 5}
+            y1={yOf(lastBand.usStructMin)}
+            y2={yOf(lastBand.usStructMin)}
+          />
+          <line
+            stroke="#a63a24"
+            strokeWidth={1.6}
+            x1={padL + plotW + 6.5}
+            x2={padL + plotW + 6.5}
+            y1={yOf(lastBand.cnStructMax)}
+            y2={yOf(lastBand.cnStructMin)}
+          />
+          <line
+            stroke="#a63a24"
+            strokeWidth={1.2}
+            x1={padL + plotW + 4}
+            x2={padL + plotW + 9}
+            y1={yOf(lastBand.cnStructMax)}
+            y2={yOf(lastBand.cnStructMax)}
+          />
+          <line
+            stroke="#a63a24"
+            strokeWidth={1.2}
+            x1={padL + plotW + 4}
+            x2={padL + plotW + 9}
+            y1={yOf(lastBand.cnStructMin)}
+            y2={yOf(lastBand.cnStructMin)}
+          />
+        </g>
+      )}
+
+      {/* Pinned comparison ghost lines */}
       {pinnedRun && (
         <g opacity={0.5}>
           <path
@@ -248,7 +330,7 @@ export function TrajectorySvg({
             fill="none"
             stroke="#1f4e79"
             strokeDasharray="3 4"
-            strokeWidth={1.3}
+            strokeWidth={1.4}
           />
           <path
             d={linePath(
@@ -260,37 +342,37 @@ export function TrajectorySvg({
             fill="none"
             stroke="#a63a24"
             strokeDasharray="3 4"
-            strokeWidth={1.3}
+            strokeWidth={1.4}
           />
         </g>
       )}
 
-      {/* Cutoff-resilient floors */}
+      {/* Illustrative static dependency haircuts */}
       {showCutoff && (
         <g>
           <path
             d={linePath(
               snaps.map((s) => [
                 xOf(s.year),
-                yOf(s.actors.US.domains[domain].cutoffFloor)
+                yOf(s.actors.US.domains[domain].cutoffHaircut)
               ])
             )}
             fill="none"
             stroke="#1f4e79"
             strokeDasharray="1.5 3"
-            strokeWidth={1.4}
+            strokeWidth={1.5}
           />
           <path
             d={linePath(
               snaps.map((s) => [
                 xOf(s.year),
-                yOf(s.actors.CN.domains[domain].cutoffFloor)
+                yOf(s.actors.CN.domains[domain].cutoffHaircut)
               ])
             )}
             fill="none"
             stroke="#a63a24"
             strokeDasharray="1.5 3"
-            strokeWidth={1.4}
+            strokeWidth={1.5}
           />
         </g>
       )}
@@ -310,15 +392,15 @@ export function TrajectorySvg({
           <text
             fill="#7c1d1d"
             fontFamily="var(--font-ibm-plex-mono), monospace"
-            fontSize="9"
+            fontSize="10.5"
             textAnchor="middle"
-            x={xOf(cross)}
+            x={Math.max(padL + 34, Math.min(padL + plotW - 34, xOf(cross)))}
             y={
               run.controls.bisRemoteRuleActive &&
               run.controls.computeLayer === "company_used" &&
-              Math.abs(cross - 2027.25) < 2.6
-                ? padT + 22
-                : padT + 10
+              Math.abs(cross - 2027.0) < 2.8
+                ? padT + 25
+                : padT + 11
             }
           >
             {formatQuarter(cross)}
@@ -326,7 +408,7 @@ export function TrajectorySvg({
         </g>
       )}
 
-      {/* Inspected year cursor */}
+      {/* Inspected quarter cursor */}
       <line
         stroke="#181715"
         strokeOpacity={0.32}
@@ -337,7 +419,7 @@ export function TrajectorySvg({
         y2={padT + plotH}
       />
 
-      {/* Primary trajectories (solid US, long-dash CN for dual encoding) */}
+      {/* Primary trajectories (solid US, dashed CN) */}
       <path d={linePath(usPts)} fill="none" stroke="#1f4e79" strokeWidth={2.5} />
       <path
         d={linePath(cnPts)}
@@ -352,37 +434,37 @@ export function TrajectorySvg({
         cx={xOf(inspSnap.year)}
         cy={yOf(inspSnap.actors.US.domains[domain].capacity)}
         fill="#1f4e79"
-        r={4}
+        r={4.2}
         stroke="#f9f7f2"
-        strokeWidth={1.4}
+        strokeWidth={1.5}
       />
       <circle
         cx={xOf(inspSnap.year)}
         cy={yOf(inspSnap.actors.CN.domains[domain].capacity)}
         fill="#a63a24"
-        r={4}
+        r={4.2}
         stroke="#f9f7f2"
-        strokeWidth={1.4}
+        strokeWidth={1.5}
       />
 
       {/* Direct right-hand endpoint labels */}
       <text
         fill="#1f4e79"
         fontFamily="var(--font-ibm-plex-mono), monospace"
-        fontSize="10.5"
+        fontSize="12"
         fontWeight="600"
-        x={padL + plotW + 8}
-        y={endUsY + 3.5}
+        x={padL + plotW + 12}
+        y={endUsY + 4}
       >
         US {fmtNum(endUsVal)}
       </text>
       <text
         fill="#a63a24"
         fontFamily="var(--font-ibm-plex-mono), monospace"
-        fontSize="10.5"
+        fontSize="12"
         fontWeight="600"
-        x={padL + plotW + 8}
-        y={endCnY + 3.5}
+        x={padL + plotW + 12}
+        y={endCnY + 4}
       >
         CN {fmtNum(endCnVal)}
       </text>
@@ -391,11 +473,11 @@ export function TrajectorySvg({
       <text
         fill="#59544c"
         fontFamily="var(--font-ibm-plex-mono), monospace"
-        fontSize="9"
+        fontSize="10.5"
         x={padL}
-        y={13}
+        y={14}
       >
-        Index · US 2025 Q1 = 100
+        Scenario index · US 2026 Q4 = 100
       </text>
     </svg>
   );
@@ -410,7 +492,8 @@ export function DeltaYChart({
 }) {
   const snap =
     run.snapshots.find((s) => Math.abs(s.year - inspectYear) < 0.01) ??
-    run.snapshots[40];
+    run.snapshots.find((s) => Math.abs(s.year - 2035) < 0.01) ??
+    run.snapshots[run.snapshots.length - 1];
 
   const rows = DOMAINS.map((dId) => {
     const u = snap.actors.US.domains[dId];
@@ -418,73 +501,120 @@ export function DeltaYChart({
     return {
       dId,
       name: PARAMS.domains[dId].shortName,
-      usBase: u.capacity - u.deltaY,
       usDelta: u.deltaY,
-      cnBase: c.capacity - c.deltaY,
       cnDelta: c.deltaY,
-      usCut: u.cutoffFloor,
-      cnCut: c.cutoffFloor
+      usCut: u.cutoffHaircut,
+      cnCut: c.cutoffHaircut
     };
   });
 
-  const maxDelta = Math.max(
-    40,
-    ...rows.flatMap((r) => [Math.abs(r.usDelta), Math.abs(r.cnDelta)])
-  );
+  const allDeltas = rows.flatMap((r) => [r.usDelta, r.cnDelta]);
+  const minVal = Math.min(0, ...allDeltas);
+  const maxVal = Math.max(25, ...allDeltas);
+  const span = Math.max(1e-6, maxVal - minVal);
+  const zeroPct = ((0 - minVal) / span) * 100;
+  const hasNeg = minVal < -0.05;
+
+  const barGeom = (val: number) => {
+    if (val >= 0) {
+      return { left: zeroPct, width: (val / span) * 100 };
+    }
+    const w = (Math.abs(val) / span) * 100;
+    return { left: Math.max(0, zeroPct - w), width: w };
+  };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
       <p style={{ fontSize: "0.82rem", color: "var(--v2-ink-muted)", margin: 0 }}>
-        <strong>ΔY attributable to post-2025 AI progress</strong> in {formatQuarter(snap.year)} —
-        computed as active scenario minus an identical economy whose AI capability stays frozen at
-        2025 Q1 levels. (Separate from ordinary industrial investment growth.)
+        <strong>ΔY attributable to post-2026 AI progress</strong> in {formatQuarter(snap.year)} —
+        computed as active scenario minus a matched counterfactual whose frontier capability and
+        opening inference productivity stay frozen at 2026 Q4 levels
+        {run.controls.reinvestmentRate > 0
+          ? " (total effect, including induced reinvestment)."
+          : " (direct effect, reinvestment set to 0)."}
       </p>
-      {rows.map((r) => (
-        <div
-          key={r.dId}
-          style={{
-            borderBottom: "1px solid var(--v2-rule)",
-            paddingBottom: "0.7rem"
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.35rem" }}>
-            <strong>{r.name}</strong>
-            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", color: "var(--v2-ink-muted)" }}>
-              Cutoff floor · US {fmtNum(r.usCut)} / CN {fmtNum(r.cnCut)}
-            </span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 82px", gap: "0.45rem", alignItems: "center", marginBottom: "0.25rem" }}>
-            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-us)" }}>US</span>
-            <div style={{ height: "13px", background: "var(--v2-ivory-deep)" }}>
-              <div
-                style={{
-                  width: `${Math.min(100, (Math.max(0, r.usDelta) / maxDelta) * 100)}%`,
-                  height: "100%",
-                  background: "var(--v2-us)"
-                }}
-              />
+      {rows.map((r) => {
+        const uG = barGeom(r.usDelta);
+        const cG = barGeom(r.cnDelta);
+        return (
+          <div
+            key={r.dId}
+            style={{
+              borderBottom: "1px solid var(--v2-rule)",
+              paddingBottom: "0.7rem"
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.35rem", fontSize: "0.82rem", marginBottom: "0.35rem" }}>
+              <strong>{r.name}</strong>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", color: "var(--v2-ink-muted)" }}>
+                Dep. haircut · US {fmtNum(r.usCut)} / CN {fmtNum(r.cnCut)}
+              </span>
             </div>
-            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", textAlign: "right" }}>
-              {r.usDelta >= 0 ? "+" : ""}{fmtNum(r.usDelta)} pts
-            </span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 82px", gap: "0.45rem", alignItems: "center" }}>
-            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-cn)" }}>CN</span>
-            <div style={{ height: "13px", background: "var(--v2-ivory-deep)" }}>
-              <div
-                style={{
-                  width: `${Math.min(100, (Math.max(0, r.cnDelta) / maxDelta) * 100)}%`,
-                  height: "100%",
-                  background: "var(--v2-cn)"
-                }}
-              />
+            <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 88px", gap: "0.45rem", alignItems: "center", marginBottom: "0.25rem" }}>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-us)" }}>US</span>
+              <div style={{ position: "relative", height: "13px", background: "var(--v2-ivory-deep)" }}>
+                {hasNeg && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: `${zeroPct}%`,
+                      top: 0,
+                      bottom: 0,
+                      width: "1px",
+                      background: "#181715",
+                      zIndex: 2
+                    }}
+                  />
+                )}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: `${uG.left}%`,
+                    width: `${Math.min(100, uG.width)}%`,
+                    top: 0,
+                    bottom: 0,
+                    background: r.usDelta >= 0 ? "var(--v2-us)" : "repeating-linear-gradient(135deg, #1f4e79 0 3px, #f1ede4 3px 6px)"
+                  }}
+                />
+              </div>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", textAlign: "right" }}>
+                {formatSigned(r.usDelta, 1)} pts
+              </span>
             </div>
-            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", textAlign: "right" }}>
-              {r.cnDelta >= 0 ? "+" : ""}{fmtNum(r.cnDelta)} pts
-            </span>
+            <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 88px", gap: "0.45rem", alignItems: "center" }}>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-cn)" }}>CN</span>
+              <div style={{ position: "relative", height: "13px", background: "var(--v2-ivory-deep)" }}>
+                {hasNeg && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: `${zeroPct}%`,
+                      top: 0,
+                      bottom: 0,
+                      width: "1px",
+                      background: "#181715",
+                      zIndex: 2
+                    }}
+                  />
+                )}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: `${cG.left}%`,
+                    width: `${Math.min(100, cG.width)}%`,
+                    top: 0,
+                    bottom: 0,
+                    background: r.cnDelta >= 0 ? "var(--v2-cn)" : "repeating-linear-gradient(135deg, #a63a24 0 3px, #f1ede4 3px 6px)"
+                  }}
+                />
+              </div>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", textAlign: "right" }}>
+                {formatSigned(r.cnDelta, 1)} pts
+              </span>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -510,13 +640,13 @@ export function TornadoChart({
   const pct = (v: number) => ((v - padMin) / totalSpan) * 100;
   const basePct = pct(base);
 
-  const fmt = (v: number) => (isRatio ? `${v.toFixed(2)}×` : `${v >= 0 ? "+" : ""}${v.toFixed(1)}`);
+  const fmt = (v: number) => (isRatio ? `${v.toFixed(2)}×` : formatSigned(v, 1));
 
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.85rem", fontSize: "0.8rem", color: "var(--v2-ink-muted)" }}>
         <span>
-          One-at-a-time <strong>P10 → P90</strong> sweep on <strong>{metricLabel}</strong> (baseline{" "}
+          One-at-a-time <strong>P10 → P90</strong> sweep on <strong>{metricLabel}</strong> (active run{" "}
           <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", color: "var(--v2-ink)" }}>{fmt(base)}</span>).
         </span>
         <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem" }}>
@@ -606,7 +736,8 @@ export function DeliveryBreakdownChart({
 }) {
   const snap =
     run.snapshots.find((s) => Math.abs(s.year - inspectYear) < 0.01) ??
-    run.snapshots[40];
+    run.snapshots.find((s) => Math.abs(s.year - 2035) < 0.01) ??
+    run.snapshots[run.snapshots.length - 1];
   const d = snap.actors[actor].domains[domain];
   const maxStage = Math.max(...d.stages.map((s) => Math.max(s.baselineYears, s.years)), 0.5);
   const baseTotal = d.stages.reduce((a, s) => a + s.baselineYears, 0);
@@ -615,8 +746,9 @@ export function DeliveryBreakdownChart({
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.9rem", fontSize: "0.82rem" }}>
         <span style={{ color: "var(--v2-ink-muted)" }}>
-          Six-term additive delivery path (<em>{actor}</em> · {formatQuarter(snap.year)}). Baseline{" "}
-          <strong>{baseTotal.toFixed(2)} yr</strong> → scenario <strong>{d.totalYears.toFixed(2)} yr</strong>.
+          Six-term additive delivery path (<em>{actor}</em> · {formatQuarter(snap.year)} ·{" "}
+          {run.controls.deliveryMode === "cohort_queue" ? "cohort queue" : "continuous flow"}).
+          Baseline <strong>{baseTotal.toFixed(2)} yr</strong> → scenario <strong>{d.totalYears.toFixed(2)} yr</strong>.
         </span>
         <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.69rem", color: "var(--v2-ink-muted)" }}>
           <span style={{ color: "#181715" }}>■ Floor</span> ·{" "}
@@ -640,7 +772,7 @@ export function DeliveryBreakdownChart({
                 borderBottom: "1px solid var(--v2-rule)"
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", fontSize: "0.8rem", marginBottom: "0.25rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.35rem 0.5rem", fontSize: "0.8rem", marginBottom: "0.25rem" }}>
                 <span>
                   <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", color: "var(--v2-ink-muted)", marginRight: "0.4rem" }}>
                     0{idx + 1}
@@ -649,6 +781,11 @@ export function DeliveryBreakdownChart({
                   {isLongest && (
                     <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.66rem", color: "var(--v2-crimson)", marginLeft: "0.5rem", textTransform: "uppercase" }}>
                       Longest serial stage
+                    </span>
+                  )}
+                  {s.clockLocked && (
+                    <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.64rem", color: "#181715", border: "1px solid #181715", padding: "0.05rem 0.3rem", marginLeft: "0.45rem", textTransform: "uppercase" }}>
+                      Clock-locked
                     </span>
                   )}
                 </span>
@@ -675,54 +812,58 @@ export function DeliveryBreakdownChart({
         })}
       </div>
       <p style={{ fontSize: "0.74rem", color: "var(--v2-ink-muted)", margin: "0.75rem 0 0" }}>
-        Note: &ldquo;Longest serial stage&rdquo; differs from the highest marginal shadow price. Use the{" "}
-        <strong>Shadow price</strong> tab to inspect which +10% resource perturbation moves total stock most.
+        Clock-locked stages (such as neutron irradiation exposure and human clinical follow-up) do
+        not shorten under global floor relaxation. Use the <strong>Input sensitivity</strong> tab
+        to compare isolated +10% resource perturbations.
       </p>
     </div>
   );
 }
 
-export function ShadowPriceChart({
+export function InputSensitivityChart({
   items,
   actor,
   domain,
   inspectYear
 }: {
-  items: ShadowPriceItem[];
+  items: InputSensitivityItem[];
   actor: Actor;
   domain: DomainId;
   inspectYear: number;
 }) {
-  const maxPct = Math.max(1, ...items.map((x) => Math.abs(x.pctGainFrom10Pct)));
+  const maxPct = Math.max(0.5, ...items.map((x) => Math.abs(x.pctGainFrom10Pct)));
   return (
     <div>
       <p style={{ fontSize: "0.82rem", color: "var(--v2-ink-muted)", margin: "0 0 0.9rem" }}>
-        Finite-difference marginal elasticity for <strong>{actor} · {PARAMS.domains[domain].shortName}</strong> in{" "}
-        {formatQuarter(inspectYear)}: output change from raising each single input by <strong>+10%</strong>.
-        Highest bar identifies the binding leverage point (and likely rent-capture layer).
+        Isolated +10% single-input output sensitivity for{" "}
+        <strong>{actor} · {PARAMS.domains[domain].shortName}</strong> in{" "}
+        {formatQuarter(inspectYear)}: each row raises one independent input by <strong>+10%</strong>{" "}
+        while holding all others fixed (chips and firm power are perturbed separately). Because input
+        dollar costs are not modeled, this measures unpriced output sensitivity rather than economic
+        ROI or rent capture.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
         {items.map((item) => (
           <div key={item.lever} style={{ borderBottom: "1px solid var(--v2-rule)", paddingBottom: "0.5rem" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.25rem", gap: "0.5rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", fontSize: "0.82rem", marginBottom: "0.25rem", gap: "0.35rem 0.5rem" }}>
               <span>
                 <strong>{item.lever}</strong>
-                {item.isBinding && (
+                {item.isHighest && (
                   <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.66rem", color: "var(--v2-crimson)", marginLeft: "0.5rem", textTransform: "uppercase" }}>
-                    Highest return
+                    Highest output sensitivity
                   </span>
                 )}
               </span>
-              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.78rem", color: item.isBinding ? "var(--v2-crimson)" : "var(--v2-ink)" }}>
-                +{item.pctGainFrom10Pct.toFixed(2)}% ({item.deltaUnits >= 0 ? "+" : ""}{item.deltaUnits.toFixed(1)} pts)
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.78rem", color: item.isHighest ? "var(--v2-crimson)" : "var(--v2-ink)" }}>
+                {formatSigned(item.pctGainFrom10Pct, 2)}% ({formatSigned(item.deltaUnits, 1)} pts)
               </span>
             </div>
             <div style={{ height: "14px", background: "var(--v2-ivory-deep)" }}>
               <div
                 style={{
-                  width: `${Math.max(0.8, (Math.max(0, item.pctGainFrom10Pct) / maxPct) * 100)}%`,
+                  width: `${item.pctGainFrom10Pct <= 1e-4 ? 0 : Math.max(1.2, (Math.abs(item.pctGainFrom10Pct) / maxPct) * 100)}%`,
                   height: "100%",
-                  background: item.isBinding ? "var(--v2-crimson)" : "#413e38"
+                  background: item.isHighest ? "var(--v2-crimson)" : "#413e38"
                 }}
               />
             </div>
@@ -733,59 +874,66 @@ export function ShadowPriceChart({
   );
 }
 
-export function MacroBenchmarkStrip({
-  usTfpPp,
-  cnTfpPp,
-  usNetCapexPp
+export function MacroBenchmarkTable({
+  usVelocityLiftPct,
+  cnVelocityLiftPct,
+  inspectYearLabel
 }: {
-  usTfpPp: number;
-  cnTfpPp: number;
-  usNetCapexPp: number;
+  usVelocityLiftPct: number;
+  cnVelocityLiftPct: number;
+  inspectYearLabel: string;
 }) {
-  const maxVal = Math.max(1.5, usTfpPp, cnTfpPp, usNetCapexPp);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-      {MACRO_BENCHMARKS.map((m) => (
-        <div className="acm2-macro-row" key={m.label}>
-          <span style={{ minWidth: 0 }}>
-            <SourceLink label={m.label} sourceId={m.sourceId} />
-          </span>
-          <div className="acm2-macro-bar" style={{ height: "11px", background: "var(--v2-ivory-deep)" }}>
-            <div
-              style={{
-                width: `${(m.annualPp / maxVal) * 100}%`,
-                height: "100%",
-                background:
-                  m.label.includes("Fed")
-                    ? "repeating-linear-gradient(135deg, #734c0d 0 3px, #f1ede4 3px 6px)"
-                    : m.country === "CN"
-                      ? "var(--v2-cn)"
-                      : "#59544c"
-              }}
-            />
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
+      {MACRO_BENCHMARK_GROUPS.map((grp) => (
+        <div key={grp.group} style={{ borderTop: "1px solid var(--v2-rule-strong)", paddingTop: "0.55rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.25rem 0.75rem", marginBottom: "0.3rem" }}>
+            <strong style={{ fontSize: "0.78rem", color: "var(--v2-ink)" }}>{grp.group}</strong>
+            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.66rem", color: "var(--v2-ink-muted)" }}>
+              {grp.unitNote}
+            </span>
           </div>
-          <span className="acm2-macro-val">
-            +{m.annualPp.toFixed(2)} pp/yr · {m.label.includes("Fed") ? "Net I" : m.country}
-          </span>
+          {grp.rows.map((row) => (
+            <div
+              key={row.label}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "baseline",
+                flexWrap: "wrap",
+                gap: "0.25rem 0.75rem",
+                padding: "0.32rem 0",
+                borderTop: "1px solid var(--v2-rule)",
+                fontSize: "0.8rem"
+              }}
+            >
+              <span>
+                <SourceLink label={row.label} sourceId={row.sourceId} />{" "}
+                <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.68rem", color: "var(--v2-ink-muted)" }}>
+                  ({row.country} · {row.horizon})
+                </span>
+              </span>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", fontWeight: 500, color: "var(--v2-ink)" }}>
+                {row.reportedValue}
+              </span>
+            </div>
+          ))}
         </div>
       ))}
-      <div className="acm2-macro-row acm2-macro-row-active">
-        <strong style={{ color: "var(--v2-us)", minWidth: 0 }}>Active ACM run · US TFP</strong>
-        <div className="acm2-macro-bar" style={{ height: "13px", background: "var(--v2-ivory-deep)" }}>
-          <div style={{ width: `${Math.min(100, (usTfpPp / maxVal) * 100)}%`, height: "100%", background: "var(--v2-us)" }} />
+
+      {/* Active ACM run kept strictly separate from published national accounts */}
+      <div style={{ background: "var(--v2-ivory)", border: "1px solid var(--v2-rule-strong)", padding: "0.65rem 0.8rem" }}>
+        <div style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.68rem", color: "var(--v2-crimson)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.25rem" }}>
+          Active ACM scenario readout ({inspectYearLabel}) · NOT national-accounts TFP
         </div>
-        <strong className="acm2-macro-val" style={{ fontSize: "0.76rem", color: "var(--v2-us)" }}>
-          +{usTfpPp.toFixed(2)} pp/yr
-        </strong>
-      </div>
-      <div className="acm2-macro-row acm2-macro-row-active">
-        <strong style={{ color: "var(--v2-cn)", minWidth: 0 }}>Active ACM run · CN TFP</strong>
-        <div className="acm2-macro-bar" style={{ height: "13px", background: "var(--v2-ivory-deep)" }}>
-          <div style={{ width: `${Math.min(100, (cnTfpPp / maxVal) * 100)}%`, height: "100%", background: "var(--v2-cn)" }} />
+        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.35rem 1rem", fontSize: "0.82rem" }}>
+          <span>Domain-weighted AI velocity lift vs. matched frozen-2026 counterfactual</span>
+          <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontWeight: 600 }}>
+            <span style={{ color: "var(--v2-us)" }}>US {formatSigned(usVelocityLiftPct, 1)}%</span>
+            {" · "}
+            <span style={{ color: "var(--v2-cn)" }}>CN {formatSigned(cnVelocityLiftPct, 1)}%</span>
+          </span>
         </div>
-        <strong className="acm2-macro-val" style={{ fontSize: "0.76rem", color: "var(--v2-cn)" }}>
-          +{cnTfpPp.toFixed(2)} pp/yr
-        </strong>
       </div>
     </div>
   );

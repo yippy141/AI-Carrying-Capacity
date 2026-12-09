@@ -1,0 +1,358 @@
+{
+  "status": "Research extract for review. AI-assisted, human domain review pending.",
+  "evidence_cutoff": "2026-12-08",
+  "verified_on": "2026-12-09",
+  "purpose": "Use as scoped examples for model design and historical tests. No values have been adopted as national scenario parameters.",
+  "interpretation": "Each observation inherits source, geography, period and scope from its source block. The confidence_interval_95 field, when supplied, is the publication's interval. A null value with evidence_class missing denotes an unresolved measurement.",
+  "sources": [
+    {
+      "id": "pipeline",
+      "source_label": "AI-enabled clinical assets",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42874241/",
+      "geography": "Global",
+      "period": "Interventional clinical entry through 2026-03-01",
+      "scope": "Haque et al. used a broad AI-enabled definition. Follow-up varies by asset. The phase counts are a snapshot.",
+      "observations": [
+        {
+          "id": "clinical_assets",
+          "evidence_class": "observed",
+          "value": 129,
+          "unit": "distinct assets",
+          "denominator": "Assets identified across 69 companies"
+        },
+        {
+          "id": "oncology_assets",
+          "evidence_class": "observed",
+          "value": 74,
+          "unit": "distinct assets",
+          "denominator": "129 identified clinical assets"
+        },
+        {
+          "id": "phase_3_reached",
+          "evidence_class": "observed",
+          "value": 5,
+          "unit": "distinct assets",
+          "denominator": "129 identified clinical assets, entered or completed Phase III"
+        }
+      ]
+    },
+    {
+      "id": "exs",
+      "source_label": "EXS21546 in advanced solid tumours, NCT05920408",
+      "url": "https://clinicaltrials.gov/study/NCT05920408",
+      "geography": "Trial registry",
+      "period": "2023-04-11 to 2023-10-23, record posted 2023-11-08",
+      "scope": "The sponsor reported that emerging data raised concerns about the therapeutic index. The specific reason is a sponsor assessment.",
+      "observations": [
+        {
+          "id": "trial_status",
+          "evidence_class": "observed",
+          "value": "TERMINATED",
+          "unit": "registry status",
+          "denominator": "One registered Phase Ib/IIa oncology trial"
+        },
+        {
+          "id": "actual_enrollment",
+          "evidence_class": "observed",
+          "value": 6,
+          "unit": "participants",
+          "denominator": "One terminated trial, final registry enrollment"
+        }
+      ]
+    },
+    {
+      "id": "rentosertib",
+      "source_label": "Randomized Phase 2a trial of rentosertib",
+      "url": "https://doi.org/10.1038/s41591-025-03743-2",
+      "geography": "China",
+      "period": "12-week study conducted 2023–2024",
+      "scope": "Idiopathic pulmonary fibrosis. Safety was the primary endpoint. The FVC value is a secondary within-arm change from baseline.",
+      "observations": [
+        {
+          "id": "phase2_randomized",
+          "evidence_class": "observed",
+          "value": 71,
+          "unit": "patients",
+          "denominator": "Four randomized arms"
+        },
+        {
+          "id": "phase2_discontinued",
+          "evidence_class": "observed",
+          "value": 16,
+          "unit": "patients",
+          "denominator": "71 randomized patients, treatment discontinuation before study end"
+        },
+        {
+          "id": "high_dose_fvc_change",
+          "evidence_class": "observed",
+          "value": 98.4,
+          "unit": "mL",
+          "denominator": "60 mg once daily arm, 18 randomized, week-12 reported change from baseline",
+          "confidence_interval_95": [
+            10.9,
+            185.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genesis",
+      "source_label": "GENESIS-IPF-3, NCT07687459",
+      "url": "https://clinicaltrials.gov/study/NCT07687459",
+      "geography": "China",
+      "period": "Registry record updated 2026-10-13",
+      "scope": "The registry distinguishes protocol targets, estimated dates and actual dates. Recheck the record history at resolution.",
+      "observations": [
+        {
+          "id": "phase3_actual_start",
+          "evidence_class": "observed",
+          "value": "2026-09-09",
+          "unit": "registry actual start date",
+          "denominator": "One Phase III IPF trial"
+        },
+        {
+          "id": "phase3_planned_primary_completion",
+          "evidence_class": "official_claim",
+          "value": "2029-10-30",
+          "unit": "sponsor-estimated date",
+          "denominator": "One Phase III IPF trial"
+        },
+        {
+          "id": "phase3_actual_primary_completion",
+          "evidence_class": "missing",
+          "value": null,
+          "unit": "registry actual primary completion date",
+          "denominator": "One recruiting Phase III IPF trial at cutoff"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "source_label": "US and Chinese novel oncology approvals",
+      "url": "https://doi.org/10.1093/haschl/qxag183",
+      "geography": "United States and China",
+      "period": "2020–2025",
+      "scope": "Counts use the study's novel oncology drug definition. A domestic approval series includes imported drugs and cannot identify manufacturing origin, therapeutic value or treatment reach.",
+      "observations": [
+        {
+          "id": "fda_novel_oncology",
+          "evidence_class": "observed",
+          "value": 87,
+          "unit": "drug approvals",
+          "denominator": "FDA novel oncology drugs included in the six-year study"
+        },
+        {
+          "id": "nmpa_novel_oncology",
+          "evidence_class": "observed",
+          "value": 94,
+          "unit": "drug approvals",
+          "denominator": "NMPA novel oncology drugs included in the six-year study"
+        }
+      ]
+    },
+    {
+      "id": "aa",
+      "source_label": "Clinical benefit after accelerated oncology approval",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2817337",
+      "geography": "United States",
+      "period": "2013–2017 approvals, follow-up exceeding five years in the 2024 study",
+      "scope": "The study evaluated overall survival and quality of life in confirmatory trials. Unavailable results have a separate disposition.",
+      "observations": [
+        {
+          "id": "demonstrated_os_or_qol",
+          "evidence_class": "observed",
+          "value": 20,
+          "unit": "indications",
+          "denominator": "46 FDA accelerated approval indications with more than five years of follow-up"
+        },
+        {
+          "id": "unavailable_confirmatory_results",
+          "evidence_class": "observed",
+          "value": 7,
+          "unit": "indications",
+          "denominator": "Same 46 indications"
+        }
+      ]
+    },
+    {
+      "id": "idecel",
+      "source_label": "FDA clinical review of ABECMA, KarMMa-3",
+      "url": "https://www.fda.gov/media/177864/download",
+      "geography": "Multinational trial reviewed in the United States",
+      "period": "Nine months after randomization, FDA review of 2024-04-04",
+      "scope": "Page 151. A person may die waiting for intended therapy. The individual reasons preclude attributing all such deaths to manufacturing.",
+      "observations": [
+        {
+          "id": "preinfusion_deaths",
+          "evidence_class": "observed",
+          "value": 20,
+          "unit": "patients",
+          "denominator": "254 assigned to ide-cel in the randomized trial, deaths before intended infusion within nine months"
+        },
+        {
+          "id": "pretreatment_deaths_control",
+          "evidence_class": "observed",
+          "value": 0,
+          "unit": "patients",
+          "denominator": "132 assigned to a standard regimen, deaths before intended treatment within nine months"
+        }
+      ]
+    },
+    {
+      "id": "hospital",
+      "source_label": "Availability of negotiated innovative anticancer medicines",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38670605/",
+      "geography": "China",
+      "period": "2022 measurement in a 2020–2022 study",
+      "scope": "Median across 33 medicines of hospital availability within each tier. The study sampled 895 public general hospitals. Patient uptake requires a separate denominator.",
+      "observations": [
+        {
+          "id": "tertiary_availability",
+          "evidence_class": "observed",
+          "value": 37.61,
+          "unit": "percent of hospitals, median across medicines",
+          "denominator": "596 sampled tertiary hospitals in the study"
+        },
+        {
+          "id": "secondary_availability",
+          "evidence_class": "observed",
+          "value": 16.48,
+          "unit": "percent of hospitals, median across medicines",
+          "denominator": "299 sampled secondary hospitals in the study"
+        }
+      ]
+    },
+    {
+      "id": "global_cost",
+      "source_label": "ESMO global survey of availability and out-of-pocket costs",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39818519/",
+      "geography": "Multinational",
+      "period": "2023 survey, published 2025",
+      "scope": "Respondents reported medicine access. Country income groups describe economies. No household income gradient can be inferred from this percentage.",
+      "observations": [
+        {
+          "id": "survey_geographies",
+          "evidence_class": "observed",
+          "value": 126,
+          "unit": "countries",
+          "denominator": "Countries represented in the ESMO global survey"
+        },
+        {
+          "id": "full_cost_essential_chemo",
+          "evidence_class": "observed",
+          "value": 40,
+          "unit": "percent, medicine availability at full patient cost",
+          "denominator": "Traditional essential chemotherapy agents covered by the survey in low- and lower-middle-income countries"
+        }
+      ]
+    },
+    {
+      "id": "mumbai",
+      "source_label": "Financial risk during breast cancer treatment in Mumbai",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11096681/",
+      "geography": "India, Tata Memorial Centre",
+      "period": "June 2019–March 2022 cohort",
+      "scope": "One tertiary-centre cohort. Quintiles use monthly per-capita consumption expenditure. Results on household payment shares appear in the Results text. Patients reaching this centre and patients who never reach care have different denominators.",
+      "observations": [
+        {
+          "id": "discontinued_treatment",
+          "evidence_class": "observed",
+          "value": 45,
+          "unit": "patients",
+          "denominator": "500 breast cancer patients included, financial or other reasons for stopping"
+        },
+        {
+          "id": "poorest_oop_share",
+          "evidence_class": "observed",
+          "value": 61.1,
+          "unit": "percent of total treatment cost paid out of pocket",
+          "denominator": "Study's poorest quintile, cost relative to total treatment cost"
+        },
+        {
+          "id": "richest_oop_share",
+          "evidence_class": "observed",
+          "value": 78.4,
+          "unit": "percent of total treatment cost paid out of pocket",
+          "denominator": "Study's richest quintile, cost relative to total treatment cost"
+        }
+      ]
+    },
+    {
+      "id": "mumbai_hardship",
+      "source_label": "Catastrophic expenditure in patients completing breast cancer treatment",
+      "url": "https://doi.org/10.1186/s12939-024-02215-2",
+      "geography": "India, Tata Memorial Centre",
+      "period": "June 2019–March 2022 cohort, published 2024",
+      "scope": "Overlaps the Mumbai treatment-cost cohort. Mohanty et al. used household capacity to pay. Section Methods restricts this estimate to patients who completed treatment.",
+      "observations": [
+        {
+          "id": "catastrophic_expenditure",
+          "evidence_class": "estimated",
+          "value": 84.2,
+          "unit": "percent of households",
+          "denominator": "Patients completing treatment at the study centre, household capacity-to-pay definition",
+          "confidence_interval_95": [
+            80.8,
+            87.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masai",
+      "source_label": "MASAI randomized trial of AI-supported mammography",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41620232/",
+      "geography": "Sweden",
+      "period": "Randomization 2021-04-12 to 2022-12-07, interval cancer analysis published 2026",
+      "scope": "Clinical service comparator. The randomized trial met its noninferiority criterion for interval cancers. Separate mortality evidence would be needed for a survival estimate.",
+      "observations": [
+        {
+          "id": "masai_ai",
+          "evidence_class": "observed",
+          "value": 1.55,
+          "unit": "interval cancers per 1,000 participants",
+          "denominator": "AI-supported mammography arm, interval between screens or within two years of last scheduled screen",
+          "confidence_interval_95": [
+            1.23,
+            1.92
+          ]
+        },
+        {
+          "id": "masai_control",
+          "evidence_class": "observed",
+          "value": 1.76,
+          "unit": "interval cancers per 1,000 participants",
+          "denominator": "Standard double-reading arm, same endpoint and observation window",
+          "confidence_interval_95": [
+            1.42,
+            2.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india_program",
+      "source_label": "Talicabtagene autoleucel trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40090352/",
+      "geography": "India",
+      "period": "Phase I enrollment 2021–2022 and Phase II enrollment 2022–2023, published 2025",
+      "scope": "Single-arm development programme at tertiary centres in India. Origin of clinical innovation and distribution of access can be recorded independently.",
+      "observations": [
+        {
+          "id": "phase_1_enrollment",
+          "evidence_class": "observed",
+          "value": 14,
+          "unit": "patients",
+          "denominator": "Phase I, relapsed or refractory B-cell lymphoma"
+        },
+        {
+          "id": "phase_2_enrollment",
+          "evidence_class": "observed",
+          "value": 50,
+          "unit": "patients",
+          "denominator": "Phase II basket, relapsed or refractory B-cell acute lymphoblastic leukaemia or lymphoma"
+        }
+      ]
+    }
+  ]
+}

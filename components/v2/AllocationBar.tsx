@@ -7,6 +7,7 @@ export function AllocationBar({
   actorColor,
   allocation,
   totalUsableB300e,
+  periodLabel = "2027 Q1",
   onChangeRd,
   onChangeScience,
   onChangeIndustrial,
@@ -19,6 +20,7 @@ export function AllocationBar({
   actorColor: string;
   allocation: Allocation;
   totalUsableB300e: number;
+  periodLabel?: string;
   onChangeRd: (next: number) => void;
   onChangeScience?: (next: number) => void;
   onChangeIndustrial?: (next: number) => void;
@@ -33,7 +35,7 @@ export function AllocationBar({
   return (
     <div style={{ marginBottom: compact ? "0.85rem" : "1.25rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.75rem", marginBottom: "0.35rem", flexWrap: "wrap" }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: "0.55rem" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: "0.55rem", flexWrap: "wrap" }}>
           <span
             style={{
               display: "inline-block",
@@ -44,7 +46,7 @@ export function AllocationBar({
           />
           <strong style={{ fontSize: "0.88rem", fontWeight: 600 }}>{actorLabel}</strong>
           <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.74rem", color: "var(--v2-ink-muted)" }}>
-            {totalUsableB300e.toFixed(1)}M usable B300e (2025 start)
+            {totalUsableB300e.toFixed(2)}M usable B300e ({periodLabel})
           </span>
         </div>
         {onToggleVcad && (
@@ -55,18 +57,18 @@ export function AllocationBar({
             style={{ padding: "0.24rem 0.6rem", fontSize: "0.7rem" }}
             type="button"
           >
-            {vcadCapActive ? "VCAD 20% R&D Cap: ON" : "Apply VCAD 20% R&D Cap"}
+            {vcadCapActive ? "VCAD 20% R&D Cap (2027 Q1+): ON" : "Apply VCAD 20% R&D Cap (2027 Q1+)"}
           </button>
         )}
       </div>
 
-      {/* Stacked proportional compute-disclosure rectangle (inspired by print allocation schematics) */}
+      {/* Stacked proportional compute allocation bar (strictly conserved to 100% across domains, R&D, safety) */}
       <div
-        aria-label={`${actorLabel} compute allocation summing to 100%`}
+        aria-label={`${actorLabel} compute allocation summing strictly to 100%`}
         style={{
           display: "flex",
           width: "100%",
-          height: compact ? "58px" : "88px",
+          height: compact ? "58px" : "84px",
           border: "1px solid var(--v2-rule-strong)",
           overflow: "hidden"
         }}
@@ -116,9 +118,9 @@ export function AllocationBar({
       {/* Primary bottom rail directly mutating Capabilities R&D share */}
       <div style={{ marginTop: "0.35rem" }}>
         <div className="acm2-slider-note">
-          <span>← More downstream use &amp; safety</span>
+          <span>← More downstream serving &amp; safety</span>
           <span style={{ color: "var(--v2-crimson)", fontWeight: 500 }}>
-            Capabilities R&amp;D: {rdPct}% {vcadCapActive ? "(capped at 20%)" : ""}
+            Capabilities R&amp;D: {rdPct}% {vcadCapActive ? "(capped at 20% from 2027 Q1)" : ""}
           </span>
           <span>Faster frontier R&amp;D →</span>
         </div>
@@ -126,8 +128,8 @@ export function AllocationBar({
           aria-label={`${actorLabel} capabilities R&D share`}
           className="acm2-range acm2-range-crimson"
           disabled={Boolean(vcadCapActive)}
-          max={0.72}
-          min={0.08}
+          max={0.75}
+          min={0.0}
           onChange={(e) => onChangeRd(Number(e.target.value))}
           step={0.01}
           type="range"
@@ -135,18 +137,18 @@ export function AllocationBar({
         />
       </div>
 
-      {/* Optional fine-grained split */}
+      {/* Fine-grained bucket split (available symmetrically for both US and China) */}
       {!compact && onChangeScience && onChangeIndustrial && onChangeCyber && (
         <div className="acm2-grid-3" style={{ gap: "0.85rem", marginTop: "0.35rem" }}>
           <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Science R&amp;D</span>
+              <span>Science / Biomed (50/50)</span>
               <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.science_rd * 100)}%</span>
             </div>
             <input
               className="acm2-range"
-              max={0.4}
-              min={0.04}
+              max={0.45}
+              min={0.02}
               onChange={(e) => onChangeScience(Number(e.target.value))}
               step={0.01}
               type="range"
@@ -155,13 +157,13 @@ export function AllocationBar({
           </label>
           <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Industrial inference</span>
+              <span>Industry / Grid (62/38)</span>
               <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.industrial_inference * 100)}%</span>
             </div>
             <input
               className="acm2-range"
               max={0.65}
-              min={0.08}
+              min={0.05}
               onChange={(e) => onChangeIndustrial(Number(e.target.value))}
               step={0.01}
               type="range"
@@ -170,13 +172,13 @@ export function AllocationBar({
           </label>
           <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Cyber / strategic</span>
+              <span>Software / Cyber (100%)</span>
               <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.strategic_cyber * 100)}%</span>
             </div>
             <input
               className="acm2-range"
-              max={0.35}
-              min={0.03}
+              max={0.4}
+              min={0.02}
               onChange={(e) => onChangeCyber(Number(e.target.value))}
               step={0.01}
               type="range"
@@ -186,11 +188,11 @@ export function AllocationBar({
         </div>
       )}
 
-      {/* Compact inline legend with exact percentages */}
+      {/* Compact inline legend */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem 1rem", marginTop: "0.25rem", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.68rem", color: "var(--v2-ink-muted)" }}>
         {buckets.map((b) => (
           <span key={b.key} style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
-            <i style={{ display: "inline-block", width: "8px", height: "8px", background: b.color, border: b.key === "safety_idle" ? "1px solid var(--v2-ink-muted)" : "none" }} />
+            <i style={{ display: "inline-block", width: "8px", height: "8px", background: b.color, border: b.key === "safety_assurance" ? "1px solid var(--v2-ink-muted)" : "none" }} />
             {b.shortLabel} {Math.round(allocation[b.key as AllocKey] * 100)}%
           </span>
         ))}

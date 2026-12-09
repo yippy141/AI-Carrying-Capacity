@@ -27,6 +27,16 @@
   color: var(--v2-ink);
 }
 
+.acm2-body a:focus-visible,
+.acm2-body button:focus-visible,
+.acm2-body input:focus-visible,
+.acm2-body select:focus-visible,
+.acm2-body summary:focus-visible,
+.acm2-body [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--v2-crimson);
+  outline-offset: 2px;
+}
+
 /* Masthead & Footer */
 .acm2-header {
   position: sticky;

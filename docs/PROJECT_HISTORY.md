@@ -2,7 +2,7 @@
 
 **Author:** Jinhua Yip  
 **Span:** May – December 2026 (22+ merged pull requests, 8 major architectural prototypes, 38 archived research reports)  
-**Purpose:** Record how this project evolved from an initial research question into **ACM v2.0.0** — documenting false starts, scope drift, real mathematical bugs caught in audit, retired branding, and why each design choice was kept or dropped.
+**Purpose:** Record how this project evolved from an initial research question into **ACM v2.1.0** — documenting false starts, scope drift, real mathematical bugs caught in audit, retired branding, and why each design choice was kept or dropped.
 
 Every commit hash below is verifiable in `git log` (preserving branch refs for unmerged prototypes such as `codex/acm-commissioning` and `archive/dec-8-main-snapshot`).
 
@@ -73,16 +73,24 @@ Across six months of drafting, coding, literature review, and informal debate wi
 - **Why not merged as front door:** Measuring accepted cartons inside a single factory fixed local measurement precision but shrunk the product away from national power. Its strongest modeling insight — an explicit **age-bucketed commissioning cohort queue** preventing instant partial commissioning — was salvaged into ACM v2 as the third structural rival (`cohort_queue`).
 
 ### Phase 8 — Restock, Dec 2026 Research & `ACM v2.0.0` Rebuild (8–9 Dec 2026)
-- **Commit:** `435542b` (`feat/acm-v2-flagship`, merged into `main`)
+- **Commits:** `4c27ba6` (`feat/acm-v2-flagship`, privacy-scrubbed merge `3fbac33` on `main`; prior `435542b` / `5fd87f8` rewritten to remove two Nov 17 portfolio files from history)
 - **External benchmarks studied:** `aifuturesmodel.com` (AI Futures Project v2 sensitivity, tornado plots, dated analyst presets, URL state sharing), *Pacing AI via Compute Reallocation* (Larsen & Dean, Nov 2026, `pacing-ai.com`), Center for Technology & Statecraft *US–China Net Assessment in AI Compute* (Dec 4, 2026), OECD.AI Index Technical Paper (2026 — borrowing Annex B missingness transparency while noting why single-region cloud saturation and 38-member scope omit China), Epoch AI chip-arrival data, and METR time-horizon studies.
 - **Three fresh cross-lingual (EN/ZH/JP) Deep Research packs** (8 Dec 2026, `research/deep-research/2026-12/`) plus **22 archived May–Nov 2026 reports** (`research/deep-research/archive/`).
 - **What changed in ACM v2.0.0:**
   - Retired *"Frontier Is Not Fate"* permanently; shipped as **AI Conversion Model (`ACM v2.0.0`)**.
-  - Added the **4-layer compute switcher** (`73×` allied fab → `11×` installed → `8.1×` company use → `5.4×` 4-factor State Command), `Memory BW` (`44× / 5.6×`) and Epoch (`25× / 7.6×`) cross-checks, and the **BIS §744.24 remote-access cutoff** (`17 Feb 2027`).
-  - Added conserved **5-bucket compute allocation** with 1-click **VCAD 20% R&D cap** and dual-use pullback shocks (**Fable 5** 18-day suspension benchmark).
-  - Removed the silent `min(1)` clamp; enforced strict monotonicity (2× and 10× US compute tests), exact actor symmetry, steady-state WIP initialization, and **full-field TypeScript ↔ Python mirror parity (`< 1e-9`) across all 6 presets × 3 structural rivals (18 runs)**.
-  - Scoped micro-cases properly: kept canonical Figure 1 (`AdoptionDepthFigure`) inside `/domains/industrial-defense` and NOAA's `0.3%`-compute weather forecast counter-example inside `/domains/energy-grid`.
-  - Delivered a clean 4-route editorial interface (`Study · Model · Domains · Evidence`) verified at `1440×900` desktop and `390×844` mobile with zero overflow or console errors.
+  - Built the 4-layer compute hierarchy, 5-bucket allocation bars, endogenous R&D + spillover, 3 structural modes, tornado sensitivity, Monte Carlo bands, and 4-route warm-paper editorial interface (`Study · Model · Domains · Evidence`).
+
+### Phase 9 — Independent Red-Team Audits, Privacy Purge & `ACM v2.1.0` Hardening (9 Dec 2026)
+- **Audit trigger:** Immediately after publishing `v2.0.0`, 10 independent external AI audits (1 full code/equation/citation audit, 6 specialist domain reviews, 2 blind web red-team reviews, and 1 security/privacy audit) exposed critical accounting, arithmetic, date-alignment, citation, and privacy flaws that had passed `v2.0`'s initial TS/Python parity tests.
+- **Privacy history purge (`3fbac33`):** Permanently excised two incidental Nov 17 investment notes containing personal portfolio sizing from Git history and `origin/main`.
+- **Key mathematical & empirical fixes shipped in `ACM v2.1.0`:**
+  - **100% compute conservation:** Fixed overlapping domain compute draws (was 159% US / 161% CN) by partitioning shared buckets cleanly across domains.
+  - **Honest `2026 Q4` anchor:** Started forward simulation at `2026 Q4` directly on CTS's end-2026 estimates (instead of growing end-2026 stocks from 2025 Q1) while displaying CTS `2024 → 2025 → 2026` history in Figure 1.
+  - **State-Command reconciliation:** Replaced the mismatched `0.91M` (`5.4×`) China typo with single-source computation (`4.91M` vs `0.45M` = `10.8×`) and eliminated the double utilization/stack haircut; made `allied_mfg` (`73×`) evidence-only.
+  - **Physical power & cohort queue defaults:** Replaced soft `(C/P)^0.16` with strict `min(C, P)` + `14%/yr` FLOPS/W efficiency gain + grid-coupled domestic power; made `cohort_queue` default with orthogonal `deliveryMode × substitutabilityRegime` switches and exact opening WIP drainage; clock-locked nuclear irradiation (`2.40 yr`) and clinical follow-up (`3.20 yr`).
+  - **Counterfactual, CES, macro & citation rigor:** Froze opening inference productivity so null runs yield exact `0.00` ΔY and `0.00%` velocity lift; moved CES to log-space; replaced heuristic TFP/capex lines with grouped external tables; replaced the hidden 5-domain Powell composite with per-domain log-ratio shifts; separated live crossover from censored fixed-level catch-up; fixed Army capacity, Niron Sep 2025, ITER module #1, Rentosertib 18-patient arm, Epoch R&D compute, Fed computer net exports, CTS App. F/G (`15%` BIS / `4.9×` BW), IFR Nov 2026 (`US 323 / CN 193`), and non-pooled grid pipelines; deleted legacy `/api/conversion` Python handler.
+  - **Verification:** Expanded to **13 automated acceptance tests** including whole-object `< 1e-9` TS ↔ Python parity across **28 runs**, plus Playwright + `@axe-core/playwright` verification on desktop (`1440×900`) and mobile (`390×844`).
+  - **Staged specialist reviews retained:** Six AI-assisted specialist review packs are archived and clearly labeled in `reports/README.md` for future empirical follow-up.
 
 ---
 

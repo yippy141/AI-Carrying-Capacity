@@ -1,53 +1,37 @@
 import rawParams from "./parameters.json" with { type: "json" };
 
-export const PARAMS = rawParams;
-export const VERSION = rawParams.version;
+export type Actor = "US" | "CN";
+export type DomainId =
+  | "software_cyber"
+  | "industrial_defense"
+  | "energy_grid"
+  | "science_materials"
+  | "biomed_health";
 
-export const ACTORS = ["US", "CN"] as const;
-export type Actor = (typeof ACTORS)[number];
-
-export const DOMAINS = [
-  "software_cyber",
-  "industrial_defense",
-  "energy_grid",
-  "science_materials",
-  "biomed_health"
-] as const;
-export type DomainId = (typeof DOMAINS)[number];
-
-export const COMPUTE_LAYERS = [
-  "allied_mfg",
-  "installed",
-  "company_used",
-  "state_command"
-] as const;
-export type ComputeLayerId = (typeof COMPUTE_LAYERS)[number];
-
-export const RIVAL_MODELS = [
-  "bottleneck_ces",
-  "broad_automation",
-  "cohort_queue"
-] as const;
-export type RivalModelId = (typeof RIVAL_MODELS)[number];
-
-export const ALLOC_KEYS = [
-  "capabilities_rd",
-  "science_rd",
-  "industrial_inference",
-  "strategic_cyber",
-  "safety_idle"
-] as const;
-export type AllocKey = (typeof ALLOC_KEYS)[number];
+export type ComputeLayerId = "allied_mfg" | "installed" | "company_used" | "state_command";
+export type RunnableLayerId = "installed" | "company_used" | "state_command";
+export type DeliveryMode = "cohort_queue" | "continuous_flow";
+export type SubstitutabilityRegime = "weak_link" | "broad_automation";
+export type TornadoMetric = "ratio" | "us_delta" | "cn_delta";
+export type AllocKey =
+  | "capabilities_rd"
+  | "science_rd"
+  | "industrial_inference"
+  | "strategic_cyber"
+  | "safety_assurance";
 
 export type Allocation = Record<AllocKey, number>;
 
 export type Controls = {
-  computeLayer: ComputeLayerId;
-  rivalModel: RivalModelId;
+  computeLayer: RunnableLayerId;
+  deliveryMode: DeliveryMode;
+  substitutabilityRegime: SubstitutabilityRegime;
+  equalStartingPriors: boolean;
   diffusionLagMonths: number;
   spilloverShare: number;
   rdComputeShareAlpha: number;
   aiRdFeedback: number;
+  verificationShareV: number;
   sigmaScale: number;
   floorRelaxation: number;
   usGridReform: number;
@@ -64,6 +48,7 @@ export type Controls = {
   cnCyberShare: number;
   vcadCapActive: boolean;
   bisRemoteRuleActive: boolean;
+  bisSevereCutoff: boolean;
   bypassEnabled: boolean;
   dualUseShockMode: boolean;
   reinvestmentRate: number;
@@ -71,15 +56,16 @@ export type Controls = {
 
 export type ActorConfig = {
   name: string;
-  short: string;
-  startB300e: number;
+  short: Actor;
+  installedStartB300e: number;
+  remoteCloudStartB300e: number;
+  openingPowerB300e: number;
   chipGrowthRate: number;
-  powerGrowthRate: number;
-  powerStartRatio: number;
   utilizationStart: number;
   utilizationCeiling: number;
   utilizationGainRate: number;
   stackEfficiency: number;
+  mobilizationFactor: number;
   humanRdLabor: number;
   industrialGrowthRate: number;
   supplyDepth: Record<DomainId, number>;
@@ -92,10 +78,8 @@ export type ActorConfig = {
   openingStock: Record<DomainId, number>;
   openingIntegration: Record<DomainId, number>;
   annualInvestment: Record<DomainId, number>;
-  allocation: Allocation;
-  rdCap: number | null;
-  aiCapexGdpShare: number;
-  importShareOfCapex: number;
+  baseAllocation: Allocation;
+  rdCapFrom2027: number | null;
 };
 
 export type StageTiming = {
@@ -105,6 +89,7 @@ export type StageTiming = {
   years: number;
   floor: number;
   savedYears: number;
+  clockLocked: boolean;
 };
 
 export type DomainSnapshot = {
@@ -121,16 +106,22 @@ export type DomainSnapshot = {
   totalYears: number;
   stages: StageTiming[];
   longestStage: string;
-  cutoffFloor: number;
+  cutoffHaircut: number;
   domainComputeB300e: number;
   deltaY: number;
+  logRatioShiftPerYr: number;
 };
 
 export type ActorSnapshot = {
-  chipStockB300e: number;
+  domChipB300e: number;
+  remoteCloudB300e: number;
   powerCapB300e: number;
+  energizedDomB300e: number;
+  idleChipB300e: number;
   energizedB300e: number;
   usableB300e: number;
+  rdB300e: number;
+  safetyB300e: number;
   utilization: number;
   allocation: Allocation;
   ownCapability: number;
@@ -138,10 +129,7 @@ export type ActorSnapshot = {
   bypassState: "off" | "research" | "qualifying" | "qualified";
   bypassDiscoveryYear: number | null;
   bypassQualYear: number | null;
-  grossCapexPp: number;
-  importOffsetPp: number;
-  netCapexPp: number;
-  annualTfpPp: number;
+  aiVelocityGainPct: number;
   domains: Record<DomainId, DomainSnapshot>;
 };
 
@@ -149,8 +137,17 @@ export type Snapshot = {
   step: number;
   year: number;
   actors: Record<Actor, ActorSnapshot>;
-  coerciveRatioUsCn: number;
-  powellShiftRatePerYr: number;
+};
+
+export type CatchUpResult = {
+  leader: Actor | "TIE";
+  quarters: number | null; // null = censored (not reached by endYear)
+};
+
+export type ActorMilestones = {
+  cap4x: number | null;
+  cap12x: number | null;
+  capHitYear: number | null;
 };
 
 export type RunResult = {
@@ -159,8 +156,8 @@ export type RunResult = {
   controls: Controls;
   snapshots: Snapshot[];
   crossovers: Record<DomainId, number | null>;
-  milestones: Record<Actor, { cap4x: number | null; cap12x: number | null }>;
-  leadQuarters2035: Record<DomainId, number>;
+  milestones: Record<Actor, ActorMilestones>;
+  catchUp2035: Record<DomainId, CatchUpResult>;
 };
 
 export type TornadoBar = {
@@ -178,12 +175,12 @@ export type TornadoBar = {
   sourceId: string;
 };
 
-export type ShadowPriceItem = {
+export type InputSensitivityItem = {
   lever: string;
   shortLabel: string;
-  pctGainFrom10Pct: number;
   deltaUnits: number;
-  isBinding: boolean;
+  pctGainFrom10Pct: number;
+  isHighest: boolean;
 };
 
 export type MonteCarloBand = {
@@ -198,14 +195,13 @@ export type MonteCarloBand = {
   cnP50: number;
   cnP75: number;
   cnP90: number;
+  usStructMin: number;
+  usStructMax: number;
+  cnStructMin: number;
+  cnStructMax: number;
 };
 
-export type ViewTab =
-  | "trajectory"
-  | "delta"
-  | "tornado"
-  | "delivery"
-  | "shadow";
+export type ViewTab = "trajectory" | "delta" | "tornado" | "delivery" | "sensitivity";
 
 export type ShareState = {
   presetId: string;
@@ -215,35 +211,93 @@ export type ShareState = {
   inspectYear: number;
   showMc: boolean;
   showCutoff: boolean;
+  tornadoMetric: TornadoMetric;
+  pinnedPresetId: string | null;
   controls: Controls;
 };
 
+export const PARAMS = rawParams;
+export const VERSION = rawParams.version;
+export const ACTORS: Actor[] = ["US", "CN"];
+export const DOMAINS: DomainId[] = [
+  "software_cyber",
+  "industrial_defense",
+  "energy_grid",
+  "science_materials",
+  "biomed_health"
+];
+export const COMPUTE_LAYERS: ComputeLayerId[] = [
+  "allied_mfg",
+  "installed",
+  "company_used",
+  "state_command"
+];
+export const RUNNABLE_LAYERS: RunnableLayerId[] = [
+  "installed",
+  "company_used",
+  "state_command"
+];
+export const DELIVERY_MODES: DeliveryMode[] = ["cohort_queue", "continuous_flow"];
+export const SUBSTITUTABILITY_REGIMES: SubstitutabilityRegime[] = [
+  "weak_link",
+  "broad_automation"
+];
+
 export const PRESETS = rawParams.presets;
-export const BASELINE_CONTROLS: Controls = {
-  ...(rawParams.presets[0].controls as Controls)
-};
+export const BASELINE_CONTROLS: Controls = PRESETS[0].controls as Controls;
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v));
 }
 
-/** Normalize 4 non-safety buckets + derived safety_idle strictly to sum to 1.0. */
+/** Single-source calculation of illustrative Layer 04 state-command effective B300e. */
+export function computeStateCommandMetrics(): {
+  usEffectiveB300e: number;
+  cnEffectiveB300e: number;
+  ratio: number;
+} {
+  const us = rawParams.stateCommandFactors.US;
+  const cn = rawParams.stateCommandFactors.CN;
+  const usEff =
+    us.installedB300e *
+    us.workloadStackFactor *
+    us.utilizationReady *
+    us.legalReach *
+    us.contractualRetask30d;
+  const cnEff =
+    cn.installedB300e *
+    cn.workloadStackFactor *
+    cn.utilizationReady *
+    cn.legalReach *
+    cn.contractualRetask30d;
+  return {
+    usEffectiveB300e: usEff,
+    cnEffectiveB300e: cnEff,
+    ratio: usEff / Math.max(1e-12, cnEff)
+  };
+}
+
+/**
+ * Conserved 5-bucket allocation normalizer (identical in TS and Python).
+ * Supports exact 0% R&D and strict VCAD R&D cap with deterministic redistribution.
+ */
 export function normalizeAllocation(
   rd: number,
   science: number,
   industrial: number,
   cyber: number,
-  rdCap: number | null = null
+  rdCap: number | null = null,
+  minSafety = 0.02
 ): Allocation {
-  let cRd = Math.max(0.02, rd);
-  let cSci = Math.max(0.02, science);
-  let cInd = Math.max(0.02, industrial);
-  let cCyb = Math.max(0.02, cyber);
+  let cRd = clamp(Number.isFinite(rd) ? rd : 0, 0, 1);
+  let cSci = clamp(Number.isFinite(science) ? science : 0, 0, 1);
+  let cInd = clamp(Number.isFinite(industrial) ? industrial : 0, 0, 1);
+  let cCyb = clamp(Number.isFinite(cyber) ? cyber : 0, 0, 1);
+  const safeMin = clamp(minSafety, 0, 0.5);
 
-  const minSafety = 0.04;
   const activeSum = cRd + cSci + cInd + cCyb;
-  if (activeSum > 1 - minSafety) {
-    const scale = (1 - minSafety) / activeSum;
+  if (activeSum > 1 - safeMin) {
+    const scale = (1 - safeMin) / activeSum;
     cRd *= scale;
     cSci *= scale;
     cInd *= scale;
@@ -256,7 +310,7 @@ export function normalizeAllocation(
     const displaced = cRd - rdCap;
     cRd = rdCap;
     cInd += displaced * 0.45;
-    cSci += displaced * 0.3;
+    cSci += displaced * 0.30;
     cSafe += displaced * 0.25;
   }
 
@@ -266,151 +320,242 @@ export function normalizeAllocation(
     science_rd: cSci / total,
     industrial_inference: cInd / total,
     strategic_cyber: cCyb / total,
-    safety_idle: cSafe / total
+    safety_assurance: cSafe / total
   };
 }
 
-/** Smooth CES aggregator without singularity near sigma = 1. */
+/**
+ * Scale-normalized CES aggregator strictly preserving min(c,p) <= CES <= max(c,p),
+ * linear homogeneity, and smooth continuity across sigma in [0, Infinity].
+ */
 export function cesVelocity(
   cognitive: number,
   physical: number,
   alpha: number,
   sigma: number
 ): number {
-  const c = Math.max(1e-6, cognitive);
-  const p = Math.max(1e-6, physical);
-  if (Math.abs(sigma - 1) < 0.02) {
-    return Math.pow(c, alpha) * Math.pow(p, 1 - alpha);
+  const c = Math.max(1e-12, cognitive);
+  const p = Math.max(1e-12, physical);
+  const a = clamp(alpha, 0, 1);
+
+  if (!Number.isFinite(sigma)) {
+    return sigma > 0 ? a * c + (1 - a) * p : Math.min(c, p);
   }
+  if (sigma <= 1e-6) {
+    return Math.min(c, p);
+  }
+  if (sigma >= 1e6) {
+    return a * c + (1 - a) * p;
+  }
+  if (Math.abs(sigma - 1) < 1e-5) {
+    return Math.exp(a * Math.log(c) + (1 - a) * Math.log(p));
+  }
+
   const rho = (sigma - 1) / sigma;
-  const inner = alpha * Math.pow(c, rho) + (1 - alpha) * Math.pow(p, rho);
-  return Math.pow(Math.max(1e-12, inner), 1 / rho);
+  // Scale by max for rho > 0 (or min for rho < 0) to prevent overflow/underflow completely
+  const m = rho > 0 ? Math.max(c, p) : Math.min(c, p);
+  const rc = c / m;
+  const rp = p / m;
+  const termC = rc === 1 ? a : a * Math.exp(rho * Math.log(rc));
+  const termP = rp === 1 ? 1 - a : (1 - a) * Math.exp(rho * Math.log(rp));
+  const inner = termC + termP;
+  if (inner <= 0 || !Number.isFinite(inner)) {
+    return rho > 0 ? Math.max(c, p) : Math.min(c, p);
+  }
+  const out = m * Math.exp(Math.log(inner) / rho);
+  return clamp(out, Math.min(c, p), Math.max(c, p));
 }
 
-/** Strict validation and bounds clamping for incoming URL / UI controls. */
+/** Theoretical fixed-physical velocity ceiling for sigma < 1 (physical = 1, cognitive -> inf). */
+export function cesFixedPhysicalCeiling(alpha: number, sigma: number): number | null {
+  if (sigma >= 1) return null;
+  const rho = (sigma - 1) / sigma;
+  return Math.pow(1 - alpha, 1 / rho);
+}
+
+/** Strict validation and bounds clamping (shared specification with Python mirror). */
 export function sanitizeControls(raw: Partial<Controls> | undefined): Controls {
   const b = BASELINE_CONTROLS;
-  const p = raw ?? {};
-  const layer = COMPUTE_LAYERS.includes(p.computeLayer as ComputeLayerId)
-    ? (p.computeLayer as ComputeLayerId)
+  const p = (raw ?? {}) as Partial<Controls> & { rivalModel?: string };
+
+  const layer = RUNNABLE_LAYERS.includes(p.computeLayer as RunnableLayerId)
+    ? (p.computeLayer as RunnableLayerId)
     : b.computeLayer;
-  const rival = RIVAL_MODELS.includes(p.rivalModel as RivalModelId)
-    ? (p.rivalModel as RivalModelId)
-    : b.rivalModel;
+
+  // Backwards compatibility if legacy URL passes ?rivalModel=...
+  let deliveryMode: DeliveryMode = DELIVERY_MODES.includes(p.deliveryMode as DeliveryMode)
+    ? (p.deliveryMode as DeliveryMode)
+    : b.deliveryMode;
+  let substitutabilityRegime: SubstitutabilityRegime = SUBSTITUTABILITY_REGIMES.includes(
+    p.substitutabilityRegime as SubstitutabilityRegime
+  )
+    ? (p.substitutabilityRegime as SubstitutabilityRegime)
+    : b.substitutabilityRegime;
+
+  if (!p.deliveryMode && p.rivalModel) {
+    if (p.rivalModel === "cohort_queue") deliveryMode = "cohort_queue";
+    if (p.rivalModel === "bottleneck_ces" || p.rivalModel === "broad_automation") {
+      deliveryMode = "continuous_flow";
+    }
+  }
+  if (!p.substitutabilityRegime && p.rivalModel === "broad_automation") {
+    substitutabilityRegime = "broad_automation";
+  }
 
   const num = (v: unknown, def: number, lo: number, hi: number) =>
     typeof v === "number" && Number.isFinite(v) ? clamp(v, lo, hi) : def;
-  const bool = (v: unknown, def: boolean) =>
-    typeof v === "boolean" ? v : def;
+  const bool = (v: unknown, def: boolean) => (typeof v === "boolean" ? v : def);
 
   return {
     computeLayer: layer,
-    rivalModel: rival,
+    deliveryMode,
+    substitutabilityRegime,
+    equalStartingPriors: bool(p.equalStartingPriors, b.equalStartingPriors),
     diffusionLagMonths: Math.round(num(p.diffusionLagMonths, b.diffusionLagMonths, 0, 36)),
     spilloverShare: num(p.spilloverShare, b.spilloverShare, 0.2, 0.99),
     rdComputeShareAlpha: num(p.rdComputeShareAlpha, b.rdComputeShareAlpha, 0.25, 0.75),
     aiRdFeedback: num(p.aiRdFeedback, b.aiRdFeedback, 0, 1.5),
+    verificationShareV: num(p.verificationShareV, b.verificationShareV, 0, 0.85),
     sigmaScale: num(p.sigmaScale, b.sigmaScale, 0.55, 1.65),
     floorRelaxation: num(p.floorRelaxation, b.floorRelaxation, 0, 0.85),
     usGridReform: num(p.usGridReform, b.usGridReform, 0, 1),
     cnDomesticChipRate: num(p.cnDomesticChipRate, b.cnDomesticChipRate, 0.08, 0.55),
     usBacklashFriction: num(p.usBacklashFriction, b.usBacklashFriction, 0, 0.85),
     cnUtilizationCatchup: num(p.cnUtilizationCatchup, b.cnUtilizationCatchup, 0, 1),
-    usRdShare: num(p.usRdShare, b.usRdShare, 0.05, 0.75),
-    usScienceShare: num(p.usScienceShare, b.usScienceShare, 0.03, 0.45),
-    usIndustrialShare: num(p.usIndustrialShare, b.usIndustrialShare, 0.05, 0.7),
-    usCyberShare: num(p.usCyberShare, b.usCyberShare, 0.02, 0.4),
-    cnRdShare: num(p.cnRdShare, b.cnRdShare, 0.05, 0.75),
-    cnScienceShare: num(p.cnScienceShare, b.cnScienceShare, 0.03, 0.45),
-    cnIndustrialShare: num(p.cnIndustrialShare, b.cnIndustrialShare, 0.05, 0.7),
-    cnCyberShare: num(p.cnCyberShare, b.cnCyberShare, 0.02, 0.4),
+    usRdShare: num(p.usRdShare, b.usRdShare, 0, 0.95),
+    usScienceShare: num(p.usScienceShare, b.usScienceShare, 0, 0.7),
+    usIndustrialShare: num(p.usIndustrialShare, b.usIndustrialShare, 0, 0.8),
+    usCyberShare: num(p.usCyberShare, b.usCyberShare, 0, 0.6),
+    cnRdShare: num(p.cnRdShare, b.cnRdShare, 0, 0.95),
+    cnScienceShare: num(p.cnScienceShare, b.cnScienceShare, 0, 0.7),
+    cnIndustrialShare: num(p.cnIndustrialShare, b.cnIndustrialShare, 0, 0.8),
+    cnCyberShare: num(p.cnCyberShare, b.cnCyberShare, 0, 0.6),
     vcadCapActive: bool(p.vcadCapActive, b.vcadCapActive),
     bisRemoteRuleActive: bool(p.bisRemoteRuleActive, b.bisRemoteRuleActive),
+    bisSevereCutoff: bool(p.bisSevereCutoff, b.bisSevereCutoff),
     bypassEnabled: bool(p.bypassEnabled, b.bypassEnabled),
     dualUseShockMode: bool(p.dualUseShockMode, b.dualUseShockMode),
     reinvestmentRate: num(p.reinvestmentRate, b.reinvestmentRate, 0, 0.35)
   };
 }
 
-/** Map UI controls into fully symmetric actor records (the kernel never branches on country id). */
+/** Map UI controls into strictly symmetric ActorConfig objects. */
 export function buildActorConfigs(controls: Controls): Record<Actor, ActorConfig> {
-  const layer = rawParams.computeLayers[controls.computeLayer];
   const usRaw = rawParams.actors.US;
   const cnRaw = rawParams.actors.CN;
+  const scUs = rawParams.stateCommandFactors.US;
+  const scCn = rawParams.stateCommandFactors.CN;
+  const g = rawParams.globals;
 
-  const cnRemoteDrop =
-    controls.bisRemoteRuleActive && controls.computeLayer === "company_used"
-      ? (2.1 - 1.5) / 2.1
+  const isCompany = controls.computeLayer === "company_used";
+  const isStateCmd = controls.computeLayer === "state_command";
+
+  // BIS remote-access drop applies strictly to China's 0.6M remote cloud portion:
+  // default = 330k / 600k = 55% of remote cloud (~15.7% of total 2.1M, matching CTS Appendix F)
+  // severe  = 600k / 600k = 100% of remote cloud (28.6% of total 2.1M)
+  const cnTotalComp = cnRaw.installedStartB300e + cnRaw.remoteCloudStartB300e;
+  const bisTargetTotalFrac = controls.bisSevereCutoff
+    ? g.bisSevereAtRiskShare
+    : g.bisDefaultAtRiskShare;
+  const cnRemoteCutoffDrop =
+    controls.bisRemoteRuleActive && isCompany && cnRaw.remoteCloudStartB300e > 0
+      ? clamp((bisTargetTotalFrac * cnTotalComp) / cnRaw.remoteCloudStartB300e, 0, 1)
       : 0;
+
+  // Optional equal-starting-priors isolation (geometric means for structural priors, equal opening stock = 100)
+  const eq = controls.equalStartingPriors;
+  const eqSupply = {} as Record<DomainId, number>;
+  const eqInv = {} as Record<DomainId, number>;
+  const eqInteg = {} as Record<DomainId, number>;
+  const eqStock = {} as Record<DomainId, number>;
+  for (const dId of DOMAINS) {
+    eqSupply[dId] = Math.sqrt(usRaw.supplyDepth[dId] * cnRaw.supplyDepth[dId]);
+    eqInv[dId] = Math.sqrt(usRaw.annualInvestment[dId] * cnRaw.annualInvestment[dId]);
+    eqInteg[dId] = Math.sqrt(usRaw.openingIntegration[dId] * cnRaw.openingIntegration[dId]);
+    eqStock[dId] = 100.0;
+  }
+  const eqIndGrowth = 0.5 * (usRaw.industrialGrowthRate + cnRaw.industrialGrowthRate);
+  const eqPermit = Math.sqrt(usRaw.permitSpeed * cnRaw.permitSpeed);
+  const eqPowerRatio = Math.sqrt(usRaw.powerStartRatio * cnRaw.powerStartRatio);
+
+  // Domestic opening power is anchored strictly to domestic installed stock (invariant to cloud rentals or prospective grid reform!)
+  const usPowerRatio = eq ? eqPowerRatio : usRaw.powerStartRatio;
+  const cnPowerRatio = eq ? eqPowerRatio : cnRaw.powerStartRatio;
+
+  const usInv: Record<DomainId, number> = eq ? { ...eqInv } : { ...usRaw.annualInvestment };
+  // Prospective grid reform boosts future grid investment & permitting (never retroactively alters t=0 opening power)
+  usInv.energy_grid *= 1 + 0.45 * controls.usGridReform;
+
+  const cnInv: Record<DomainId, number> = eq ? { ...eqInv } : { ...cnRaw.annualInvestment };
 
   return {
     US: {
       name: usRaw.name,
-      short: usRaw.short,
-      startB300e: layer.usValue,
+      short: "US",
+      installedStartB300e: usRaw.installedStartB300e,
+      remoteCloudStartB300e: isCompany ? usRaw.remoteCloudStartB300e : 0,
+      openingPowerB300e: usRaw.installedStartB300e * usPowerRatio,
       chipGrowthRate: usRaw.chipGrowthRate,
-      powerGrowthRate: usRaw.powerGrowthRate + controls.usGridReform * 0.14,
-      powerStartRatio: usRaw.powerStartRatio + controls.usGridReform * 0.2,
-      utilizationStart: usRaw.utilizationStart,
-      utilizationCeiling: usRaw.utilizationCeiling,
+      utilizationStart: isStateCmd ? scUs.utilizationReady : usRaw.utilizationStart,
+      utilizationCeiling: isStateCmd ? Math.max(scUs.utilizationReady, usRaw.utilizationCeiling) : usRaw.utilizationCeiling,
       utilizationGainRate: usRaw.utilizationGainRate,
-      stackEfficiency: usRaw.stackEfficiency,
+      stackEfficiency: isStateCmd ? scUs.workloadStackFactor : usRaw.stackEfficiency,
+      mobilizationFactor: isStateCmd ? scUs.legalReach * scUs.contractualRetask30d : 1.0,
       humanRdLabor: usRaw.humanRdLabor,
-      industrialGrowthRate: usRaw.industrialGrowthRate,
-      supplyDepth: { ...usRaw.supplyDepth },
-      permitSpeed: usRaw.permitSpeed + controls.usGridReform * 0.55,
+      industrialGrowthRate: eq ? eqIndGrowth : usRaw.industrialGrowthRate,
+      supplyDepth: eq ? { ...eqSupply } : { ...usRaw.supplyDepth },
+      permitSpeed: (eq ? eqPermit : usRaw.permitSpeed) + controls.usGridReform * 0.55,
       backlashDrag: controls.usBacklashFriction,
       remoteCutoffDrop: 0,
       foreignChipDependence: usRaw.foreignChipDependence,
       foreignCloudDependence: usRaw.foreignCloudDependence,
       foreignMaterialDependence: usRaw.foreignMaterialDependence,
-      openingStock: { ...usRaw.openingStock },
-      openingIntegration: { ...usRaw.openingIntegration },
-      annualInvestment: { ...usRaw.annualInvestment },
-      allocation: normalizeAllocation(
+      openingStock: eq ? { ...eqStock } : { ...usRaw.openingStock },
+      openingIntegration: eq ? { ...eqInteg } : { ...usRaw.openingIntegration },
+      annualInvestment: usInv,
+      baseAllocation: normalizeAllocation(
         controls.usRdShare,
         controls.usScienceShare,
         controls.usIndustrialShare,
         controls.usCyberShare,
-        controls.vcadCapActive ? 0.2 : null
+        null
       ),
-      rdCap: controls.vcadCapActive ? 0.2 : null,
-      aiCapexGdpShare: usRaw.aiCapexGdpShare,
-      importShareOfCapex: usRaw.importShareOfCapex
+      rdCapFrom2027: controls.vcadCapActive ? 0.2 : null
     },
     CN: {
       name: cnRaw.name,
-      short: cnRaw.short,
-      startB300e: layer.cnValue,
+      short: "CN",
+      installedStartB300e: cnRaw.installedStartB300e,
+      remoteCloudStartB300e: isCompany ? cnRaw.remoteCloudStartB300e : 0,
+      openingPowerB300e: cnRaw.installedStartB300e * cnPowerRatio,
       chipGrowthRate: controls.cnDomesticChipRate,
-      powerGrowthRate: cnRaw.powerGrowthRate,
-      powerStartRatio: cnRaw.powerStartRatio,
-      utilizationStart: cnRaw.utilizationStart,
-      utilizationCeiling: cnRaw.utilizationCeiling,
+      utilizationStart: isStateCmd ? scCn.utilizationReady : cnRaw.utilizationStart,
+      utilizationCeiling: isStateCmd ? Math.max(scCn.utilizationReady, cnRaw.utilizationCeiling) : cnRaw.utilizationCeiling,
       utilizationGainRate: cnRaw.utilizationGainRate + controls.cnUtilizationCatchup * 0.18,
-      stackEfficiency: cnRaw.stackEfficiency + controls.cnUtilizationCatchup * 0.14,
-      humanRdLabor: cnRaw.humanRdLabor,
-      industrialGrowthRate: cnRaw.industrialGrowthRate,
-      supplyDepth: { ...cnRaw.supplyDepth },
-      permitSpeed: cnRaw.permitSpeed,
-      backlashDrag: cnRaw.backlashDrag,
-      remoteCutoffDrop: cnRemoteDrop,
+      stackEfficiency: isStateCmd
+        ? scCn.workloadStackFactor
+        : cnRaw.stackEfficiency + controls.cnUtilizationCatchup * 0.14,
+      mobilizationFactor: isStateCmd ? scCn.legalReach * scCn.contractualRetask30d : 1.0,
+      humanRdLabor: eq ? usRaw.humanRdLabor : cnRaw.humanRdLabor,
+      industrialGrowthRate: eq ? eqIndGrowth : cnRaw.industrialGrowthRate,
+      supplyDepth: eq ? { ...eqSupply } : { ...cnRaw.supplyDepth },
+      permitSpeed: eq ? eqPermit : cnRaw.permitSpeed,
+      backlashDrag: eq ? controls.usBacklashFriction : 0.05,
+      remoteCutoffDrop: cnRemoteCutoffDrop,
       foreignChipDependence: cnRaw.foreignChipDependence,
       foreignCloudDependence: cnRaw.foreignCloudDependence,
       foreignMaterialDependence: cnRaw.foreignMaterialDependence,
-      openingStock: { ...cnRaw.openingStock },
-      openingIntegration: { ...cnRaw.openingIntegration },
-      annualInvestment: { ...cnRaw.annualInvestment },
-      allocation: normalizeAllocation(
+      openingStock: eq ? { ...eqStock } : { ...cnRaw.openingStock },
+      openingIntegration: eq ? { ...eqInteg } : { ...cnRaw.openingIntegration },
+      annualInvestment: cnInv,
+      baseAllocation: normalizeAllocation(
         controls.cnRdShare,
         controls.cnScienceShare,
         controls.cnIndustrialShare,
         controls.cnCyberShare,
         null
       ),
-      rdCap: null,
-      aiCapexGdpShare: cnRaw.aiCapexGdpShare,
-      importShareOfCapex: cnRaw.importShareOfCapex
+      rdCapFrom2027: null
     }
   };
 }
@@ -425,18 +570,21 @@ function computeStageTimings(
   qualifiedBypass: boolean
 ): StageTiming[] {
   const d = rawParams.domains[domainId];
-  const rivalScale = controls.rivalModel === "broad_automation" ? 0.55 : 0.35;
   const relax =
     1 -
     controls.floorRelaxation *
       (1 - Math.exp(-0.14 * Math.max(0, accessibleCap - 1))) *
-      rivalScale;
+      0.4;
   const effectivePermit = Math.max(0.35, permitSpeed * (1 - 0.35 * backlashDrag));
 
   return d.stages.map((s) => {
+    // Clock-locked stages (neutron irradiation exposure, Phase I-III patient follow-up)
+    // cannot be compressed by generic floorRelaxation or unrelated magnet substitution.
     const bypassMult =
-      qualifiedBypass && s.bypassEligible ? rawParams.globals.bypassFloorFactor : 1.0;
-    const floor = s.floor * relax * bypassMult;
+      qualifiedBypass && s.bypassEligible && !s.clockLocked
+        ? rawParams.globals.bypassFloorFactor
+        : 1.0;
+    const floor = s.clockLocked ? s.floor : s.floor * relax * bypassMult;
     const variablePart = Math.max(0, s.years - floor);
     const permitDiv = s.permitSensitive ? effectivePermit : 1.0;
     const aiDiv = 1 + s.aiShare * Math.max(0, cognitive - 1) * 0.52;
@@ -447,24 +595,47 @@ function computeStageTimings(
       baselineYears: s.years,
       years,
       floor,
-      savedYears: s.years - years
+      savedYears: s.years - years,
+      clockLocked: s.clockLocked
     };
   });
 }
 
+export type SimOverrides = {
+  baseAlgoGrowthPerYear?: number;
+  inferenceScaleExponent?: number;
+  flopsPerWattGainPerYear?: number;
+  frontierCap?: number;
+};
+
 type CoreSimResult = {
   snapshots: Snapshot[];
-  milestones: Record<Actor, { cap4x: number | null; cap12x: number | null }>;
+  milestones: Record<Actor, ActorMilestones>;
+  openingInfFactor: Record<Actor, Record<DomainId, number>>;
 };
 
 function runCore(
   controls: Controls,
   actorConfigs: Record<Actor, ActorConfig>,
-  frozenFrontier: boolean
+  frozenFrontier: boolean,
+  fixedOpeningInf?: Record<Actor, Record<DomainId, number>>,
+  overrides: SimOverrides = {}
 ): CoreSimResult {
   const dt = rawParams.dt;
   const totalSteps = Math.round((rawParams.endYear - rawParams.startYear) / dt);
-  const g = rawParams.globals;
+  const g = {
+    ...rawParams.globals,
+    ...(overrides.baseAlgoGrowthPerYear !== undefined
+      ? { baseAlgoGrowthPerYear: overrides.baseAlgoGrowthPerYear }
+      : {}),
+    ...(overrides.inferenceScaleExponent !== undefined
+      ? { inferenceScaleExponent: overrides.inferenceScaleExponent }
+      : {}),
+    ...(overrides.flopsPerWattGainPerYear !== undefined
+      ? { flopsPerWattGainPerYear: overrides.flopsPerWattGainPerYear }
+      : {}),
+    ...(overrides.frontierCap !== undefined ? { frontierCap: overrides.frontierCap } : {})
+  };
   const lagSteps = Math.round(controls.diffusionLagMonths / 3);
 
   const stock: Record<Actor, Record<DomainId, number>> = {
@@ -480,19 +651,23 @@ function runCore(
     CN: {} as Record<DomainId, number[]>
   };
 
+  // Initialize opening WIP strictly equal to sum of initial cohort bins (exact conservation on zero-start drain!)
   for (const actor of ACTORS) {
     const a = actorConfigs[actor];
     for (const dId of DOMAINS) {
       const d = rawParams.domains[dId];
-      const baseDur = d.stages.reduce((acc, s) => acc + s.years, 0);
+      const openStages = computeStageTimings(dId, 1.0, 1.0, a.permitSpeed, a.backlashDrag, controls, false);
+      const openDur = openStages.reduce((acc, s) => acc + s.years, 0);
       const steadyFlow = a.openingStock[dId] * d.depreciation;
-      pipeline[actor][dId] = steadyFlow * baseDur;
-      const ring = new Array<number>(totalSteps + 80).fill(0);
-      const waitQ = Math.max(1, Math.round(baseDur / dt));
+      const waitQ = Math.max(1, Math.ceil(openDur / dt));
+      const ring = new Array<number>(totalSteps + 120).fill(0);
+      let exactWip = 0;
       for (let q = 0; q < waitQ; q++) {
         ring[q] = steadyFlow * dt;
+        exactWip += ring[q];
       }
       cohorts[actor][dId] = ring;
+      pipeline[actor][dId] = controls.deliveryMode === "cohort_queue" ? exactWip : steadyFlow * openDur;
     }
   }
 
@@ -505,13 +680,17 @@ function runCore(
     US: {} as Record<DomainId, number>,
     CN: {} as Record<DomainId, number>
   };
-  const milestones: Record<Actor, { cap4x: number | null; cap12x: number | null }> = {
-    US: { cap4x: null, cap12x: null },
-    CN: { cap4x: null, cap12x: null }
+  const openingInfFactor: Record<Actor, Record<DomainId, number>> = {
+    US: {} as Record<DomainId, number>,
+    CN: {} as Record<DomainId, number>
+  };
+  const prevDomainRatio: Record<DomainId, number> = {} as Record<DomainId, number>;
+  const milestones: Record<Actor, ActorMilestones> = {
+    US: { cap4x: null, cap12x: null, capHitYear: null },
+    CN: { cap4x: null, cap12x: null, capHitYear: null }
   };
 
   const snapshots: Snapshot[] = [];
-  let prevCoerciveRatio = 1.0;
 
   for (let step = 0; step <= totalSteps; step++) {
     const year = rawParams.startYear + step * dt;
@@ -535,6 +714,9 @@ function runCore(
         const frac = cap > prev ? (12.0 - prev) / (cap - prev) : 0;
         milestones[actor].cap12x = step === 0 ? year : year - dt + frac * dt;
       }
+      if (milestones[actor].capHitYear === null && cap >= g.frontierCap - 1e-6) {
+        milestones[actor].capHitYear = year;
+      }
     }
 
     const actorSnaps = {} as Record<Actor, ActorSnapshot>;
@@ -543,64 +725,90 @@ function runCore(
     for (const actor of ACTORS) {
       const other: Actor = actor === "US" ? "CN" : "US";
       const a = actorConfigs[actor];
-      const alloc = a.allocation;
+
+      // VCAD pacing activates cleanly starting 2027 Q1 (year >= 2027.0)
+      const activeAlloc =
+        a.rdCapFrom2027 !== null && year >= 2027.0
+          ? normalizeAllocation(
+              a.baseAllocation.capabilities_rd,
+              a.baseAllocation.science_rd,
+              a.baseAllocation.industrial_inference,
+              a.baseAllocation.strategic_cyber,
+              a.rdCapFrom2027
+            )
+          : a.baseAllocation;
 
       const softGain = Math.max(0, stock[actor].software_cyber / a.openingStock.software_cyber - 1);
       const indGain = Math.max(0, stock[actor].industrial_defense / a.openingStock.industrial_defense - 1);
-      const gridGain = Math.max(0, stock[actor].energy_grid / a.openingStock.energy_grid - 1);
+      const gridRatio = Math.max(0.2, stock[actor].energy_grid / a.openingStock.energy_grid);
+      const gridGain = Math.max(0, gridRatio - 1);
 
-      // Post-17 Feb 2027 remote access rule applies starting 2027 Q2 (step 9)
-      const remoteMult = year >= 2027.25 ? 1 - a.remoteCutoffDrop : 1.0;
-      const reinvestMult = 1 + reinvestCum[actor];
+      const reinvestMult = frozenFrontier ? 1.0 : 1 + reinvestCum[actor];
+      const domChipB300e = a.installedStartB300e * Math.exp(a.chipGrowthRate * x) * reinvestMult;
 
-      const chipStockB300e = a.startB300e * Math.exp(a.chipGrowthRate * x) * remoteMult * reinvestMult;
-      const effPowerGrowth = Math.max(0.04, a.powerGrowthRate * (1 - 0.35 * a.backlashDrag));
+      // Physically strict domestic power envelope: grid capacity * explicit silicon FLOPS/W gains.
+      // Identical idle chips receive zero free electricity (min(C, P)).
       const powerCapB300e =
-        a.startB300e * a.powerStartRatio * (Math.exp(effPowerGrowth * x) + 0.45 * gridGain);
+        a.openingPowerB300e *
+        Math.pow(gridRatio, 1.45) *
+        Math.exp(g.flopsPerWattGainPerYear * x);
+      const energizedDomB300e = Math.min(domChipB300e, powerCapB300e);
+      const idleChipB300e = Math.max(0, domChipB300e - energizedDomB300e);
 
-      // Physically realistic power-chip envelope: newer silicon improves FLOPS/watt even on tight grids,
-      // guaranteeing strict monotonicity without claiming free electricity.
-      const energizedB300e =
-        chipStockB300e <= powerCapB300e
-          ? chipStockB300e
-          : powerCapB300e * Math.pow(chipStockB300e / Math.max(1e-9, powerCapB300e), 0.16);
+      // Foreign cloud rentals draw power at their offshore host site; BIS rule takes effect post-17 Feb 2027 (2027 Q1+)
+      const remoteDrop = year >= 2027.0 ? a.remoteCutoffDrop : 0.0;
+      const remoteCloudB300e =
+        a.remoteCloudStartB300e * Math.exp(a.chipGrowthRate * 0.5 * x) * (1 - remoteDrop);
+      const energizedB300e = energizedDomB300e + remoteCloudB300e;
 
       const utilization =
         a.utilizationCeiling -
         (a.utilizationCeiling - a.utilizationStart) * Math.exp(-a.utilizationGainRate * x);
       const usableB300e =
-        energizedB300e * utilization * a.stackEfficiency * (1 + 0.12 * Math.log1p(softGain));
-
-      // Endogenous frontier R&D flow (Larsen & Dean Nov 2026 Cobb-Douglas C^alpha * L^(1-alpha))
-      const rdB300e = usableB300e * alloc.capabilities_rd;
-      const rdNorm = Math.max(0.01, rdB300e / 4.2);
-      const rivalFbMult = controls.rivalModel === "broad_automation" ? 1.32 : 1.0;
-      const rdLabor =
-        a.humanRdLabor *
-        (1 + controls.aiRdFeedback * rivalFbMult * Math.max(0, Math.pow(currentOwnCap[actor], 0.48) - 1));
-      const alphaRd = controls.rdComputeShareAlpha;
-      rdEffortFlow[actor] = Math.pow(rdNorm, alphaRd) * Math.pow(rdLabor, 1 - alphaRd);
+        energizedB300e *
+        utilization *
+        a.stackEfficiency *
+        a.mobilizationFactor *
+        (1 + 0.1 * Math.log1p(softGain));
 
       // Cross-border spillover via open weights / distillation / delayed replication
       const lagIdx = Math.max(0, step - lagSteps);
       const rivalLagged = ownCapHistory[other][lagIdx];
       const spilloverCap = 1 + Math.max(0, rivalLagged - 1) * controls.spilloverShare;
-      const accessibleRaw = frozenFrontier
-        ? 1.0
-        : Math.max(currentOwnCap[actor], spilloverCap);
+      const accessibleRaw = frozenFrontier ? 1.0 : Math.max(currentOwnCap[actor], spilloverCap);
 
-      // Dual-use access shock (Fable 5 style compliance disruption, damped by safety/assurance share)
-      const safetyBuffer = clamp(alloc.safety_idle * 3.0, 0, 0.72);
-      const shockPenalty = controls.dualUseShockMode
-        ? Math.max(0.02, 0.15 * (1 - safetyBuffer))
-        : Math.max(0, 0.04 * (0.1 - alloc.safety_idle) * 4);
+      // Endogenous frontier R&D with verification-cycle bottleneck (Amdahl limit v) and zero-R&D exact stop
+      const rdB300e = usableB300e * activeAlloc.capabilities_rd;
+      const safetyB300e = usableB300e * activeAlloc.safety_assurance;
+      if (rdB300e <= 1e-12 || frozenFrontier) {
+        rdEffortFlow[actor] = 0;
+      } else {
+        const rdNorm = rdB300e / g.rdRefB300e;
+        const labCap = Math.max(
+          currentOwnCap[actor],
+          1 + Math.max(0, rivalLagged - 1) * controls.spilloverShare * g.rdForeignToolWeight
+        );
+        const rawSpeedup = 1 + controls.aiRdFeedback * Math.max(0, Math.pow(labCap, 0.48) - 1);
+        const v = clamp(controls.verificationShareV, 0, 0.95);
+        const rdLabor = a.humanRdLabor / (v + (1 - v) / Math.max(1, rawSpeedup));
+        const alphaRd = controls.rdComputeShareAlpha;
+        rdEffortFlow[actor] = Math.pow(rdNorm, alphaRd) * Math.pow(rdLabor, 1 - alphaRd);
+      }
+
+      // Dual-use compliance access disruption (damped by dedicated safety_assurance share, NOT idle racks)
+      const safetyBuffer = clamp(activeAlloc.safety_assurance * 3.5, 0, 0.72);
+      const shockPenalty =
+        !frozenFrontier && controls.dualUseShockMode
+          ? Math.max(0.02, 0.14 * (1 - safetyBuffer))
+          : 0.0;
       const accessibleCapability = frozenFrontier
         ? 1.0
         : Math.max(1.0, accessibleRaw * (1 - shockPenalty));
 
-      const disc = discoveryYear[actor];
+      const disc = frozenFrontier ? null : discoveryYear[actor];
       const qual = disc === null ? null : disc + g.bypassQualLagYears;
-      const qualifiedBypass = controls.bypassEnabled && qual !== null && year >= qual;
+      const qualifiedBypass =
+        !frozenFrontier && controls.bypassEnabled && qual !== null && year >= qual;
       const bypassState: ActorSnapshot["bypassState"] = !controls.bypassEnabled
         ? "off"
         : disc === null
@@ -610,18 +818,25 @@ function runCore(
             : "qualified";
 
       const domains = {} as Record<DomainId, DomainSnapshot>;
-      let weightedVelocityGain = 0;
 
       for (const dId of DOMAINS) {
         const d = rawParams.domains[dId];
-        const primaryKey = d.allocationKey as AllocKey;
-        const secondaryKey = d.secondaryAllocationKey as AllocKey;
-        const domainComputeB300e =
-          usableB300e * (0.72 * alloc[primaryKey] + 0.28 * alloc[secondaryKey]);
-        // Parallel inference scaling: more GPUs run more parallel agents/experiments even at constant weights
+        const split = rawParams.domainBucketShare[dId];
+        const bucketKey = split.bucket as AllocKey;
+        // Strictly conserved GPU-hours: sum across all 5 domains + rdB300e + safetyB300e === usableB300e
+        const domainComputeB300e = usableB300e * activeAlloc[bucketKey] * split.share;
+
+        const rawInf = Math.pow(
+          Math.max(0.04, domainComputeB300e / g.domainComputeRefB300e),
+          g.inferenceScaleExponent
+        );
+        if (step === 0) {
+          openingInfFactor[actor][dId] = rawInf;
+        }
+        // Frozen counterfactual keeps each actor/domain's exact opening inference factor (zero artificial gap!)
         const infFactor = frozenFrontier
-          ? 1.0
-          : Math.pow(Math.max(0.04, domainComputeB300e / 3.5), g.inferenceScaleExponent);
+          ? (fixedOpeningInf ? fixedOpeningInf[actor][dId] : openingInfFactor[actor][dId])
+          : rawInf;
 
         const openI = a.openingIntegration[dId];
         const integ =
@@ -632,7 +847,7 @@ function runCore(
 
         const matMod =
           (dId === "industrial_defense" || dId === "science_materials") && qualifiedBypass
-            ? 1.2
+            ? 1.18
             : 1.0;
         const physical =
           Math.exp(a.industrialGrowthRate * x) *
@@ -642,12 +857,12 @@ function runCore(
           (1 + 0.1 * Math.log1p(gridGain));
 
         const sigmaRaw =
-          controls.rivalModel === "broad_automation"
+          controls.substitutabilityRegime === "broad_automation"
             ? d.sigma * controls.sigmaScale * 1.28
             : d.sigma * controls.sigmaScale;
         const sigmaUsed =
-          controls.rivalModel === "broad_automation"
-            ? clamp(sigmaRaw, 0.22, 1.38)
+          controls.substitutabilityRegime === "broad_automation"
+            ? clamp(sigmaRaw, 0.22, 1.45)
             : clamp(sigmaRaw, 0.18, 0.94);
 
         const velocity = cesVelocity(cognitive, physical, d.alpha, sigmaUsed);
@@ -668,26 +883,21 @@ function runCore(
         const totalYears = stages.reduce((acc, s) => acc + s.years, 0);
         const longestStage = stages.reduce((best, s) => (s.years > best.years ? s : best)).label;
 
-        const invBoost =
-          controls.rivalModel === "broad_automation" ? 1 + 0.45 * reinvestCum[actor] : 1.0;
-        const starts = a.annualInvestment[dId] * invBoost * Math.pow(velocity, 0.72);
+        const starts = a.annualInvestment[dId] * Math.pow(velocity, 0.72);
         const completions =
-          controls.rivalModel === "cohort_queue"
+          controls.deliveryMode === "cohort_queue"
             ? cohorts[actor][dId][step] / dt
             : pipeline[actor][dId] / Math.max(dt, totalYears);
 
-        // Cutoff-resilient domestic floor if external chips / cloud / materials are severed
+        // Illustrative immediate dependency haircut (monotone under BIS; 100% retained when all foreign dependences = 0)
         const chipPen = a.foreignChipDependence * (dId === "software_cyber" ? 0.34 : 0.16);
-        const cloudPen =
-          (year >= 2027.25 && a.remoteCutoffDrop > 0 ? 0.05 : a.foreignCloudDependence) * 0.42;
+        const cloudPen = a.foreignCloudDependence * 0.42;
         const matPen =
           dId === "industrial_defense" || dId === "science_materials"
-            ? a.foreignMaterialDependence * (qualifiedBypass ? 0.1 : 0.34)
-            : 0.04;
-        const retainedFrac = clamp(1 - chipPen - cloudPen - matPen, 0.28, 0.96);
-        const cutoffFloor = stock[actor][dId] * retainedFrac;
-
-        weightedVelocityGain += d.gdpWeight * Math.max(0, Math.log(Math.max(1, speedup)));
+            ? a.foreignMaterialDependence * (qualifiedBypass ? 0.18 : 0.34)
+            : 0.0;
+        const retainedFrac = clamp(1 - chipPen - cloudPen - matPen, 0.28, 1.0);
+        const cutoffHaircut = stock[actor][dId] * retainedFrac;
 
         domains[dId] = {
           capacity: stock[actor][dId],
@@ -703,84 +913,70 @@ function runCore(
           totalYears,
           stages,
           longestStage,
-          cutoffFloor,
+          cutoffHaircut,
           domainComputeB300e,
-          deltaY: 0
+          deltaY: 0,
+          logRatioShiftPerYr: 0
         };
       }
 
-      // Expenditure-side AI capex buildout (separate from production-side TFP!)
-      const capexScale = Math.pow(usableB300e / Math.max(0.2, a.startB300e), 0.25);
-      const grossCapexPp = a.aiCapexGdpShare * 100 * 0.84 * capexScale;
-      const importOffsetPp = grossCapexPp * a.importShareOfCapex;
-      const netCapexPp = grossCapexPp - importOffsetPp;
-      const annualTfpPp = frozenFrontier ? 0 : (weightedVelocityGain / Math.max(1, x + 2.5)) * 3.4;
-
       actorSnaps[actor] = {
-        chipStockB300e,
+        domChipB300e,
+        remoteCloudB300e,
         powerCapB300e,
+        energizedDomB300e,
+        idleChipB300e,
         energizedB300e,
         usableB300e,
+        rdB300e,
+        safetyB300e,
         utilization,
-        allocation: alloc,
+        allocation: activeAlloc,
         ownCapability: currentOwnCap[actor],
         accessibleCapability,
         bypassState,
         bypassDiscoveryYear: disc,
         bypassQualYear: qual,
-        grossCapexPp,
-        importOffsetPp,
-        netCapexPp,
-        annualTfpPp,
+        aiVelocityGainPct: 0,
         domains
       };
     }
 
-    // Domain-weighted coercive ratio (for Powell commitment-problem velocity, NOT a composite rank)
-    let pUs = 0;
-    let pCn = 0;
+    // Per-domain annualized log-ratio shift (no hidden cross-domain composite score!)
     for (const dId of DOMAINS) {
-      const w = rawParams.domains[dId].coerciveWeight;
-      pUs += w * actorSnaps.US.domains[dId].capacity;
-      pCn += w * actorSnaps.CN.domains[dId].capacity;
+      const ratio =
+        actorSnaps.US.domains[dId].capacity /
+        Math.max(1e-9, actorSnaps.CN.domains[dId].capacity);
+      const shift =
+        step === 0 ? 0 : (Math.log(ratio) - Math.log(Math.max(1e-9, prevDomainRatio[dId]))) / dt;
+      prevDomainRatio[dId] = ratio;
+      actorSnaps.US.domains[dId].logRatioShiftPerYr = shift;
+      actorSnaps.CN.domains[dId].logRatioShiftPerYr = -shift;
     }
-    const coerciveRatioUsCn = pUs / Math.max(1e-6, pCn);
-    const powellShiftRatePerYr =
-      step === 0
-        ? 0
-        : (Math.log(coerciveRatioUsCn) - Math.log(Math.max(1e-6, prevCoerciveRatio))) / dt;
-    prevCoerciveRatio = coerciveRatioUsCn;
 
-    snapshots.push({
-      step,
-      year,
-      actors: actorSnaps,
-      coerciveRatioUsCn,
-      powellShiftRatePerYr
-    });
-
+    snapshots.push({ step, year, actors: actorSnaps });
     if (step === totalSteps) break;
 
-    // Advance state variables cleanly after recording current snapshot
+    // Advance state variables after recording current snapshot
     for (const actor of ACTORS) {
-      const a = actorConfigs[actor];
       const snap = actorSnaps[actor];
 
-      if (!frozenFrontier) {
-        const flow = Math.max(0.01, rdEffortFlow[actor]);
-        const dLog = g.baseAlgoGrowthPerYear * Math.pow(flow, 1 - g.ideasReturnsPhi) * dt;
-        logAlgo[actor] = Math.min(Math.log(250), logAlgo[actor] + dLog);
+      if (!frozenFrontier && rdEffortFlow[actor] > 0) {
+        const dLog =
+          g.baseAlgoGrowthPerYear * Math.pow(rdEffortFlow[actor], 1 - g.ideasReturnsPhi) * dt;
+        logAlgo[actor] = Math.min(Math.log(g.frontierCap), logAlgo[actor] + dLog);
       }
 
-      if (controls.rivalModel === "broad_automation" && !frozenFrontier) {
+      if (!frozenFrontier && controls.reinvestmentRate > 0) {
+        let avgLogSp = 0;
+        for (const dId of DOMAINS) {
+          avgLogSp +=
+            rawParams.domains[dId].velocityWeight *
+            Math.max(0, Math.log(Math.max(1, snap.domains[dId].speedup)));
+        }
         reinvestCum[actor] = Math.min(
-          2.2,
-          reinvestCum[actor] + controls.reinvestmentRate * Math.max(0, snap.annualTfpPp / 100) * 6.0 * dt
-        );
-      } else if (!frozenFrontier) {
-        reinvestCum[actor] = Math.min(
-          0.9,
-          reinvestCum[actor] + controls.reinvestmentRate * Math.max(0, snap.annualTfpPp / 100) * 2.2 * dt
+          1.4,
+          reinvestCum[actor] + controls.reinvestmentRate * avgLogSp * 0.22 * dt
         );
       }
 
@@ -790,8 +986,8 @@ function runCore(
         const addAmt = ds.starts * dt;
         const depAmt = d.depreciation * stock[actor][dId] * dt;
 
-        if (controls.rivalModel === "cohort_queue") {
-          const waitQ = Math.max(1, Math.round(ds.totalYears / dt));
+        if (controls.deliveryMode === "cohort_queue") {
+          const waitQ = Math.max(1, Math.ceil(ds.totalYears / dt));
           const releaseIdx = step + waitQ;
           if (releaseIdx < cohorts[actor][dId].length) {
             cohorts[actor][dId][releaseIdx] += addAmt;
@@ -806,49 +1002,82 @@ function runCore(
         }
       }
 
-      // Accumulate science R&D compute-capability years toward rare-earth-free / materials bypass
-      const sciStep =
-        snap.domains.science_materials.cognitive *
-        Math.max(0.25, a.allocation.science_rd / 0.12) *
-        dt;
-      scienceCum[actor] += sciStep;
-      if (
-        controls.bypassEnabled &&
-        discoveryYear[actor] === null &&
-        scienceCum[actor] >= g.bypassThresholdYears
-      ) {
-        discoveryYear[actor] = year + dt;
+      if (!frozenFrontier && controls.bypassEnabled) {
+        const sciStep =
+          snap.domains.science_materials.cognitive *
+          Math.max(0.25, snap.allocation.science_rd / 0.12) *
+          dt;
+        scienceCum[actor] += sciStep;
+        if (discoveryYear[actor] === null && scienceCum[actor] >= g.bypassThresholdYears) {
+          discoveryYear[actor] = year + dt;
+        }
       }
     }
   }
 
-  return { snapshots, milestones };
+  return { snapshots, milestones, openingInfFactor };
 }
 
-/** Run full simulation alongside matched frozen-frontier counterfactual for exact ΔY. */
+/** Compute fixed-level catch-up quarters at any inspected quarter (null = censored beyond 2040). */
+export function computeCatchUpAtYear(
+  snapshots: Snapshot[],
+  domain: DomainId,
+  refYear: number
+): CatchUpResult {
+  const idx = snapshots.findIndex((s) => Math.abs(s.year - refYear) < 0.01);
+  if (idx < 0) return { leader: "TIE", quarters: 0 };
+  const s = snapshots[idx];
+  const usVal = s.actors.US.domains[domain].capacity;
+  const cnVal = s.actors.CN.domains[domain].capacity;
+  if (Math.abs(usVal - cnVal) < 0.05) return { leader: "TIE", quarters: 0 };
+
+  if (usVal > cnVal) {
+    for (let k = idx + 1; k < snapshots.length; k++) {
+      if (snapshots[k].actors.CN.domains[domain].capacity >= usVal) {
+        return { leader: "US", quarters: k - idx };
+      }
+    }
+    return { leader: "US", quarters: null };
+  } else {
+    for (let k = idx + 1; k < snapshots.length; k++) {
+      if (snapshots[k].actors.US.domains[domain].capacity >= cnVal) {
+        return { leader: "CN", quarters: k - idx };
+      }
+    }
+    return { leader: "CN", quarters: null };
+  }
+}
+
+/** Run full simulation alongside exact matched frozen-2026-AI counterfactual. */
 export function simulateV2(
   rawControls: Partial<Controls> = BASELINE_CONTROLS,
   customActors?: Record<Actor, ActorConfig>,
-  presetId: string | null = null
+  presetId: string | null = null,
+  overrides: SimOverrides = {}
 ): RunResult {
   const controls = sanitizeControls(rawControls);
   const actors = customActors ?? buildActorConfigs(controls);
-  const active = runCore(controls, actors, false);
-  const frozen = runCore(controls, actors, true);
+  const active = runCore(controls, actors, false, undefined, overrides);
+  const frozen = runCore(controls, actors, true, active.openingInfFactor, overrides);
 
   for (let i = 0; i < active.snapshots.length; i++) {
     for (const actor of ACTORS) {
+      let weightedLogVelDiff = 0;
       for (const dId of DOMAINS) {
-        active.snapshots[i].actors[actor].domains[dId].deltaY =
-          active.snapshots[i].actors[actor].domains[dId].capacity -
-          frozen.snapshots[i].actors[actor].domains[dId].capacity;
+        const aDom = active.snapshots[i].actors[actor].domains[dId];
+        const fDom = frozen.snapshots[i].actors[actor].domains[dId];
+        aDom.deltaY = aDom.capacity - fDom.capacity;
+        weightedLogVelDiff +=
+          rawParams.domains[dId].velocityWeight *
+          Math.log(Math.max(1e-9, aDom.velocity) / Math.max(1e-9, fDom.velocity));
       }
+      // Strictly 0.00% in null run; measures domain-weighted AI velocity lift over matched frozen run
+      active.snapshots[i].actors[actor].aiVelocityGainPct = Math.expm1(weightedLogVelDiff) * 100;
     }
   }
 
   const crossovers = {} as Record<DomainId, number | null>;
-  const leadQuarters2035 = {} as Record<DomainId, number>;
-  const idx2035 = active.snapshots.findIndex((s) => s.year === 2035);
+  const catchUp2035 = {} as Record<DomainId, CatchUpResult>;
 
   for (const dId of DOMAINS) {
     let cross: number | null = null;
@@ -865,28 +1094,7 @@ export function simulateV2(
       }
     }
     crossovers[dId] = cross;
-
-    // Positive = US ahead by N quarters in 2035; negative = CN ahead by N quarters
-    const s35 = active.snapshots[idx2035];
-    const usVal = s35.actors.US.domains[dId].capacity;
-    const cnVal = s35.actors.CN.domains[dId].capacity;
-    if (Math.abs(usVal - cnVal) < 0.05) {
-      leadQuarters2035[dId] = 0;
-    } else if (usVal > cnVal) {
-      let q = 0;
-      for (let k = idx2035; k < active.snapshots.length; k++) {
-        if (active.snapshots[k].actors.CN.domains[dId].capacity >= usVal) break;
-        q++;
-      }
-      leadQuarters2035[dId] = q;
-    } else {
-      let q = 0;
-      for (let k = idx2035; k < active.snapshots.length; k++) {
-        if (active.snapshots[k].actors.US.domains[dId].capacity >= cnVal) break;
-        q++;
-      }
-      leadQuarters2035[dId] = -q;
-    }
+    catchUp2035[dId] = computeCatchUpAtYear(active.snapshots, dId, 2035);
   }
 
   return {
@@ -896,22 +1104,27 @@ export function simulateV2(
     snapshots: active.snapshots,
     crossovers,
     milestones: active.milestones,
-    leadQuarters2035
+    catchUp2035
   };
 }
 
-/** 1-at-a-time p10 -> p90 Tornado sensitivity sweep for a chosen domain & year. */
+/** 1-at-a-time p10 -> p90 Tornado sensitivity sweep at the exact inspected quarter. */
 export function tornadoSensitivity(
   baseControls: Controls,
   domain: DomainId,
   year = 2035,
-  metric: "ratio" | "us_delta" | "cn_delta" = "ratio"
+  metric: TornadoMetric = "ratio"
 ): TornadoBar[] {
   const pick = (r: RunResult) => {
-    const snap = r.snapshots.find((s) => s.year === year) ?? r.snapshots[r.snapshots.length - 1];
+    const snap =
+      r.snapshots.find((s) => Math.abs(s.year - year) < 0.01) ??
+      r.snapshots[r.snapshots.length - 1];
     if (metric === "us_delta") return snap.actors.US.domains[domain].deltaY;
     if (metric === "cn_delta") return snap.actors.CN.domains[domain].deltaY;
-    return snap.actors.US.domains[domain].capacity / Math.max(1e-6, snap.actors.CN.domains[domain].capacity);
+    return (
+      snap.actors.US.domains[domain].capacity /
+      Math.max(1e-6, snap.actors.CN.domains[domain].capacity)
+    );
   };
 
   const baseOutcome = pick(simulateV2(baseControls));
@@ -942,22 +1155,31 @@ export function tornadoSensitivity(
   return bars.sort((a, b) => b.spread - a.spread);
 }
 
-/** Finite-difference +10% marginal shadow-price detector (what is ACTUALLY binding!). */
-export function shadowPrices(
+/**
+ * Isolated +10% single-input output sensitivity perturbations (unpriced — NOT economic ROI or shadow prices).
+ * Each nudge changes strictly ONE independent quantity while holding all others fixed.
+ */
+export function inputSensitivities(
   baseControls: Controls,
   actor: Actor,
   domain: DomainId,
   year = 2035
-): ShadowPriceItem[] {
+): InputSensitivityItem[] {
   const baseActors = buildActorConfigs(baseControls);
   const getCap = (acts: Record<Actor, ActorConfig>) => {
     const r = runCore(baseControls, acts, false);
-    const snap = r.snapshots.find((s) => s.year === year) ?? r.snapshots[r.snapshots.length - 1];
+    const snap =
+      r.snapshots.find((s) => Math.abs(s.year - year) < 0.01) ??
+      r.snapshots[r.snapshots.length - 1];
     return snap.actors[actor].domains[domain].capacity;
   };
   const baseCap = getCap(baseActors);
 
-  const nudge = (label: string, shortLabel: string, mutate: (a: ActorConfig) => void): ShadowPriceItem => {
+  const nudge = (
+    label: string,
+    shortLabel: string,
+    mutate: (a: ActorConfig) => void
+  ): InputSensitivityItem => {
     const cloned = structuredClone(baseActors);
     mutate(cloned[actor]);
     const nextCap = getCap(cloned);
@@ -966,40 +1188,39 @@ export function shadowPrices(
       shortLabel,
       deltaUnits: nextCap - baseCap,
       pctGainFrom10Pct: ((nextCap - baseCap) / Math.max(1e-6, baseCap)) * 100,
-      isBinding: false
+      isHighest: false
     };
   };
 
-  const items: ShadowPriceItem[] = [
-    nudge("Physical chip supply (+10% start)", "Chips", (a) => {
-      a.startB300e *= 1.1;
+  const items: InputSensitivityItem[] = [
+    nudge("Domestic chip stock (+10%, power held fixed)", "Chips only", (a) => {
+      a.installedStartB300e *= 1.1;
     }),
-    nudge("Firm power & grid headroom (+10%)", "Firm power", (a) => {
-      a.powerStartRatio *= 1.1;
-      a.powerGrowthRate *= 1.05;
+    nudge("Opening firm power headroom (+10%, chips fixed)", "Firm power", (a) => {
+      a.openingPowerB300e *= 1.1;
     }),
     nudge("Domain physical supply depth (+10%)", "Supply chain", (a) => {
       a.supplyDepth[domain] *= 1.1;
     }),
-    nudge("Permitting & site approval speed (+10%)", "Permitting", (a) => {
+    nudge("Permitting & approval speed (+10%)", "Permitting", (a) => {
       a.permitSpeed *= 1.1;
     }),
-    nudge("Annual domain investment (+10%)", "Capex / inv.", (a) => {
+    nudge("Annual domain investment flow (+10%)", "Investment", (a) => {
       a.annualInvestment[domain] *= 1.1;
     }),
-    nudge("Org integration starting depth (+10%)", "Org integration", (a) => {
+    nudge("Opening org integration depth (+10%)", "Org integration", (a) => {
       a.openingIntegration[domain] = Math.min(0.85, a.openingIntegration[domain] * 1.1);
     })
   ];
 
   items.sort((a, b) => b.pctGainFrom10Pct - a.pctGainFrom10Pct);
-  if (items.length > 0 && items[0].pctGainFrom10Pct > 0) {
-    items[0].isBinding = true;
+  if (items.length > 0 && items[0].pctGainFrom10Pct > 1e-6) {
+    items[0].isHighest = true;
   }
   return items;
 }
 
-/** Fast deterministic seeded PRNG (Mulberry32) for reproducible Monte Carlo fan charts. */
+/** Seeded PRNG (Mulberry32) + Box-Muller standard normal for quantile-calibrated sampling. */
 function mulberry32(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
@@ -1010,22 +1231,36 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+function sampleStandardNormal(rand: () => number): number {
+  const u1 = Math.max(1e-9, rand());
+  const u2 = rand();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+/**
+ * Split-normal sampler calibrated directly to declared P10 / mode / P90 (z_90 = 1.28155).
+ * At baseline (mode = p50), 10th and 90th quantiles match declared p10 and p90 without truncation distortion.
+ */
+function sampleSplitNormal(
+  rand: () => number,
+  mode: number,
+  p10: number,
+  p50: number,
+  p90: number
+): number {
+  const Z90 = 1.2815515655446004;
+  const sigLo = Math.max(1e-4, (p50 - p10) / Z90);
+  const sigHi = Math.max(1e-4, (p90 - p50) / Z90);
+  const z = sampleStandardNormal(rand);
+  return z < 0 ? mode + z * sigLo : mode + z * sigHi;
+}
+
 function quantile(sorted: number[], q: number): number {
   const pos = (sorted.length - 1) * q;
   const lo = Math.floor(pos);
   const hi = Math.ceil(pos);
   if (lo === hi) return sorted[lo];
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-}
-
-/** Triangular sample anchored on p10 / base / p90. */
-function sampleTriangular(u: number, lo: number, mode: number, hi: number): number {
-  const m = clamp(mode, lo, hi);
-  if (hi <= lo) return lo;
-  const fc = (m - lo) / (hi - lo);
-  return u < fc
-    ? lo + Math.sqrt(u * (hi - lo) * (m - lo))
-    : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - m));
 }
 
 export function monteCarloBands(
@@ -1035,12 +1270,26 @@ export function monteCarloBands(
   seed = 20261209
 ): MonteCarloBand[] {
   const rand = mulberry32(seed);
+  // Annual Q4 grid from startYear (2026.75) through endYear (2040.75)
   const years: number[] = [];
-  for (let y = rawParams.startYear; y <= rawParams.endYear; y += 1) {
-    years.push(y);
+  const stepIndices: number[] = [];
+  const totalSteps = Math.round((rawParams.endYear - rawParams.startYear) / rawParams.dt);
+  for (let s = 0; s <= totalSteps; s += 4) {
+    stepIndices.push(s);
+    years.push(rawParams.startYear + s * rawParams.dt);
   }
+
   const usBuckets: number[][] = years.map(() => []);
   const cnBuckets: number[][] = years.map(() => []);
+
+  // Propagate CTS published 80% compute-ratio interval when on installed or company_used
+  const layerMeta = rawParams.computeLayers[baseControls.computeLayer];
+  const iv = layerMeta.interval80;
+  const Z90 = 1.2815515655446004;
+  const logRatioSigma =
+    iv && iv.length === 2 && iv[0] > 0 && iv[1] > iv[0]
+      ? Math.log(iv[1] / iv[0]) / (2 * Z90)
+      : 0;
 
   for (let i = 0; i < nSamples; i++) {
     const sampled: Controls = { ...baseControls };
@@ -1048,26 +1297,47 @@ export function monteCarloBands(
       const k = meta.key as keyof Controls;
       const cur = baseControls[k];
       if (typeof cur === "number") {
-        // Blend around active preset value inside a reasonable prior spread
-        const halfLo = Math.max(0.01, meta.p50 - meta.p10);
-        const halfHi = Math.max(0.01, meta.p90 - meta.p50);
-        const lo = Math.max(meta.p10 * 0.8, cur - halfLo * 0.75);
-        const hi = Math.min(meta.p90 * 1.15, cur + halfHi * 0.75);
-        (sampled as Record<string, unknown>)[k] = sampleTriangular(rand(), lo, cur, hi);
+        (sampled as Record<string, unknown>)[k] = sampleSplitNormal(
+          rand,
+          cur,
+          meta.p10,
+          meta.p50,
+          meta.p90
+        );
       }
     }
     const clean = sanitizeControls(sampled);
-    const res = runCore(clean, buildActorConfigs(clean), false);
-    for (let yi = 0; yi < years.length; yi++) {
-      const snap = res.snapshots[yi * 4];
+    const actors = buildActorConfigs(clean);
+    if (logRatioSigma > 0) {
+      // Perturb China opening compute stock inside CTS 80% interval (holding US anchor fixed)
+      const z = clamp(sampleStandardNormal(rand), -2.5, 2.5);
+      const cnMult = Math.exp(z * logRatioSigma);
+      actors.CN.installedStartB300e *= cnMult;
+      actors.CN.remoteCloudStartB300e *= cnMult;
+    }
+    const res = runCore(clean, actors, false);
+    for (let yi = 0; yi < stepIndices.length; yi++) {
+      const snap = res.snapshots[stepIndices[yi]];
       usBuckets[yi].push(snap.actors.US.domains[domain].capacity);
       cnBuckets[yi].push(snap.actors.CN.domains[domain].capacity);
+    }
+  }
+
+  // Structural choice envelope across all 4 (deliveryMode x substitutabilityRegime) combinations
+  const structRuns: CoreSimResult[] = [];
+  for (const dm of DELIVERY_MODES) {
+    for (const sr of SUBSTITUTABILITY_REGIMES) {
+      const sc = sanitizeControls({ ...baseControls, deliveryMode: dm, substitutabilityRegime: sr });
+      structRuns.push(runCore(sc, buildActorConfigs(sc), false));
     }
   }
 
   return years.map((year, yi) => {
     const us = usBuckets[yi].sort((a, b) => a - b);
     const cn = cnBuckets[yi].sort((a, b) => a - b);
+    const idx = stepIndices[yi];
+    const usS = structRuns.map((r) => r.snapshots[idx].actors.US.domains[domain].capacity);
+    const cnS = structRuns.map((r) => r.snapshots[idx].actors.CN.domains[domain].capacity);
     return {
       year,
       usP10: quantile(us, 0.1),
@@ -1079,15 +1349,19 @@ export function monteCarloBands(
       cnP25: quantile(cn, 0.25),
       cnP50: quantile(cn, 0.5),
       cnP75: quantile(cn, 0.75),
-      cnP90: quantile(cn, 0.9)
+      cnP90: quantile(cn, 0.9),
+      usStructMin: Math.min(...usS),
+      usStructMax: Math.max(...usS),
+      cnStructMin: Math.min(...cnS),
+      cnStructMax: Math.max(...cnS)
     };
   });
 }
 
 export function formatQuarter(year: number | null): string {
-  if (year === null) return "None by 2040";
+  if (year === null) return "Still ahead in 2040";
   const y = Math.floor(year);
-  const q = Math.min(4, Math.max(1, Math.floor((year - y) * 4) + 1));
+  const q = Math.min(4, Math.max(1, Math.floor((year - y) * 4 + 1e-6) + 1));
   return `${y} Q${q}`;
 }
 
@@ -1099,10 +1373,17 @@ export function formatYearMonth(year: number | null): string {
   return `${months[m]} ${y}`;
 }
 
-/** Full URL query-param serializer preserving exact reading state on share/reload. */
+export function formatSigned(val: number, decimals = 0): string {
+  const abs = Math.abs(val);
+  const str = decimals === 0 ? Math.round(abs).toString() : abs.toFixed(decimals);
+  if (abs < Math.pow(10, -decimals) * 0.5) return decimals === 0 ? "0" : (0).toFixed(decimals);
+  return val < 0 ? `−${str}` : `+${str}`;
+}
+
+/** Full URL query-param serializer preserving complete analysis state without silent truncation. */
 export function encodeShareQuery(state: ShareState): string {
   const q = new URLSearchParams();
-  q.set("v", "2");
+  q.set("v", "2.1");
   q.set("preset", state.presetId);
   q.set("view", state.view);
   q.set("domain", state.domain);
@@ -1110,6 +1391,8 @@ export function encodeShareQuery(state: ShareState): string {
   q.set("y", String(state.inspectYear));
   if (!state.showMc) q.set("mc", "0");
   if (state.showCutoff) q.set("cut", "1");
+  if (state.tornadoMetric !== "ratio") q.set("tm", state.tornadoMetric);
+  if (state.pinnedPresetId) q.set("pin", state.pinnedPresetId);
 
   const presetObj = PRESETS.find((p) => p.id === state.presetId);
   const ref = (presetObj?.controls ?? BASELINE_CONTROLS) as Controls;
@@ -1118,7 +1401,7 @@ export function encodeShareQuery(state: ShareState): string {
     const val = c[key];
     const refVal = ref[key];
     if (typeof val === "number" && typeof refVal === "number") {
-      if (Math.abs(val - refVal) > 1e-4) q.set(key, String(Number(val.toFixed(4))));
+      if (Math.abs(val - refVal) > 1e-9) q.set(key, String(Number(val.toPrecision(7))));
     } else if (val !== refVal) {
       q.set(key, String(val));
     }
@@ -1131,6 +1414,13 @@ export function decodeShareQuery(search: string): ShareState {
   const presetRaw = q.get("preset") ?? "baseline-dec-2026";
   const presetObj = PRESETS.find((p) => p.id === presetRaw) ?? PRESETS[0];
   const base: Record<string, unknown> = { ...(presetObj.controls as Controls) };
+
+  const legacyRival = q.get("rivalModel");
+  if (legacyRival) {
+    base.rivalModel = legacyRival;
+    if (!q.has("deliveryMode")) delete base.deliveryMode;
+    if (!q.has("substitutabilityRegime")) delete base.substitutabilityRegime;
+  }
 
   for (const key of Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>) {
     const raw = q.get(key);
@@ -1146,16 +1436,27 @@ export function decodeShareQuery(search: string): ShareState {
     }
   }
 
-  const validViews: ViewTab[] = ["trajectory", "delta", "tornado", "delivery", "shadow"];
-  const viewRaw = q.get("view") as ViewTab | null;
-  const view: ViewTab = viewRaw && validViews.includes(viewRaw) ? viewRaw : "trajectory";
+  const validViews: ViewTab[] = ["trajectory", "delta", "tornado", "delivery", "sensitivity"];
+  const rawView = q.get("view");
+  const mappedView = rawView === "shadow" ? "sensitivity" : (rawView as ViewTab | null);
+  const view: ViewTab = mappedView && validViews.includes(mappedView) ? mappedView : "trajectory";
+
   const domRaw = q.get("domain") as DomainId | null;
   const domain: DomainId = domRaw && DOMAINS.includes(domRaw) ? domRaw : "industrial_defense";
   const actRaw = q.get("actor") as Actor | null;
   const actorFocus: Actor = actRaw && ACTORS.includes(actRaw) ? actRaw : "US";
   const yNum = Number(q.get("y"));
   const inspectYear =
-    Number.isFinite(yNum) && yNum >= 2025 && yNum <= 2040 ? Math.round(yNum * 4) / 4 : 2035;
+    Number.isFinite(yNum) && yNum >= rawParams.startYear && yNum <= rawParams.endYear
+      ? Math.round(yNum * 4) / 4
+      : 2035;
+
+  const tmRaw = q.get("tm") as TornadoMetric | null;
+  const tornadoMetric: TornadoMetric =
+    tmRaw === "ratio" || tmRaw === "us_delta" || tmRaw === "cn_delta" ? tmRaw : "ratio";
+
+  const pinRaw = q.get("pin");
+  const pinnedPresetId = pinRaw && PRESETS.some((p) => p.id === pinRaw) ? pinRaw : null;
 
   return {
     presetId: presetObj.id,
@@ -1165,6 +1466,8 @@ export function decodeShareQuery(search: string): ShareState {
     inspectYear,
     showMc: q.get("mc") !== "0",
     showCutoff: q.get("cut") === "1",
+    tornadoMetric,
+    pinnedPresetId,
     controls: sanitizeControls(base as Partial<Controls>)
   };
 }
@@ -1173,15 +1476,20 @@ export function exportRunCsv(run: RunResult): string {
   const header = [
     "year",
     "actor",
+    "dom_chip_b300e",
+    "power_cap_b300e",
+    "remote_cloud_b300e",
     "usable_b300e",
+    "rd_b300e",
+    "safety_b300e",
     "own_capability",
     "accessible_capability",
-    "net_capex_pp",
-    "annual_tfp_pp",
+    "ai_velocity_gain_pct",
     "domain",
+    "domain_compute_b300e",
     "capacity_index",
     "delta_y_vs_frozen",
-    "cutoff_floor",
+    "cutoff_haircut",
     "delivery_years",
     "longest_stage"
   ];
@@ -1195,15 +1503,20 @@ export function exportRunCsv(run: RunResult): string {
           [
             snap.year.toFixed(2),
             actor,
+            a.domChipB300e.toFixed(4),
+            a.powerCapB300e.toFixed(4),
+            a.remoteCloudB300e.toFixed(4),
             a.usableB300e.toFixed(4),
+            a.rdB300e.toFixed(4),
+            a.safetyB300e.toFixed(4),
             a.ownCapability.toFixed(4),
             a.accessibleCapability.toFixed(4),
-            a.netCapexPp.toFixed(4),
-            a.annualTfpPp.toFixed(4),
+            a.aiVelocityGainPct.toFixed(4),
             dId,
+            d.domainComputeB300e.toFixed(4),
             d.capacity.toFixed(4),
             d.deltaY.toFixed(4),
-            d.cutoffFloor.toFixed(4),
+            d.cutoffHaircut.toFixed(4),
             d.totalYears.toFixed(4),
             `"${d.longestStage.replaceAll('"', '""')}"`
           ].join(",")

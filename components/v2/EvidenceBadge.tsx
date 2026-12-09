@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SOURCE_MAP, type EvidenceClass, type SourceRecord } from "@/lib/acm-v2/sources";
 
 const CLASS_LABEL: Record<EvidenceClass, string> = {
@@ -27,15 +27,44 @@ export function SourceLink({
   label?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
   const record: SourceRecord | undefined = SOURCE_MAP[sourceId];
 
   useEffect(() => {
     if (!open) return;
+    const opener = openerRef.current;
+    // Move initial focus inside dialog
+    closeBtnRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      // Restore focus to opener cleanly on close
+      opener?.focus();
+    };
   }, [open]);
 
   if (!record) return null;
@@ -45,6 +74,7 @@ export function SourceLink({
       <button
         className="acm2-src-btn"
         onClick={() => setOpen(true)}
+        ref={openerRef}
         type="button"
       >
         {label ?? record.publisher.split("(")[0].trim()}
@@ -57,12 +87,17 @@ export function SourceLink({
           onClick={() => setOpen(false)}
           role="dialog"
         >
-          <div className="acm2-drawer" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="acm2-drawer"
+            onClick={(e) => e.stopPropagation()}
+            ref={drawerRef}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", marginBottom: "1rem" }}>
               <EvidenceTag cls={record.evidenceClass} />
               <button
                 className="acm2-btn"
                 onClick={() => setOpen(false)}
+                ref={closeBtnRef}
                 type="button"
               >
                 Close
@@ -70,6 +105,7 @@ export function SourceLink({
             </div>
             <p className="acm2-kicker" style={{ marginBottom: "0.35rem" }}>
               {record.language} · {record.date} · {record.domain}
+              {record.isInternalSynthesis ? " · internal synthesis" : ""}
             </p>
             <h3 className="acm2-h3" style={{ fontSize: "1.45rem", marginBottom: "0.35rem" }}>
               {record.title}

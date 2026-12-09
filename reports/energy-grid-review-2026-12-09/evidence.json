@@ -1,0 +1,236 @@
+{
+  "scope": "Candidate evidence for review. Versioned to the December 8, 2026 dossier cutoff. No row is an approved causal coefficient.",
+  "sources": {
+    "pjm": {
+      "publisher": "PJM Interconnection",
+      "title": "Final ELCC Class Ratings for the 2026/2027 Delivery Year and the 2026/2027 Third Incremental Auction",
+      "vintage": "2026/2027 third incremental auction, final",
+      "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-27-3ia-elcc-class-ratings.pdf",
+      "locator": "p. 1, final class ratings"
+    },
+    "phoenix": {
+      "publisher": "Colangelo et al.",
+      "title": "Turning AI Data Centers into Grid-Interactive Assets: Results from a Field Demonstration in Phoenix, Arizona",
+      "vintage": "2025-07-01 field report",
+      "url": "https://static1.squarespace.com/static/681cdff1ffdde1576b29a12d/t/6863c210c8ceb468a0f7b94e/1751368211624/Colangelo%2Bet%2Bal%2B-%2BJuly%2B1%2B2025.pdf",
+      "locator": "field demonstration, May 1 and 3; Figs. 2 and 3"
+    },
+    "shanghai": {
+      "publisher": "State Grid Shanghai Electric Power, via Shanghai Municipal Commission of Economy and Informatization",
+      "title": "国内首次！国网上海电力完成“全方式”规模化算电协同实测调用",
+      "vintage": "2026-07-15",
+      "url": "https://sheitc.sh.gov.cn/djjcdt/20260715/f22fb36735164640ad3b16998192648a.html",
+      "locator": "opening paragraph and breakdown of dispatch methods"
+    },
+    "china_energy": {
+      "publisher": "National Energy Administration, report of its May meeting",
+      "title": "去年全国算力中心总用电量1700亿千瓦时",
+      "vintage": "2026-05-29",
+      "url": "https://www.nea.gov.cn/20260529/18c09743776c4dddb55288ceea38b8b1/c.html",
+      "locator": "meeting account, 2025 consumption and 2030 outlook"
+    },
+    "china_renew": {
+      "publisher": "National Energy Administration",
+      "title": "2024年度全国可再生能源电力发展监测评价结果",
+      "vintage": "2025-10-28 notice published November 13",
+      "url": "https://www.nea.gov.cn/20251113/cc1fb0298a2944f8bd5441f67c9be9b3/c.html",
+      "locator": "attachment, tables 4 and 6"
+    },
+    "zhongwei": {
+      "publisher": "China Datang Corporation, via SASAC",
+      "title": "我国首个算电协同绿电直供项目投运",
+      "vintage": "2026-05-07",
+      "url": "https://www.sasac.gov.cn/n2588025/n2588124/c35420702/content.html",
+      "locator": "opening and final paragraphs, photovoltaic phase"
+    },
+    "ercot": {
+      "publisher": "ERCOT",
+      "title": "Data Center State and Community Impact RFI update to the Public Utility Commission of Texas",
+      "vintage": "2026-11-05 preliminary survey update",
+      "url": "https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf",
+      "locator": "p. 7, question B-1a, reviewed responses"
+    },
+    "virginia": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission, using E3 and Dominion projections",
+      "title": "Data Centers in Virginia",
+      "vintage": "2024-12-09",
+      "url": "https://rga.lis.virginia.gov/Published/2025/RD206/PDF",
+      "locator": "chapter 4, Table 4-2 and accompanying text; PDF p. 66"
+    }
+  },
+  "observations": [
+    {
+      "id": "pjm-tracking-pv",
+      "source": "pjm",
+      "geography": "PJM",
+      "period": "2026/2027 delivery year",
+      "metric": "Tracking solar final ELCC class rating",
+      "unit": "percent",
+      "denominator": "resource class reference capacity in PJM accreditation",
+      "evidence_class": "official_claim",
+      "value": 13,
+      "interpretation": "Operator's adopted planning rating. Site service entitlements, individual-unit performance and hourly generation require separate evidence."
+    },
+    {
+      "id": "pjm-storage-4h",
+      "source": "pjm",
+      "geography": "PJM",
+      "period": "2026/2027 delivery year",
+      "metric": "Four-hour storage final ELCC class rating",
+      "unit": "percent",
+      "denominator": "resource class reference capacity in PJM accreditation",
+      "evidence_class": "official_claim",
+      "value": 54,
+      "interpretation": "Operator's adopted planning rating. Site service entitlements, individual-unit performance and hourly generation require separate evidence."
+    },
+    {
+      "id": "pjm-gas-cc",
+      "source": "pjm",
+      "geography": "PJM",
+      "period": "2026/2027 delivery year",
+      "metric": "Gas combined cycle final ELCC class rating",
+      "unit": "percent",
+      "denominator": "resource class reference capacity in PJM accreditation",
+      "evidence_class": "official_claim",
+      "value": 77,
+      "interpretation": "Operator's adopted planning rating. Site service entitlements, individual-unit performance and hourly generation require separate evidence."
+    },
+    {
+      "id": "phoenix-cluster-response",
+      "source": "phoenix",
+      "geography": "Phoenix, Arizona",
+      "period": "2025-05-01 and 2025-05-03",
+      "metric": "Sustained power reduction in two dispatch tests",
+      "unit": "percent",
+      "denominator": "baseline power of the tested 256-GPU cluster, for three hours per test",
+      "evidence_class": "observed",
+      "value": 25,
+      "interpretation": "Measured reduction on a representative workload mix under specified completion commitments. Whole-campus response and year-round availability are outside the trial."
+    },
+    {
+      "id": "shanghai-peak-response",
+      "source": "shanghai",
+      "geography": "Shanghai",
+      "period": "summer 2026 test reported July 15",
+      "metric": "Peak grid-load reduction",
+      "unit": "MW",
+      "denominator": "aggregate maximum across 16 participating data centers in a two-hour window",
+      "evidence_class": "official_claim",
+      "value": 97.8,
+      "interpretation": "Operator report covering several response methods including diesel. Duration at maximum is undisclosed."
+    },
+    {
+      "id": "shanghai-response-energy",
+      "source": "shanghai",
+      "geography": "Shanghai",
+      "period": "same 2026 test",
+      "metric": "Energy reduction at grid meters over event",
+      "unit": "MWh",
+      "denominator": "integral of baseline-adjusted grid-load reduction across the same 16 sites",
+      "evidence_class": "missing",
+      "value": null,
+      "interpretation": "Peak and window length alone cannot identify delivered MWh."
+    },
+    {
+      "id": "cn-computing-energy-2025",
+      "source": "china_energy",
+      "geography": "China",
+      "period": "2025",
+      "metric": "Reported computing-center electricity consumption",
+      "unit": "TWh",
+      "denominator": "all computing centers in national report over calendar year",
+      "evidence_class": "official_claim",
+      "value": 170,
+      "interpretation": "All computing loads. Definition and sites differ from US GPU inventories."
+    },
+    {
+      "id": "cn-computing-energy-2030",
+      "source": "china_energy",
+      "geography": "China",
+      "period": "2030 outlook issued May 2026",
+      "metric": "Projected annual electricity use for computing",
+      "unit": "TWh",
+      "denominator": "national computing electricity use in outlook year",
+      "evidence_class": "official_claim",
+      "value": 800,
+      "interpretation": "Official forecast. Keep separate from historical consumption and administrative targets."
+    },
+    {
+      "id": "cn-uhv-dc-2024",
+      "source": "china_renew",
+      "geography": "China",
+      "period": "2024",
+      "metric": "Energy transmitted on DC UHV lines",
+      "unit": "TWh",
+      "denominator": "annual flow on 20 monitored DC UHV lines, all sources",
+      "evidence_class": "official_claim",
+      "value": 705.3,
+      "interpretation": "Reported line energy. Existing schedules, losses and coincident local demand condition additional site service."
+    },
+    {
+      "id": "cn-qinghai-pv-2024",
+      "source": "china_renew",
+      "geography": "Qinghai",
+      "period": "2024",
+      "metric": "Solar generation utilization",
+      "unit": "percent",
+      "denominator": "available provincial photovoltaic energy under NEA utilization accounting",
+      "evidence_class": "official_claim",
+      "value": 90.3,
+      "interpretation": "Annual renewable absorption. Scope differs from a plant's capacity factor and from a compute center's uptime."
+    },
+    {
+      "id": "zhongwei-pv-commissioned",
+      "source": "zhongwei",
+      "geography": "Zhongwei, Ningxia",
+      "period": "2026-05-02",
+      "metric": "Commissioned solar capacity reported by operator",
+      "unit": "MW",
+      "denominator": "PV component of China Datang Zhongwei cloud-base project",
+      "evidence_class": "official_claim",
+      "value": 500,
+      "interpretation": "Track physically delivered energy separately from contract purchases for existing load."
+    },
+    {
+      "id": "zhongwei-firm-service",
+      "source": "zhongwei",
+      "geography": "Zhongwei, Ningxia",
+      "period": "at May 2026 announcement",
+      "metric": "Incremental firm campus service",
+      "unit": "MW",
+      "denominator": "receiving campus during regional scarcity after other commitments",
+      "evidence_class": "missing",
+      "value": null,
+      "interpretation": "The cited announcement does not disclose this quantity."
+    },
+    {
+      "id": "ercot-requested-peak",
+      "source": "ercot",
+      "geography": "ERCOT",
+      "period": "September–October 2026 survey",
+      "metric": "Requested peak interconnection capacity",
+      "unit": "GW",
+      "denominator": "429 load responses in the reviewed B-1a sample on p. 7",
+      "evidence_class": "official_claim",
+      "value": 177.4,
+      "interpretation": "Developer-reported requests. The executive summary counts 433 submitted responses across the RFI."
+    },
+    {
+      "id": "dominion-residential-cost",
+      "source": "virginia",
+      "geography": "Dominion Energy Virginia service area",
+      "period": "2040 projection relative to 2023",
+      "metric": "Increase in typical household generation and transmission charges",
+      "unit": "constant 2024 USD per month",
+      "denominator": "generation and transmission charges for a Dominion residential customer using 1,000 kWh per month",
+      "evidence_class": "estimated",
+      "value": null,
+      "interpretation": "Published scenario range; central estimate and statistical confidence interval undisclosed.",
+      "range": {
+        "low": 14,
+        "high": 37,
+        "type": "published scenario endpoints"
+      }
+    }
+  ]
+}

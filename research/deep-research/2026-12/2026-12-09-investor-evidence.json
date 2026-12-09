@@ -1,0 +1,582 @@
+{
+  "title": "Corporate strategy and investor evidence for ACM v2.0",
+  "as_of": "2026-12-09",
+  "model_commit": "5fd87f81fc412dc7600bb3c224eab14188927859",
+  "status": "Research intake for review. No human sign-off or parameter calibration.",
+  "usage": "Each value has a source_id resolving to a primary URL, period, denominator, unit and evidence class. Observed financials and contractual terms describe published quantities. Company-defined metrics, guidance and policy ceilings carry official_claim. Missing means unavailable for the specified use in the cited material. Some sources support qualitative cases only.",
+  "sources": [
+    {
+      "id": "cts",
+      "publisher": "Konstantin F. Pilz and Saif M. Khan",
+      "document": "A US-China Net Assessment in AI Compute",
+      "vintage": "2026-12-03",
+      "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf",
+      "locator": "Tables E1, E2 and F1, printed pp. 100–101 and 109"
+    },
+    {
+      "id": "fed",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "document": "The AI Buildout and the Economy: Publicly Available Data to Assess AI's Impact, Accessible Data",
+      "vintage": "2026-07-17",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-accessible-20260717.htm",
+      "locator": "Figure 7 data and note"
+    },
+    {
+      "id": "asml",
+      "publisher": "ASML",
+      "document": "2025 Annual Report",
+      "vintage": "FY2025",
+      "url": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf",
+      "locator": "Printed p. 53, financial performance KPIs"
+    },
+    {
+      "id": "tsmc",
+      "publisher": "TSMC",
+      "document": "Fourth quarter 2025 earnings call transcript",
+      "vintage": "2026-01-15",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-01/51d09df96cd89ac19d65af39032b038dc2896a24/TSMC%204Q25%20Transcript.pdf",
+      "locator": "FY2025 financial summary and advanced packaging Q&A, including company correction"
+    },
+    {
+      "id": "micron",
+      "publisher": "Micron Technology",
+      "document": "Fourth-quarter and full-year fiscal 2025 results",
+      "vintage": "2025-09-23",
+      "url": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx",
+      "locator": "Quarterly Business Unit Financial Results"
+    },
+    {
+      "id": "nvidia",
+      "publisher": "NVIDIA",
+      "document": "First quarter fiscal 2026 financial results",
+      "vintage": "2025-05-28",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2026/",
+      "locator": "Opening paragraphs, H20 charge"
+    },
+    {
+      "id": "amazon",
+      "publisher": "Amazon.com",
+      "document": "2025 Form 10-K",
+      "vintage": "FY2025, filed 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "locator": "Note 1, changes in estimates and property and equipment"
+    },
+    {
+      "id": "aws",
+      "publisher": "Amazon.com",
+      "document": "Fourth quarter results including full year 2025",
+      "vintage": "FY2025, released 2026",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx",
+      "locator": "Full Year 2025 and AWS highlights"
+    },
+    {
+      "id": "core-10k",
+      "publisher": "CoreWeave",
+      "document": "2025 Form 10-K",
+      "vintage": "FY2025, filed 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "locator": "Customer concentration and Note 2, Revenue"
+    },
+    {
+      "id": "core-8k",
+      "publisher": "CoreWeave",
+      "document": "Form 8-K reporting the September 9, 2025 order",
+      "vintage": "2025-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm",
+      "locator": "Item 1.01, NVIDIA MSA and order form"
+    },
+    {
+      "id": "anthropic",
+      "publisher": "Anthropic, PBC",
+      "document": "Final prospectus, Form 424B4",
+      "vintage": "2026-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "locator": "Financial summary for Q3 2026 and notes pp. F-21–F-22, Revenue Recognition"
+    },
+    {
+      "id": "alibaba",
+      "publisher": "Alibaba Group",
+      "document": "Fiscal year 2026 Form 20-F",
+      "vintage": "FY ended 2026-03-31",
+      "url": "https://data.alibabagroup.com/ecms-files/1514386754/8b1bf7fc-dc6b-4630-8759-45945e93dfac/2026%20SEC%20Form%2020-F.pdf#page=143",
+      "locator": "Segment information before inter-segment elimination"
+    },
+    {
+      "id": "shanghai",
+      "publisher": "Shanghai Municipal Commission of Economy and Informatization",
+      "document": "上海市进一步扩大人工智能应用的若干措施",
+      "vintage": "2025-07-28",
+      "url": "https://www.shanghai.gov.cn/rgznsj/20250729/fdd4f7549f904cd7905e3a0a0629ffe1.html",
+      "locator": "Items 1–2, 沪经信智〔2025〕489号"
+    },
+    {
+      "id": "accenture",
+      "publisher": "Accenture",
+      "document": "Q4 FY25 earnings presentation",
+      "vintage": "2025-09",
+      "url": "https://investor.accenture.com/~/media/Files/A/Accenture-IR-V3/quarterly-earnings/2025/q4-fy-25/acn-fourth-quarter-fiscal-2025-earnings-presentation.pdf#page=9",
+      "locator": "Slide 9, Advanced AI"
+    },
+    {
+      "id": "aep",
+      "publisher": "AEP Ohio",
+      "document": "Data Center Tariff",
+      "vintage": "2025-07-09 order and subsequent implementation",
+      "url": "https://www.aepohio.com/company/about/rates/data-center-tariff/",
+      "locator": "Letter of Agreement, customer cancellation or delay before energization"
+    },
+    {
+      "id": "routing",
+      "publisher": "Mert Demirer, Andrey Fradkin and Nadav Tadelis",
+      "document": "The Emerging Market for Intelligence: How Firms Buy and Sell AI",
+      "vintage": "2026 summer",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/jep.20261506",
+      "locator": "OpenRouter B2B inference sample, supplementary replication package"
+    },
+    {
+      "id": "workflow",
+      "publisher": "Erik Brynjolfsson, Danielle Li and Lindsey Raymond",
+      "document": "Generative AI at Work",
+      "vintage": "2025",
+      "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+      "locator": "Issues resolved per hour, agent-level field study"
+    },
+    {
+      "id": "aspen",
+      "publisher": "Aspen Technology",
+      "document": "2024 Form 10-K",
+      "vintage": "FY ended 2024-06-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1897982/000189798224000053/azpn-20240630.htm",
+      "locator": "Business, term licenses, maintenance and revenue recognition"
+    },
+    {
+      "id": "mlperf",
+      "publisher": "MLCommons",
+      "document": "MLPerf Inference v5.1 results",
+      "vintage": "2025-09-09",
+      "url": "https://mlcommons.org/2025/09/mlperf-inference-v5-1-results/",
+      "locator": "Inference scenarios including interactive latency constraints"
+    },
+    {
+      "id": "bea",
+      "publisher": "Bureau of Economic Analysis",
+      "document": "Activities of U.S. Multinational Enterprises, 2024",
+      "vintage": "2026",
+      "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
+      "locator": "Parent and affiliate operating and value-added tables"
+    }
+  ],
+  "observations": [
+    {
+      "id": "us25",
+      "source_id": "cts",
+      "entity": "US",
+      "period": "end-2025",
+      "metric": "compute accessible to entities",
+      "value": 5.5,
+      "unit": "million B300-equivalents",
+      "denominator": "Entities grouped by headquarters, 8-bit compute accessible worldwide",
+      "evidence_class": "estimated",
+      "scope_note": "Separate source vintage from model opening quarter.",
+      "published_interval": {
+        "coverage_pct": 80,
+        "low": 3.9,
+        "high": 7.2
+      }
+    },
+    {
+      "id": "cn25",
+      "source_id": "cts",
+      "entity": "China",
+      "period": "end-2025",
+      "metric": "compute accessible to entities",
+      "value": 0.95,
+      "unit": "million B300-equivalents",
+      "denominator": "Entities grouped by headquarters, 8-bit compute accessible worldwide",
+      "evidence_class": "estimated",
+      "scope_note": "Separate source vintage from model opening quarter.",
+      "published_interval": {
+        "coverage_pct": 80,
+        "low": 0.67,
+        "high": 1.34
+      }
+    },
+    {
+      "id": "us26",
+      "source_id": "cts",
+      "entity": "US",
+      "period": "end-2026",
+      "metric": "compute accessible to entities",
+      "value": 17,
+      "unit": "million B300-equivalents",
+      "denominator": "Entities grouped by headquarters, 8-bit compute accessible worldwide",
+      "evidence_class": "estimated",
+      "scope_note": "Separate source vintage from model opening quarter.",
+      "published_interval": {
+        "coverage_pct": 80,
+        "low": 12,
+        "high": 22
+      }
+    },
+    {
+      "id": "cn26",
+      "source_id": "cts",
+      "entity": "China",
+      "period": "end-2026",
+      "metric": "compute accessible to entities",
+      "value": 2.1,
+      "unit": "million B300-equivalents",
+      "denominator": "Entities grouped by headquarters, 8-bit compute accessible worldwide",
+      "evidence_class": "estimated",
+      "scope_note": "Separate source vintage from model opening quarter.",
+      "published_interval": {
+        "coverage_pct": 80,
+        "low": 1.4,
+        "high": 2.9
+      }
+    },
+    {
+      "id": "cnrisk",
+      "source_id": "cts",
+      "entity": "China",
+      "period": "end-2026",
+      "metric": "remote compute at risk",
+      "value": 15,
+      "unit": "%",
+      "denominator": "Total compute used by Chinese companies, 8-bit B300e basis",
+      "evidence_class": "estimated",
+      "scope_note": "Exposure under the source scenario. Realized contractual loss requires subsequent evidence.",
+      "published_interval": {
+        "coverage_pct": 80,
+        "low": 8,
+        "high": 24
+      }
+    },
+    {
+      "id": "asml-margin",
+      "source_id": "asml",
+      "entity": "ASML",
+      "period": "FY2025",
+      "metric": "operating margin",
+      "value": 34.6,
+      "unit": "%",
+      "denominator": "Income from operations / consolidated net sales",
+      "evidence_class": "observed",
+      "scope_note": "Company-wide US GAAP."
+    },
+    {
+      "id": "asml-service",
+      "source_id": "asml",
+      "entity": "ASML",
+      "period": "FY2025",
+      "metric": "net service and field option sales",
+      "value": 8.2,
+      "unit": "EUR billion",
+      "denominator": "All ASML service and field option sales for the year",
+      "evidence_class": "observed",
+      "scope_note": "Includes upgrades. Service gross profit is a separate variable."
+    },
+    {
+      "id": "tsmc-margin",
+      "source_id": "tsmc",
+      "entity": "TSMC",
+      "period": "FY2025",
+      "metric": "operating margin",
+      "value": 50.8,
+      "unit": "%",
+      "denominator": "Consolidated operating income / consolidated revenue",
+      "evidence_class": "observed",
+      "scope_note": "Company-wide."
+    },
+    {
+      "id": "tsmc-capex",
+      "source_id": "tsmc",
+      "entity": "TSMC",
+      "period": "FY2025",
+      "metric": "capital expenditure",
+      "value": 40.9,
+      "unit": "USD billion",
+      "denominator": "Consolidated capital spending during year",
+      "evidence_class": "observed",
+      "scope_note": "Growth and replacement capital are combined."
+    },
+    {
+      "id": "tsmc-packaging",
+      "source_id": "tsmc",
+      "entity": "TSMC",
+      "period": "FY2025",
+      "metric": "advanced packaging share of revenue",
+      "value": 10,
+      "unit": "%",
+      "denominator": "TSMC total revenue",
+      "evidence_class": "official_claim",
+      "scope_note": "Management's corrected historical disclosure says slightly over ten percent. Value is a lower bound.",
+      "comparison": ">"
+    },
+    {
+      "id": "micron-margin",
+      "source_id": "micron",
+      "entity": "Micron Cloud Memory Business Unit",
+      "period": "FY2025 Q4",
+      "metric": "operating margin",
+      "value": 48,
+      "unit": "%",
+      "denominator": "Cloud Memory Business Unit revenue in the quarter",
+      "evidence_class": "observed",
+      "scope_note": "Business unit contains several products. HBM-only margin remains unknown."
+    },
+    {
+      "id": "nvidia-charge",
+      "source_id": "nvidia",
+      "entity": "Nvidia",
+      "period": "FY2026 Q1 ending 2025-04-27",
+      "metric": "H20 excess inventory and purchase obligation charge",
+      "value": 4.5,
+      "unit": "USD billion",
+      "denominator": "Quarter's recognized H20-related charge",
+      "evidence_class": "observed",
+      "scope_note": "Balance-sheet exposure from licensing shock. A charge can differ from cash paid or lost sales."
+    },
+    {
+      "id": "amazon-life",
+      "source_id": "amazon",
+      "entity": "Amazon",
+      "period": "effective 2025-01-01",
+      "metric": "revised accounting life",
+      "value": 5,
+      "unit": "years",
+      "denominator": "Subset of servers and networking equipment previously assigned six years",
+      "evidence_class": "official_claim",
+      "scope_note": "Management's accounting estimate. Hardware resale value and economic life require separate evidence."
+    },
+    {
+      "id": "amazon-da",
+      "source_id": "amazon",
+      "entity": "Amazon",
+      "period": "FY2025",
+      "metric": "incremental depreciation and amortization expense from life change",
+      "value": 1.4,
+      "unit": "USD billion",
+      "denominator": "Effect on yearly company D&A of shortening specified subset's life",
+      "evidence_class": "observed",
+      "scope_note": "Primarily AWS. Accounting effect disclosed in Note 1."
+    },
+    {
+      "id": "aws-income",
+      "source_id": "aws",
+      "entity": "AWS",
+      "period": "FY2025",
+      "metric": "segment operating income",
+      "value": 45.6,
+      "unit": "USD billion",
+      "denominator": "AWS segment during fiscal year",
+      "evidence_class": "observed",
+      "scope_note": "Includes the broad cloud business."
+    },
+    {
+      "id": "aws-sales",
+      "source_id": "aws",
+      "entity": "AWS",
+      "period": "FY2025",
+      "metric": "segment net sales",
+      "value": 128.7,
+      "unit": "USD billion",
+      "denominator": "AWS segment during fiscal year",
+      "evidence_class": "observed",
+      "scope_note": "Use with same-period AWS operating income."
+    },
+    {
+      "id": "core-ms",
+      "source_id": "core-10k",
+      "entity": "CoreWeave",
+      "period": "FY2025",
+      "metric": "largest customer revenue share",
+      "value": 67,
+      "unit": "%",
+      "denominator": "Microsoft revenue / CoreWeave total revenue",
+      "evidence_class": "observed",
+      "scope_note": "Approximate. Contractual payer can aggregate many ultimate users."
+    },
+    {
+      "id": "core-committed",
+      "source_id": "core-10k",
+      "entity": "CoreWeave",
+      "period": "FY2025",
+      "metric": "revenue related to commitments",
+      "value": 98,
+      "unit": "%",
+      "denominator": "Revenue related to commitments / total recognized revenue",
+      "evidence_class": "observed",
+      "scope_note": "Includes early delivery. Physical utilization and ultimate consumption are separate."
+    },
+    {
+      "id": "core-order",
+      "source_id": "core-8k",
+      "entity": "CoreWeave / Nvidia",
+      "period": "order signed 2025-09-09",
+      "metric": "initial value of residual capacity order",
+      "value": 6.3,
+      "unit": "USD billion",
+      "denominator": "Order form under master services agreement",
+      "evidence_class": "observed",
+      "scope_note": "Executed contract value. Purchases depend on delivery, availability and unsold capacity. Nvidia also supplies GPUs and holds equity."
+    },
+    {
+      "id": "lab-margin",
+      "source_id": "anthropic",
+      "entity": "Anthropic",
+      "period": "quarter ended 2026-09-30",
+      "metric": "operating margin",
+      "value": -3,
+      "unit": "%",
+      "denominator": "Consolidated operating income / revenue",
+      "evidence_class": "observed",
+      "scope_note": "Quarterly financial summary, rounding as published. Operating income differs from economic profit."
+    },
+    {
+      "id": "lab-adjusted",
+      "source_id": "anthropic",
+      "entity": "Anthropic",
+      "period": "quarter ended 2026-09-30",
+      "metric": "adjusted operating margin",
+      "value": 15,
+      "unit": "%",
+      "denominator": "Adjusted operating income / revenue",
+      "evidence_class": "official_claim",
+      "scope_note": "Management-defined non-GAAP reconciliation. Preserve alongside reported operating margin."
+    },
+    {
+      "id": "ali-cloud",
+      "source_id": "alibaba",
+      "entity": "Alibaba Cloud Intelligence Group",
+      "period": "FY ended 2026-03-31",
+      "metric": "segment revenue before inter-segment elimination",
+      "value": 158132,
+      "unit": "RMB million",
+      "denominator": "Cloud Intelligence Group segment, before consolidation",
+      "evidence_class": "observed",
+      "scope_note": "Includes broader cloud services. Group-wide eliminations cannot be assigned entirely to cloud."
+    },
+    {
+      "id": "sh-vouchers",
+      "source_id": "shanghai",
+      "entity": "Shanghai municipality",
+      "period": "policy issued 2025-07-28",
+      "metric": "announced compute voucher programme amount",
+      "value": 600,
+      "unit": "RMB million",
+      "denominator": "Municipal compute voucher programme",
+      "evidence_class": "official_claim",
+      "scope_note": "Policy envelope. Publicly specified subsidy and realized redemptions have different denominators."
+    },
+    {
+      "id": "sh-rent",
+      "source_id": "shanghai",
+      "entity": "Shanghai municipality",
+      "period": "policy issued 2025-07-28",
+      "metric": "maximum city-level rental subsidy rate",
+      "value": 30,
+      "unit": "%",
+      "denominator": "Eligible intelligent-compute rental costs under city measure",
+      "evidence_class": "official_claim",
+      "scope_note": "Ceiling. Joint city-district measures can have different terms.",
+      "comparison": "<="
+    },
+    {
+      "id": "acn-revenue",
+      "source_id": "accenture",
+      "entity": "Accenture",
+      "period": "FY ended 2025-08-31",
+      "metric": "advanced AI revenue",
+      "value": 2.7,
+      "unit": "USD billion",
+      "denominator": "Company-defined advanced AI business, fiscal-year revenue",
+      "evidence_class": "official_claim",
+      "scope_note": "Management category covers a range of services. Margin and client benefits require other records."
+    },
+    {
+      "id": "acn-bookings",
+      "source_id": "accenture",
+      "entity": "Accenture",
+      "period": "FY ended 2025-08-31",
+      "metric": "advanced AI bookings",
+      "value": 5.9,
+      "unit": "USD billion",
+      "denominator": "Company-defined advanced AI business, fiscal-year bookings",
+      "evidence_class": "official_claim",
+      "scope_note": "Different contract cohorts contribute to this year's revenues and bookings."
+    },
+    {
+      "id": "aep-liability",
+      "source_id": "aep",
+      "entity": "AEP Ohio qualifying data-center customer",
+      "period": "2025 tariff settlement implementation",
+      "metric": "pre-energization cost reimbursement upon triggering event",
+      "value": 100,
+      "unit": "%",
+      "denominator": "Ohio Power buildout costs covered by the letter of agreement",
+      "evidence_class": "observed",
+      "scope_note": "Written term on cancellation or delay beyond twelve months before target energization. Cash recovered depends on events and collectability."
+    },
+    {
+      "id": "endcash",
+      "source_id": "core-8k",
+      "entity": "CoreWeave / Nvidia",
+      "period": "scope of cited source",
+      "metric": "unaffiliated end-use cash for backstopped capacity",
+      "value": null,
+      "unit": "USD",
+      "denominator": "Same contracted capacity and delivered service period",
+      "evidence_class": "missing",
+      "scope_note": "Filing establishes the order, without a trace to downstream cash for this cohort."
+    },
+    {
+      "id": "renew",
+      "source_id": "aspen",
+      "entity": "Industrial software buyers",
+      "period": "scope of cited source",
+      "metric": "renewal premium after model substitution",
+      "value": null,
+      "unit": "%",
+      "denominator": "Same validated workflow, service rights, volume and renewal cohort",
+      "evidence_class": "missing",
+      "scope_note": "The filing establishes licensing structure. Matched substitution and renewal contracts are needed."
+    },
+    {
+      "id": "sh-redemption",
+      "source_id": "shanghai",
+      "entity": "Shanghai voucher recipients",
+      "period": "scope of cited source",
+      "metric": "buyer-funded cash on voucher-supported rentals",
+      "value": null,
+      "unit": "RMB",
+      "denominator": "Same recipient, invoice and paid voucher claim",
+      "evidence_class": "missing",
+      "scope_note": "The cited notice establishes programme terms. An invoice-to-redemption match is required."
+    },
+    {
+      "id": "task-cost",
+      "source_id": "workflow",
+      "entity": "Customer support deployment",
+      "period": "scope of cited source",
+      "metric": "all-in cost per accepted resolution",
+      "value": null,
+      "unit": "currency per resolution",
+      "denominator": "Model, human review and integration cost / accepted outcomes on same tasks",
+      "evidence_class": "missing",
+      "scope_note": "Study measures issues resolved per hour. Paired invoices and serving costs are needed for this comparison."
+    },
+    {
+      "id": "lab-fee",
+      "source_id": "anthropic",
+      "entity": "Cloud marketplace",
+      "period": "scope of cited source",
+      "metric": "realized channel fee rate",
+      "value": null,
+      "unit": "%",
+      "denominator": "Fees paid / customer billings for a specified marketplace and period",
+      "evidence_class": "missing",
+      "scope_note": "The issuer discloses principal status, pricing responsibility and channel fees. This source does not identify channel-specific realized take rates."
+    }
+  ]
+}

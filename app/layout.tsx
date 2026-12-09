@@ -39,11 +39,11 @@ const ibmPlexMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "AI Conversion Model (ACM v2.0)",
+    default: "AI Conversion Model (ACM v2.1)",
     template: "%s · AI Conversion Model"
   },
   description:
-    "How usable AI compute, strategic allocation, physical supply chains, and governance convert frontier capability into national outcomes (2025–2040)."
+    "How usable AI compute, strategic allocation, physical supply chains, and governance convert frontier capability into national outcomes (2026 Q4–2040 Q4)."
 };
 
 export default function RootLayout({

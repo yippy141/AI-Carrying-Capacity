@@ -11,13 +11,13 @@ export default function DomainsIndexPage() {
     <main className="acm2-page" id="main-content" style={{ paddingTop: "2.75rem", paddingBottom: "4rem" }}>
       <p className="acm2-kicker">Domain Dossiers · Empirical Anchors &amp; Delivery Paths</p>
       <h1 className="acm2-h1" style={{ fontSize: "clamp(2rem, 3.8vw, 3rem)", maxWidth: "28ch" }}>
-        Five domains, five conversion clocks
+        Five strategic sectors and their delivery constraints
       </h1>
       <p className="acm2-lead" style={{ fontSize: "1.12rem", marginTop: "0.85rem" }}>
-        Each dossier tracks the primary evidence, six-part delivery-time breakdown, US–China
-        structural asymmetry, and explicit missing measurements behind the model. Note: quantum
+        Each dossier documents the primary empirical sources, six-stage delivery parameterization,
+        US–China structural context, and explicit missing measurements behind ACM v2.1. Quantum
         computing is deliberately excluded from the quantitative engine because software benchmark
-        horizons show no demonstrated transfer to fault-tolerant logical qubits.
+        progress shows no demonstrated transfer to fault-tolerant logical qubits.
       </p>
 
       <div style={{ marginTop: "2.5rem", borderTop: "2px solid var(--v2-rule-strong)" }}>
@@ -43,7 +43,7 @@ export default function DomainsIndexPage() {
                   <Link className="acm2-btn acm2-btn-primary" href={`/domains/${d.slug}`}>
                     Open dossier
                   </Link>
-                  <Link className="acm2-btn" href={`/model?v=2&preset=baseline-dec-2026&view=delivery&domain=${dId}`}>
+                  <Link className="acm2-btn" href={`/model?v=2.1&preset=baseline-dec-2026&view=delivery&domain=${dId}`}>
                     Simulate delivery path ↗
                   </Link>
                 </div>
