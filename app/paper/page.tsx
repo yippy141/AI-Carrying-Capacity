@@ -1,3 +1,5 @@
-import {StrategicStudy} from '@/components/futures/StrategicStudy';
-export const metadata={title:'Strategic futures — paper'};
-export default function Paper(){return <StrategicStudy paper/>;}
+import { redirect } from "next/navigation";
+
+export default function LegacyPaperRedirect() {
+  redirect("/");
+}

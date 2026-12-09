@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "READER_EDITION_MODE=review-preview next dev --webpack --hostname 127.0.0.1",
-    "build": "node --experimental-strip-types scripts/build_reader.ts",
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "build:legacy-reader": "node --experimental-strip-types scripts/build_reader.ts",
     "start": "next start --hostname 127.0.0.1",
     "lint": "python3 scripts/validate_design_placeholders.py && eslint . --max-warnings=0",
     "test:design": "python3 -m unittest scripts/validate_design_placeholders_test.py",

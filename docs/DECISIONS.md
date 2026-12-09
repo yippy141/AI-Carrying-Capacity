@@ -1,5 +1,11 @@
 # Decision Log
 
+## 2026-12-09 (2): Release build pipeline, legacy route redirects, research archive & history log
+
+Decision: Switch `npm run build` to `next build --webpack` (preserving the September script as `build:legacy-reader`), redirect legacy `sf-alpha` draft routes (`/assumptions`, `/narrative`, `/about`, `/paper`) cleanly to ACM v2 equivalents, remove `X-Robots-Tag: noindex, nofollow` so shared links and previews can be read, update `.github/workflows/ci.yml` for ACM v2 checks, archive 24 related historical Deep Research reports (`May–Nov 2026`) in `research/deep-research/archive/`, and record the full six-month iteration log in `docs/PROJECT_HISTORY.md`.
+
+Reasoning: The September `release/first-reader-edition` fail-closed gate deliberately aborted Vercel production builds on merge using stale *"Frontier Is Not Fate"* string assertions. Owner explicitly authorized merging and pushing ACM v2.0 to `main`, importing related historical background reports (excluding 30 unrelated personal/project reports), and pruning stale duplicate worktrees while preserving Git branch refs (`codex/acm-commissioning`, `archive/dec-8-main-snapshot`).
+
 ## 2026-12-09: Consolidate onto AI Conversion Model (ACM v2.0) and retire "Frontier Is Not Fate"
 
 Decision: Retire the tagline/title "Frontier Is Not Fate" in favor of **AI Conversion Model (ACM)** as the canonical product name; adopt `feat/acm-v2-flagship` with a 4-route warm-paper editorial print-instrument UI, endogenous R&D compute allocation (5 buckets + VCAD 20% cap), 4-layer CTS/state-command denominator switcher, 3 selectable structural rivals (`bottleneck_ces`, `broad_automation`, `cohort_queue`), and explicit parameter tags (`observed`, `estimated`, `official_claim`, `prior`, `missing`).

@@ -1,2 +1,5 @@
-import {StrategicStudy} from '@/components/futures/StrategicStudy';
-export default function Home(){return <StrategicStudy/>;}
+import { redirect } from "next/navigation";
+
+export default function LegacyNarrativeRedirect() {
+  redirect("/");
+}
