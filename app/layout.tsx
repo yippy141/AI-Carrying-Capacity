@@ -1,35 +1,49 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
+const newsreader = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" }
+  ],
   variable: "--font-newsreader",
-  weight: ["500", "600"]
+  display: "swap"
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2", weight: "600", style: "normal" }
+  ],
   variable: "--font-inter",
-  weight: ["400", "500", "600"]
+  display: "swap"
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" }
+  ],
   variable: "--font-ibm-plex-mono",
-  weight: ["400", "500"]
+  display: "swap"
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Frontier Is Not Fate",
-    template: "%s | Frontier Is Not Fate"
+    default: "AI Conversion Model (ACM v2.0)",
+    template: "%s · AI Conversion Model"
   },
   description:
-    "An interactive study of when advanced AI becomes national power — and when infrastructure, institutions, and organization flatten the return. Built on the AI Conversion Atlas evidence system."
+    "How usable AI compute, strategic allocation, physical supply chains, and governance convert frontier capability into national outcomes (2025–2040)."
 };
 
 export default function RootLayout({
@@ -42,7 +56,10 @@ export default function RootLayout({
       className={`${newsreader.variable} ${inter.variable} ${ibmPlexMono.variable}`}
       lang="en"
     >
-      <body>
+      <body className="acm2-body">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <SiteHeader />
         {children}
         <SiteFooter />

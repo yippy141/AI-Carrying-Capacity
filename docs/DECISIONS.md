@@ -1,5 +1,17 @@
 # Decision Log
 
+## 2026-12-09 (2): Release build pipeline, legacy route redirects, research archive & history log
+
+Decision: Switch `npm run build` to `next build --webpack` (preserving the September script as `build:legacy-reader`), redirect legacy `sf-alpha` draft routes (`/assumptions`, `/narrative`, `/about`, `/paper`) cleanly to ACM v2 equivalents, remove `X-Robots-Tag: noindex, nofollow` so shared links and previews can be read, update `.github/workflows/ci.yml` for ACM v2 checks, archive 24 related historical Deep Research reports (`May–Nov 2026`) in `research/deep-research/archive/`, and record the full six-month iteration log in `docs/PROJECT_HISTORY.md`.
+
+Reasoning: The September `release/first-reader-edition` fail-closed gate deliberately aborted Vercel production builds on merge using stale *"Frontier Is Not Fate"* string assertions. Owner explicitly authorized merging and pushing ACM v2.0 to `main`, importing related historical background reports (excluding 30 unrelated personal/project reports), and pruning stale duplicate worktrees while preserving Git branch refs (`codex/acm-commissioning`, `archive/dec-8-main-snapshot`).
+
+## 2026-12-09: Consolidate onto AI Conversion Model (ACM v2.0) and retire "Frontier Is Not Fate"
+
+Decision: Retire the tagline/title "Frontier Is Not Fate" in favor of **AI Conversion Model (ACM)** as the canonical product name; adopt `feat/acm-v2-flagship` with a 4-route warm-paper editorial print-instrument UI, endogenous R&D compute allocation (5 buckets + VCAD 20% cap), 4-layer CTS/state-command denominator switcher, 3 selectable structural rivals (`bottleneck_ces`, `broad_automation`, `cohort_queue`), and explicit parameter tags (`observed`, `estimated`, `official_claim`, `prior`, `missing`).
+
+Reasoning: Audits revealed altitude drift (shrinking grand strategy into adoption surveys, palletizing cartons, and weather-forecast replays — note NOAA reports AI weather forecasting uses ~0.3% of conventional physics compute) and verified structural flaws in v1 (`min(1)` compute clamp discarding surplus US compute in 33/41 quarters; copy-pasted grid/fusion CES parameters; empty opening pipelines). Calibrated judgmental priors with `p10/p50/p90` sensitivity allow modeling the macro question transparently without manufacturing false certainty.
+
 ## 2026-06-26: Use AI Conversion Atlas as repo identity
 
 Decision: Use "AI Conversion Atlas" as the product/repo identity.
@@ -820,3 +832,270 @@ genuinely independent and the consequence before it is scoped explicitly.
 Keeping unresolved rows non-point and keeping review dependencies distinct
 from draft-use eligibility makes the WP2 handoff auditable without falsely
 closing evidence or approval gates.
+
+## 2026-09-06: Authorize the finite first reader edition
+
+Adopt `RELEASE_SCOPE.md` for an informed AI-governance/policy reader: one study,
+paper/print, evidence and contribution statement. The objective is explainable
+research authorship and comprehension. Completing all C1–C8 rows, expert
+outreach, sixteen sectors, forecasts or scenarios is not a release dependency.
+New exact operational/fusion claims remain staged for the combined release
+review. Jinhua's personal passages and assistance statement await his final edit.
+
+## 2026-09-06: Preserve unresolved dimensions and label model assistance honestly
+
+Adopt schema 1.1: nullable selected S values for non-approved profiles, with one
+linked disposition per dimension and immutable underlying submissions. Carry
+only explicit historical S5 selections; agreements and recommendations alone
+are not new selections. No S definition or historical judgment changes.
+
+Amend the controlling display rule narrowly: model-generated `expert-coded`
+records display as “Analyst assessment · AI-assisted”, with draft status and
+actual human-review state separately visible. Preserve raw labels and model
+roles; no named specialist validation is implied. See METHOD_PROFILES and
+READER_EDITION_BOUNDARY. This edition does not expose a profile score wall.
+
+## 2026-09-06: End completed-package whole-app mutation bans
+
+Preserve original nested manifests and authority versions at the PR #42 base.
+Test historical digests against that snapshot; pin immutable research records
+and accepted register prefixes in current checks. Replace entire app/components/
+lib/public/content freezes with current schema, provenance, eligibility and
+PR changed-file scope checks. Completed source/coding work was authorized to
+freeze its own inputs, not permanently prohibit future authorized app work.
+Do not refresh historical expected hashes. Production publication remains gated
+by exact reachable uses and author review, not all archive TODOs.
+
+## 2026-09-06: Preserve the existing fonts and use a portable build
+
+Keep Newsreader, Inter and IBM Plex Mono, bundled from pinned Fontsource
+packages with OFL notices. This removes Google font fetches during build and
+reading. Use Next's supported webpack mode for build and local development because the installed Turbopack
+worker port is blocked in this execution environment even on the escalated
+attempt. This is a build-engine choice, not an application-framework rewrite.
+Patch audited dependencies; record the actual audit against the final lockfile.
+
+## 2026-09-06: Record existing automatic preview exposure
+
+The authorized branch push triggered the repository’s existing Vercel
+integration. Its branch-preview URL returned HTTP 302 to Vercel SSO without
+credentials on 6 September; no application content was served by that request.
+Correct the earlier local-only hosting assumption. Keep local binding, staged
+labels and publication gates. Do not add authentication, alter host/admin
+settings or treat a preview as a production release. All committed materials
+remain public through GitHub regardless of the preview host’s access control.
+
+## 2026-09-06: Revise draft PR #43 within the first-reader scope
+
+Continue the existing release branch from verified PR head
+`1dee9c186972d06b1e75ff92bb8ee192a9650d68`; no intervening commits were present.
+Keep the four scenes, shared paper/evidence views, raw histories and S definitions.
+The edition's empirical answer concerns access to specific AI tools versus no
+access, not the marginal effect of a model upgrade. Cross-study differences
+cannot isolate workflow effects. The new support-case actor map is an analytical
+attribution map, not a national outcome dataset. Its geography comes from the
+final QJE paper. Each scene pairs a useful result with mechanism, alternative
+and significance; source-supported mechanisms remain separate from hypotheses.
+
+The two study visuals normalize reported relative estimates to a reference of
+100 within each panel. They are not observed group means or a shared outcome.
+Retain METR's historical interval and February 2026 selection caveat. The new
+TCV schematic separates simulation training, fixed-policy physical control and
+post-experiment evaluation; other plant requirements are independent dependencies.
+Record its verified article-level CC BY 4.0 terms and asset exceptions without
+blanket-clearing software/data. Revised explanatory details remain under the
+same three staged exact-use records; no new promotion/gate package is created.
+
+Add one optional hypothetical project overhead, default zero, after the required
+tasks complete. Do not change the independent capacity example. Fixed station
+scale and a binding-station marker make changing assumptions legible. Keep the
+personal opening visible and provide editable Markdown in the existing author
+brief; real author reading, byline assent and permission remain pending.
+
+## 2026-09-06: Make the ordinary build fail closed in production
+
+All supported builds enter `scripts/build_reader.ts` through `npm run build`.
+Local/preview builds remain labelled review previews. `VERCEL_ENV=production`,
+`VERCEL_TARGET_ENV=production`, `--production`, or explicit publication mode
+requires publication preflight, publication-mode Next compilation and rendered
+output checks in that order. A conflicting preview request fails. Ambiguous
+Vercel target metadata fails. NODE_ENV alone describes optimization, not a
+hosting target. `build:publication` is an alias to the same entry point.
+
+Direct production `next build` is refused without the build pipeline context.
+The ordinary production entry fails on this release's real pending records.
+Synthetic temporary fixtures exercise source/use, author, byline and permission
+failures and the entire successful publication pipeline, including a deliberately
+corrupted output failure. They never approve the real records. Separately record
+byline assent in the existing release review object; this is not another gate
+package or an implied human approval.
+
+Merging this branch does not authorize publication. If Vercel runs the supported
+build with production target metadata on merge, it will refuse this pending
+edition; an explicit local production invocation behaves the same way. Existing
+hosted build-command/root/environment overrides have not been inspected, and
+hosting protection/admin settings are unchanged. Noindex remains indexing advice,
+not access control. Keep the existing historical snapshot, runtime/provenance and
+PR-scope checks; introduce no new whole-app hash freeze.
+
+## 2026-09-06: Restore the strategic-futures flagship (owner-directed scope change)
+
+The owner rejected the narrow reader-edition strategy, not merely its technical
+execution. The restored brief supersedes the restriction that national futures
+and scenarios wait until after the first release. Frontier Is Not Fate now asks
+when an advanced-AI lead becomes durable scientific, industrial or strategic
+power, how useful capability diffuses, and who benefits through roughly 2040.
+The four proposed futures are constructions to investigate, not approved
+predictions, probabilities or owner judgments. Preserve the useful PR #43 build,
+provenance and publication safeguards and retain the productivity study as
+supporting evidence at /work and /work/paper. No merge/publication is authorized.
+
+The existing eight coupling-edge dispositions and external-scenario crosswalk
+remain historical/accepted records. Their empirical display keeps equal widths,
+separate evidence/magnitude/confidence, and its second-order limit. A separately
+typed strategic prototype may now display multi-step future chains and feedback
+loops as explicit scenario constructions. Such composition does not upgrade an
+edge, establish compounded observed causality, produce a national score, or
+recode S1–S5. The new scenario JSON is derived presentation/assumption material,
+not a replacement canonical coupling or six-dimension external-premise ledger.
+
+Use four categorical controls: research feedback, useful-capability diffusion,
+process change, and political/investment settlement. Compare results from explicit
+rules and keep a pinned before-state. Their conditional outputs are qualitative;
+no percentages, resource totals or calibrated transition rates are invented.
+Competing priorities draw on a finite discretionary investment/implementation
+agenda; prioritizing one use displaces another. Input bottlenecks are not assumed
+interchangeable. Rupture/control failure can invalidate benign branches.
+
+Extend publication scope to the actual strategic routes and supporting study.
+New strategic text/source uses stay staged with author review not recorded;
+existing release-review permissions remain pending. Synthetic tests may approve
+only temporary copies. No new whole-app freeze, admin/protection change, forecast
+activation, portfolio change or broader module is authorized by this amendment.
+
+## 2026-09-09: Implement the full-V1 Batch A foundations on an isolated branch
+
+The current target is recorded once in RELEASE_SCOPE’s full-V1 amendment and
+cross-referenced in PROJECT_STATE. The attached product contract supplies the
+execution scope; the historical Master Strategy v3 supplies intent only. PR #43
+was verified draft/open/unmerged at the exact expected head
+`b6177e5c3a91f931f43b85381eddae67f5723339`, with no intervening changes.
+`product/full-v1` was created in a separate worktree from that commit. Main and
+`release/first-reader-edition` are preserved; no PR/hosting/approval mutation.
+
+Use a minimal versioned adapter inside `research/strategic-futures/full-v1/v1`
+for source uses, observations, actors, cases, assumptions and relationships.
+Crosswalk actual existing IDs; a contextual profile link never recodes a new
+application. The accepted eight coupling dispositions remain in METHOD_PROFILES;
+the specified standalone scenario ledger is absent and is not reconstructed.
+The separately labelled future-construction amendment supports these explicit
+feasibility paths without promoting empirical edge evidence or adding a method
+manifesto.
+
+Use SI workload resource ceilings and independent achieved-validation conditions;
+keep the disclosed H800 training account separate from H100 serving sensitivities.
+Use finished-magnet mass, qualified flow, reserved inventory and integrated
+robot delivery/operation accounting; no oxide conversion or cost-to-revenue
+inference. Three-valued requirements support alternative and joint routes.
+Independent access, ownership, deployment, fiscal/procurement, coordination and
+shock inputs replace the old political bundle in the new foundation, while the
+old prototype remains unchanged for Batch B integration. A finite agenda is
+allocated once; its units are stipulated, not calibrated fiscal coefficients.
+
+Original evidence, interventions, uncertain response, derived constraints and
+outcomes remain distinguishable in every trace. New presets and dates are
+proposals, not forecasts or owner adoption. Mechanical checks, AI-assisted
+retrieval and three actual read-only research lanes create no human review.
+The new loader defaults to publication refusal; current UI and production
+safeguards are retained. No new dependency, backend or public surface is needed.
+
+## 2026-09-19: EXEC-2026-09-19 — model-led V1 execution amendment
+
+Owner request: carry out Task 1 of the supplied 18 September model-led package,
+using its model/product specification as proposed scope. This is the **single
+execution amendment** for this batch. It changes product execution, not the
+existing authority order or historical method. PROJECT_STATE records its active
+checkpoint. The attachment is a proposed implementation to test; its forecasts,
+parameters and suggested conclusions are not the owner's beliefs or approval.
+
+Verified starting points: main `5dcf523e250b1989a92c034d8f4e40706df94051`, draft/open
+PR #43 `b6177e5c3a91f931f43b85381eddae67f5723339`, and clean, unpushed local
+`product/full-v1` at `fb67b41` (including implementation `ccec909`). Preserve all
+three. Continue the complete Batch A ancestry in isolated `codex/conversion-v1`.
+The old product-reset worktree has an uncommitted `next-env.d.ts`; do not touch it.
+Main's untracked `.worktrees/` and `test-results/` are also preserved.
+
+| Retained instruction/work | Changed execution under this amendment |
+| --- | --- |
+| METHOD_PROFILES, freshness, historical S/C codings, accepted couplings and review records | No recoding, ordinal-to-rate conversion, new authority hierarchy or national score. New cardinal parameters have units and separate model provenance. |
+| PR #43 engineering, evidence routes, bounded source uses, author/byline/publication gates | The essay and categorical rule graph become supporting history at `/narrative`; `/` and `/model` now use calculated trajectories. The rejected narrow essay strategy is not restored. |
+| 9 September full-V1 scope and substantive Batch A research/workbenches | Reuse its task boundaries and source lineage; independent calculators are not the computational center. A shared stock/pipeline/resource engine supplies all three pathways and policy cases. |
+| Broad national-capability question and four pathways | Three different technical outputs share actors, quarters, budgets, engineers, power and external supplier capacity. Political economy controls allocation/access/response; unmodeled welfare remains missing. |
+| Conditional future constructions and cautious evidence | Numeric throughput, capacity, resource differences and milestone dates are permitted when derived in comparable units. All new country portfolios and future transfer assumptions remain provisional, not observed country calibration. |
+| AFM/GATE as comparator mechanisms | Independently implement a one-way conditional extension. Import genuine METR historical data. Do not fabricate the requested AFM forecast, add duplicated upstream feedback, or claim coupled mode works. |
+| Local private review and publication controls | Commit coherent work locally. Do not push: this repository's known push-triggered hosting integration would create an external preview. Optional draft replacement PR is deferred; PR #43 remains unchanged, draft and unmerged. |
+
+Use one Python kernel, versioned JSON inputs/results and a typed frontend that
+renders saved outputs. No second TypeScript calculator. Three independently
+specified upstream paths plus a scenario grid expose parameter and structural
+sensitivity; no probability distributions are adopted. A matched workload
+benchmark anchors a compute reference; industrial hours and a selected materials
+campaign are scenario outcomes, not achieved national production or plant dates.
+
+Commission two actual read-only research lanes and one bounded numerical critic;
+one integration writer owns repository changes. Retain source/approval limitations
+and rejected candidate mappings. No paid services, monitoring, portfolio changes,
+external messages, merge, publication or hosting administration. Runtime provenance
+and substantive implementation limits are recorded in reports/conversion-v1.
+
+
+## 2026-09-22: EXEC-2026-09-22 — substantive AI Conversion Model continuation
+
+One execution amendment for the owner's latest implementation request and PM
+continuation. Rename current display only; preserve source titles, records,
+method hierarchy, ordinal codings, unpushed history and all human approvals.
+No source, forecast, scenario or belief is adopted by this amendment.
+
+Retain conversion-1.0.0 byte-for-byte. Implement conversion-2.0.0 as a separately
+versioned extension with the same physical units/stock conventions, explicit
+software-task passage/review/release queues, allocation schedules, conditional
+auxiliary-drive qualification and bounded cohort access. Use a one-way conditional
+horizon path; no duplicated AFM/GATE feedback or claimed August forecast recovery.
+Benchmark passage and historical API charges stay separate from provisional
+production transfer, reference-equivalent inference cost and deployment quality.
+Country-linked cases expose coverage and missing weights, never national scaling.
+
+The alternative route is a hypothetical programme for an FeN auxiliary-drive
+application, not an assertion that MatNex discovered Niron's technology. Stage
+success is stipulated, failed stages spend resources, and future kit procurement
+is bounded. The source's plant tonnage/2027 target is not an operating input.
+Access/affordability and purchaser funding constrain service; no wages, profit,
+reinvestment or welfare coefficient is inferred from tokens or accepted work.
+
+Use native controls and five views of the same run; both programmes are editable.
+An explicitly enabled loopback-only endpoint executes the sole Python kernel.
+Publication still requires the existing reviews plus an artifact-bound v2 review.
+Local ZIP bundles, reports and reproducible inputs are the PM handoff. No push,
+merge, publication, hosting changes, paid service or background work authorized.
+
+## 2026-10-15 — ACM flagship continuation from 82ef42d
+
+Owner accepted the PM reconciliation and authorized an isolated descendant,
+`codex/acm-flagship-v1`. The new macro workspace replaces `/` and `/model` only;
+retained v2 moves to `/model/programme`, earlier methods to `/methods/archive`.
+Historical registers and v1/v2 engines/tests remain unchanged.
+
+Adopt five separate domain stocks, corrected CES ceiling, normalized cognitive
+inputs, actor-relative speedup versus common-unit stock, independent TS/Python
+implementations, and the requested Euler P/D qualification pipeline. Permitting
+is a serial delay, not also a CES factor. Grid stock powers compute; fusion
+qualification does not. Bypass has a fixed elapsed qualification gate and explicit
+delay/failure sensitivity. Crossovers emerge from assumed inputs and are never
+acceptance targets. Country labels have no mathematical effect.
+
+All national coefficients are scenario assumptions. Adoption observations retain
+source-specific denominators and the NBS restriction. Frontier paths are exogenous;
+pacing outputs are structural task velocities, not welfare or offense/defense.
+The PM-requested pipeline has a mean residence time rather than a hard per-project
+waiting time; this distinction is visible in methods and chart interpretation.
+See `docs/ACM_FLAGSHIP.md` and `reports/acm-flagship-v1/REVIEW.md`.

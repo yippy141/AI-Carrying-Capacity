@@ -1,0 +1,745 @@
+{
+  "fixtureKind": "scenario_sensitivity_not_observation",
+  "selectedCaseId": "case-embodied",
+  "selectedActorId": "china-manufacturers",
+  "actorScopeNote": "Actor selection provides context only. These numerical assumptions are not calibrated Chinese or US capacities.",
+  "scenario": {
+    "id": "diffusion",
+    "title": "Usable substitutes and deployment",
+    "horizon": "2026–2040 stipulated exploration window; no derived event dates",
+    "actorRoles": {
+      "initial_lead": "google",
+      "independent_challenger": "deepseek",
+      "third_party": "third-country-buyers"
+    },
+    "overrides": {
+      "api_permission": "met",
+      "hosted_continuity": "met",
+      "task_validation": "met",
+      "task_throughput_validated": "met",
+      "trusted_evaluation": "met",
+      "experiment_capacity": "met",
+      "reinvest_savings": "met",
+      "local_data_fit": "met",
+      "workflow_integration": "met",
+      "service_quality_verified": "met",
+      "shock_active": "not_met",
+      "backlash": "not_met",
+      "initial_frontier_lead": "met",
+      "fresh_research_gains": "unknown",
+      "weights_permission": "met",
+      "independent_development": "met",
+      "local_stack_compatible": "met",
+      "qualified_substitute": "met",
+      "robot_task_validated": "met",
+      "ownership_concentrated": "met",
+      "price_pass_through": "met",
+      "demand_expands": "met",
+      "procurement_execution": "met"
+    },
+    "budget": {
+      "total": 100,
+      "research": 25,
+      "deployment": 40,
+      "procurement": 25,
+      "adjustment": 10
+    },
+    "note": "An independent Chinese developer and third-country buyers have alternatives. Concentrated ownership coexists with a stipulated competitive price channel; learning demand response remains explicit."
+  },
+  "baselineInputs": {
+    "compute": {
+      "workloadId": "v3-weight-residency-and-decode-sensitivity",
+      "mode": "serving",
+      "precision": "FP8",
+      "sparsity": "dense",
+      "deviceCount": 16,
+      "peakTflops": 1978.9,
+      "peakPrecision": "FP8",
+      "peakSparsity": "dense",
+      "memoryGB": 80,
+      "memoryBandwidthTBs": 3.35,
+      "devicePowerW": 700,
+      "operationsPerTask": 74000000000,
+      "bytesFromMemoryPerTask": 37000000000,
+      "residentBytes": 671000000000,
+      "communicationBytesPerTask": 1000000000,
+      "aggregateNetworkGBs": 100,
+      "parallelEfficiency": 0.5,
+      "usableMemoryFraction": 0.9,
+      "validatedSharding": "met",
+      "legalAccess": "met",
+      "softwareCompatible": "met",
+      "facilityPowerKW": 20,
+      "pue": 1.2,
+      "availabilityFraction": 0.8,
+      "seconds": 3600,
+      "achievedTasksPerSecond": null,
+      "pricePerDeviceHour": null,
+      "priceCurrency": null
+    },
+    "embodiment": {
+      "periodYears": 1,
+      "shipmentDemandPerYear": 10000,
+      "actuatorsPerRobot": 20,
+      "magnetKgPerActuator": 0.1,
+      "thriftingFraction": 0,
+      "grossMagnetCapacityKgPerYear": 40000,
+      "rampFraction": 0.75,
+      "qualificationYield": 0.8,
+      "competingQualifiedDemandKgPerYear": 10000,
+      "openingQualifiedInventoryKg": 2000,
+      "inventoryDrawKg": 1000,
+      "assemblyCapacityPerYear": 9000,
+      "integrationCapacityPerYear": 5000,
+      "openingInstalledRobots": 1000,
+      "retiredRobots": 100,
+      "uptime": 0.8,
+      "newCohortOperatingFraction": 0.5,
+      "hoursPerYear": 2000
+    },
+    "science": {
+      "controllerBudgetMicroseconds": 50,
+      "worstCaseControllerMicroseconds": 40,
+      "requiredFullPowerYears": 3,
+      "achievedAvailability": 0.75
+    },
+    "requiredComputeTasks": 100000,
+    "requiredDeliveredRobots": 6000,
+    "requiredRobotHours": 5000000
+  },
+  "changedInputs": {
+    "compute": {
+      "workloadId": "v3-weight-residency-and-decode-sensitivity",
+      "mode": "serving",
+      "precision": "FP8",
+      "sparsity": "dense",
+      "deviceCount": 16,
+      "peakTflops": 1978.9,
+      "peakPrecision": "FP8",
+      "peakSparsity": "dense",
+      "memoryGB": 80,
+      "memoryBandwidthTBs": 3.35,
+      "devicePowerW": 700,
+      "operationsPerTask": 74000000000,
+      "bytesFromMemoryPerTask": 37000000000,
+      "residentBytes": 671000000000,
+      "communicationBytesPerTask": 1000000000,
+      "aggregateNetworkGBs": 100,
+      "parallelEfficiency": 0.5,
+      "usableMemoryFraction": 0.9,
+      "validatedSharding": "met",
+      "legalAccess": "met",
+      "softwareCompatible": "met",
+      "facilityPowerKW": 20,
+      "pue": 1.2,
+      "availabilityFraction": 0.8,
+      "seconds": 3600,
+      "achievedTasksPerSecond": null,
+      "pricePerDeviceHour": null,
+      "priceCurrency": null
+    },
+    "embodiment": {
+      "periodYears": 1,
+      "shipmentDemandPerYear": 10000,
+      "actuatorsPerRobot": 20,
+      "magnetKgPerActuator": 0.1,
+      "thriftingFraction": 0,
+      "grossMagnetCapacityKgPerYear": 40000,
+      "rampFraction": 0.75,
+      "qualificationYield": 0.8,
+      "competingQualifiedDemandKgPerYear": 10000,
+      "openingQualifiedInventoryKg": 2000,
+      "inventoryDrawKg": 1000,
+      "assemblyCapacityPerYear": 9000,
+      "integrationCapacityPerYear": 8000,
+      "openingInstalledRobots": 1000,
+      "retiredRobots": 100,
+      "uptime": 0.8,
+      "newCohortOperatingFraction": 0.5,
+      "hoursPerYear": 2000
+    },
+    "science": {
+      "controllerBudgetMicroseconds": 50,
+      "worstCaseControllerMicroseconds": 40,
+      "requiredFullPowerYears": 3,
+      "achievedAvailability": 0.75
+    },
+    "requiredComputeTasks": 100000,
+    "requiredDeliveredRobots": 6000,
+    "requiredRobotHours": 5000000
+  },
+  "parameterProvenance": {
+    "compute.workloadId": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.mode": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.precision": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.sparsity": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.deviceCount": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.peakTflops": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-fp8"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.peakPrecision": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.peakSparsity": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.memoryGB": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-memory"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.memoryBandwidthTBs": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-bandwidth"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.devicePowerW": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-power"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.operationsPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Toy declared per-task traffic/operation accounting, inspired by active-parameter scale. Not disclosed V3 decode FLOPs or measured HBM traffic. Quality and batching not calibrated."
+    },
+    "compute.bytesFromMemoryPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Toy declared per-task traffic/operation accounting, inspired by active-parameter scale. Not disclosed V3 decode FLOPs or measured HBM traffic. Quality and batching not calibrated."
+    },
+    "compute.residentBytes": {
+      "basis": "derived_scenario",
+      "sourceIds": [
+        "obs-v3-parameters"
+      ],
+      "note": "Total parameters × stipulated one byte/parameter. Simplified nominal weight storage; quantization scales, higher-precision tensors, cache and runtime overhead excluded."
+    },
+    "compute.communicationBytesPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.aggregateNetworkGBs": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.parallelEfficiency": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.usableMemoryFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.validatedSharding": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.legalAccess": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.softwareCompatible": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.facilityPowerKW": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.pue": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.availabilityFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.seconds": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.achievedTasksPerSecond": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.pricePerDeviceHour": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.priceCurrency": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.periodYears": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.shipmentDemandPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.actuatorsPerRobot": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.magnetKgPerActuator": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.thriftingFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.grossMagnetCapacityKgPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.rampFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.qualificationYield": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.competingQualifiedDemandKgPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.openingQualifiedInventoryKg": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.inventoryDrawKg": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.assemblyCapacityPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.integrationCapacityPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.openingInstalledRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.retiredRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.uptime": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.newCohortOperatingFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.hoursPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "science.controllerBudgetMicroseconds": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-tcv-budget"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "science.worstCaseControllerMicroseconds": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "science.requiredFullPowerYears": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-dones-exposure"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "science.achievedAvailability": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "requiredComputeTasks": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    },
+    "requiredDeliveredRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    },
+    "requiredRobotHours": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    }
+  },
+  "explicitChange": {
+    "path": "embodiment.integrationCapacityPerYear",
+    "before": 5000,
+    "after": 8000,
+    "unit": "robots/year",
+    "basis": "scenario"
+  },
+  "before": {
+    "kind": "stipulated_sensitivity",
+    "magnetKgPerRobot": 2,
+    "annualDemandKg": 20000,
+    "qualifiedAnnualKg": 24000,
+    "residualFlowKg": 14000,
+    "availableKg": 15000,
+    "materialLimit": 7500,
+    "nonmaterialLimit": 5000,
+    "deliveries": 5000,
+    "closingInstalled": 5900,
+    "usefulRobotHours": 5440000,
+    "closingReservedInventoryKg": 1000,
+    "unusedAvailableMagnetKg": 5000,
+    "binding": [
+      "integration"
+    ],
+    "trace": [
+      {
+        "rule": "demand",
+        "formula": "shipments/year × actuators/robot × kg/actuator × (1 − thrifting)",
+        "value": 20000,
+        "unit": "kg finished magnets/year"
+      },
+      {
+        "rule": "supply",
+        "formula": "max(0, capacity × ramp × qualification yield − competing demand) × years + bounded inventory draw",
+        "value": 15000,
+        "unit": "kg qualified magnets"
+      },
+      {
+        "rule": "delivery",
+        "formula": "min(demand, material units, assembly, integration), rounded down to whole robots",
+        "value": 5000,
+        "unit": "robots delivered in period"
+      },
+      {
+        "rule": "use",
+        "formula": "(opening stock − retirements + deliveries × cohort operating fraction) × hours/year × years × uptime",
+        "value": 5440000,
+        "unit": "robot operating hours; no productivity equivalence"
+      }
+    ],
+    "limits": [
+      "All example material intensities and capacity allocations are scenario assumptions, not calibrated humanoid demand.",
+      "Competing demand is senior on new flow; inventory draw is separately reserved for modeled robots. Qualification yield applies once; recycling is excluded. Unused reserved supply is reported separately from undrawn inventory.",
+      "Zero magnet mass permits a substitute form factor only by stipulation; no cost/reliability equivalence is implied.",
+      "Retirements are assumed at period start; cohort operating fraction specifies average in-period operation. No robot-hour is automatically a labor-hour or welfare gain."
+    ]
+  },
+  "after": {
+    "kind": "stipulated_sensitivity",
+    "magnetKgPerRobot": 2,
+    "annualDemandKg": 20000,
+    "qualifiedAnnualKg": 24000,
+    "residualFlowKg": 14000,
+    "availableKg": 15000,
+    "materialLimit": 7500,
+    "nonmaterialLimit": 8000,
+    "deliveries": 7500,
+    "closingInstalled": 8400,
+    "usefulRobotHours": 7440000,
+    "closingReservedInventoryKg": 1000,
+    "unusedAvailableMagnetKg": 0,
+    "binding": [
+      "magnets"
+    ],
+    "trace": [
+      {
+        "rule": "demand",
+        "formula": "shipments/year × actuators/robot × kg/actuator × (1 − thrifting)",
+        "value": 20000,
+        "unit": "kg finished magnets/year"
+      },
+      {
+        "rule": "supply",
+        "formula": "max(0, capacity × ramp × qualification yield − competing demand) × years + bounded inventory draw",
+        "value": 15000,
+        "unit": "kg qualified magnets"
+      },
+      {
+        "rule": "delivery",
+        "formula": "min(demand, material units, assembly, integration), rounded down to whole robots",
+        "value": 7500,
+        "unit": "robots delivered in period"
+      },
+      {
+        "rule": "use",
+        "formula": "(opening stock − retirements + deliveries × cohort operating fraction) × hours/year × years × uptime",
+        "value": 7440000,
+        "unit": "robot operating hours; no productivity equivalence"
+      }
+    ],
+    "limits": [
+      "All example material intensities and capacity allocations are scenario assumptions, not calibrated humanoid demand.",
+      "Competing demand is senior on new flow; inventory draw is separately reserved for modeled robots. Qualification yield applies once; recycling is excluded. Unused reserved supply is reported separately from undrawn inventory.",
+      "Zero magnet mass permits a substitute form factor only by stipulation; no cost/reliability equivalence is implied.",
+      "Retirements are assumed at period start; cohort operating fraction specifies average in-period operation. No robot-hour is automatically a labor-hour or welfare gain."
+    ]
+  },
+  "outcomeBefore": {
+    "id": "industrial_service",
+    "state": "not_met",
+    "kind": "outcome",
+    "explanation": "Qualified delivery plus integration, operation and task acceptance permits the scoped robotic service.",
+    "children": [
+      {
+        "id": "all",
+        "kind": "expression",
+        "operator": "all",
+        "state": "not_met",
+        "explanation": "Joint prerequisites.",
+        "children": [
+          {
+            "id": "material_delivery_envelope",
+            "state": "not_met",
+            "kind": "scenario_stipulation",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Computed necessary envelope from the separately displayed workbench trace. Material, assembly, demand and integration arithmetic permits the specified delivery volume."
+          },
+          {
+            "id": "material_operating_envelope",
+            "state": "met",
+            "kind": "scenario_stipulation",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Computed necessary envelope from the separately displayed workbench trace. Cohort/uptime arithmetic permits the specified operating-hour volume."
+          },
+          {
+            "id": "robot_task_validated",
+            "state": "met",
+            "kind": "uncertain_response",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Scenario diffusion: Selected form factor passes task reliability/safety/customer acceptance. Historical evidence remains attached as context, not proof of this future value."
+          },
+          {
+            "id": "deployment_funded",
+            "state": "met",
+            "kind": "intervention",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Scenario diffusion: Deployment has positive finite budget allocation; adequacy remains separate. Historical evidence remains attached as context, not proof of this future value."
+          },
+          {
+            "id": "not",
+            "kind": "expression",
+            "operator": "not",
+            "state": "met",
+            "explanation": "Negation preserves unknown.",
+            "children": [
+              {
+                "id": "shock_active",
+                "state": "not_met",
+                "kind": "scenario_stipulation",
+                "basis": "scenario",
+                "evidenceIds": [],
+                "explanation": "Scenario diffusion: A disruptive event interrupts the scoped physical/cooperative inputs. Historical evidence remains attached as context, not proof of this future value."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "outcomeAfter": {
+    "id": "industrial_service",
+    "state": "met",
+    "kind": "outcome",
+    "explanation": "Qualified delivery plus integration, operation and task acceptance permits the scoped robotic service.",
+    "children": [
+      {
+        "id": "all",
+        "kind": "expression",
+        "operator": "all",
+        "state": "met",
+        "explanation": "Joint prerequisites.",
+        "children": [
+          {
+            "id": "material_delivery_envelope",
+            "state": "met",
+            "kind": "scenario_stipulation",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Computed necessary envelope from the separately displayed workbench trace. Material, assembly, demand and integration arithmetic permits the specified delivery volume."
+          },
+          {
+            "id": "material_operating_envelope",
+            "state": "met",
+            "kind": "scenario_stipulation",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Computed necessary envelope from the separately displayed workbench trace. Cohort/uptime arithmetic permits the specified operating-hour volume."
+          },
+          {
+            "id": "robot_task_validated",
+            "state": "met",
+            "kind": "uncertain_response",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Scenario diffusion: Selected form factor passes task reliability/safety/customer acceptance. Historical evidence remains attached as context, not proof of this future value."
+          },
+          {
+            "id": "deployment_funded",
+            "state": "met",
+            "kind": "intervention",
+            "basis": "scenario",
+            "evidenceIds": [],
+            "explanation": "Scenario diffusion: Deployment has positive finite budget allocation; adequacy remains separate. Historical evidence remains attached as context, not proof of this future value."
+          },
+          {
+            "id": "not",
+            "kind": "expression",
+            "operator": "not",
+            "state": "met",
+            "explanation": "Negation preserves unknown.",
+            "children": [
+              {
+                "id": "shock_active",
+                "state": "not_met",
+                "kind": "scenario_stipulation",
+                "basis": "scenario",
+                "evidenceIds": [],
+                "explanation": "Scenario diffusion: A disruptive event interrupts the scoped physical/cooperative inputs. Historical evidence remains attached as context, not proof of this future value."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "countercase": {
+    "change": "Double gross magnet capacity while retaining original integration",
+    "result": {
+      "kind": "stipulated_sensitivity",
+      "magnetKgPerRobot": 2,
+      "annualDemandKg": 20000,
+      "qualifiedAnnualKg": 48000,
+      "residualFlowKg": 38000,
+      "availableKg": 39000,
+      "materialLimit": 19500,
+      "nonmaterialLimit": 5000,
+      "deliveries": 5000,
+      "closingInstalled": 5900,
+      "usefulRobotHours": 5440000,
+      "closingReservedInventoryKg": 1000,
+      "unusedAvailableMagnetKg": 29000,
+      "binding": [
+        "integration"
+      ],
+      "trace": [
+        {
+          "rule": "demand",
+          "formula": "shipments/year × actuators/robot × kg/actuator × (1 − thrifting)",
+          "value": 20000,
+          "unit": "kg finished magnets/year"
+        },
+        {
+          "rule": "supply",
+          "formula": "max(0, capacity × ramp × qualification yield − competing demand) × years + bounded inventory draw",
+          "value": 39000,
+          "unit": "kg qualified magnets"
+        },
+        {
+          "rule": "delivery",
+          "formula": "min(demand, material units, assembly, integration), rounded down to whole robots",
+          "value": 5000,
+          "unit": "robots delivered in period"
+        },
+        {
+          "rule": "use",
+          "formula": "(opening stock − retirements + deliveries × cohort operating fraction) × hours/year × years × uptime",
+          "value": 5440000,
+          "unit": "robot operating hours; no productivity equivalence"
+        }
+      ],
+      "limits": [
+        "All example material intensities and capacity allocations are scenario assumptions, not calibrated humanoid demand.",
+        "Competing demand is senior on new flow; inventory draw is separately reserved for modeled robots. Qualification yield applies once; recycling is excluded. Unused reserved supply is reported separately from undrawn inventory.",
+        "Zero magnet mass permits a substitute form factor only by stipulation; no cost/reliability equivalence is implied.",
+        "Retirements are assumed at period start; cohort operating fraction specifies average in-period operation. No robot-hour is automatically a labor-hour or welfare gain."
+      ]
+    }
+  },
+  "instructions": "Keep this scenario visually distinct from observed IFR data. Show changed input, binding constraint, deliveries, operating hours and full conditional outcome trace. No national calibrated result."
+}

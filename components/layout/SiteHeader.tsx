@@ -1,41 +1,35 @@
-import Link from "next/link";
+"use client";
 
-const navItems = [
-  { href: "/", label: "Study" },
-  { href: "/findings", label: "Findings" },
-  { href: "/evidence", label: "Evidence" },
-  { href: "/forecasts", label: "Forecasts" },
-  { href: "/methods", label: "Methods" }
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NAV_ITEMS = [
+  { href: "/", label: "Study", match: (p: string) => p === "/" },
+  { href: "/model", label: "Model", match: (p: string) => p.startsWith("/model") },
+  { href: "/domains", label: "Domains", match: (p: string) => p.startsWith("/domains") },
+  { href: "/evidence", label: "Evidence", match: (p: string) => p.startsWith("/evidence") }
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname() ?? "/";
   return (
-    <header className="border-b border-hairline bg-paper">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 py-[18px] sm:px-8">
-        <Link className="focus-ring inline-flex w-fit items-baseline" href="/">
-          <span className="font-display text-[19px] font-semibold leading-none">
-            Frontier Is Not Fate
-          </span>
+    <header className="acm2-header">
+      <div className="acm2-header-inner">
+        <Link className="acm2-brand" href="/">
+          <span className="acm2-brand-title">AI Conversion Model</span>
+          <span className="acm2-brand-tag">v2.0 · Dec 2026</span>
         </Link>
-        <div className="flex flex-wrap items-baseline justify-end gap-x-6 gap-y-3">
-          <nav aria-label="Primary navigation">
-            <ul className="flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-ink-soft">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  className="focus-ring"
-                  href={item.href}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            </ul>
-          </nav>
-          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">
-            v1.1
-          </span>
-        </div>
+        <nav aria-label="Primary navigation" className="acm2-nav">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              aria-current={item.match(pathname) ? "page" : undefined}
+              href={item.href}
+              key={item.href}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   );

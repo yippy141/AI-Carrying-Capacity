@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "full-v1-baseline-1",
+  "verifiedDate": "2026-09-09",
+  "repository": "yippy141/AI-Carrying-Capacity",
+  "prNumber": 43,
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "expectedHead": "b6177e5c3a91f931f43b85381eddae67f5723339",
+  "actualHead": "b6177e5c3a91f931f43b85381eddae67f5723339",
+  "subsequentCommits": [],
+  "method": "Read-only GitHub get_pr_info connector; local refs inspected",
+  "baseBranch": "release/first-reader-edition",
+  "implementationBranch": "product/full-v1",
+  "preservedMain": "5dcf523e250b1989a92c034d8f4e40706df94051",
+  "readOnlyLanes": [
+    "compute_research",
+    "embodiment_fusion",
+    "political_economy"
+  ],
+  "writer": "root integrator",
+  "humanReview": "not_recorded",
+  "publicationAuthorized": false
+}

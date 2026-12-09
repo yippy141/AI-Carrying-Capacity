@@ -5,14 +5,20 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    name: Validate app and evidence guardrails
+    name: Validate ACM v2 app, parity engine, and evidence guardrails
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,53 +40,20 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Lint
+      - name: Lint and placeholder guardrail
         run: npm run lint
 
-      - name: Test evidence logic
-        run: npm run test:evidence
+      - name: ACM v2 engine and TS-Python parity tests (< 1e-9)
+        run: npm run test:acm:v2
 
-      - name: Build
+      - name: Build production bundle
         run: npm run build
-
-      - name: Test adoption-depth validator
-        run: python3 -m unittest scripts/validate_adoption_depth_test.py
 
       - name: Test design-reference placeholder validator
         run: npm run test:design
 
-      - name: Test Structural Profiles worksheet validator
-        run: python3 -m unittest scripts/validate_structural_profiles_worksheet_test.py
-
-      - name: Validate Structural Profiles worksheet package
-        run: python3 scripts/validate_structural_profiles_worksheet.py
-
-      - name: Validate Structural Profiles reconciliation package
-        run: python3 scripts/validate_structural_profiles_reconciliation.py
-
-      - name: Test fusion evidence package
-        run: python3 -m unittest scripts/validate_fusion_evidence_test.py
-
-      - name: Test fusion source-promotion and downstream source guards
-        run: python3 -m unittest scripts/validate_fusion_source_promotion_test.py
-
-      - name: Validate fusion source promotion
-        run: python3 scripts/validate_fusion_source_promotion.py
-
-      - name: Test fusion domain review guardrails
-        run: python3 -m unittest scripts/validate_fusion_domain_review_test.py
-
-      - name: Validate fusion domain review package
-        run: python3 scripts/validate_fusion_domain_review.py
-
-      - name: Test targeted S5 adjudication guardrails
-        run: python3 -m unittest scripts/validate_targeted_s5_adjudication_test.py
-
-      - name: Validate targeted S5 adjudication package
-        run: python3 scripts/validate_targeted_s5_adjudication.py
-
-      - name: Validate fusion evidence package
-        run: python3 scripts/validate_fusion_evidence.py
+      - name: Test adoption-depth validator
+        run: python3 -m unittest scripts/validate_adoption_depth_test.py
 
       - name: Validate adoption-depth observations
         run: python3 scripts/validate_adoption_depth.py
@@ -93,6 +66,3 @@ jobs:
 
       - name: Validate indicator catalog
         run: python3 scripts/validate_indicator_catalog.py
-
-      - name: Check private-preview readiness
-        run: python3 scripts/check_launch_readiness.py --mode private-preview

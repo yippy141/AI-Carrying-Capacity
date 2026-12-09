@@ -1,0 +1,614 @@
+[
+  {
+    "id": "obs-v3-tokens",
+    "actorId": "deepseek",
+    "value": 14800000000000.0,
+    "unit": "pretraining tokens",
+    "period": "2024 final V3 run",
+    "definition": "Pretraining token total",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "Abstract",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-v3-pretrain",
+    "actorId": "deepseek",
+    "value": 2664000,
+    "unit": "H800 GPU-hours",
+    "period": "2024 final V3 run",
+    "definition": "Allocated pretraining accelerator hours",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "Table 1",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-v3-extension",
+    "actorId": "deepseek",
+    "value": 119000,
+    "unit": "H800 GPU-hours",
+    "period": "2024 final V3 run",
+    "definition": "Context-extension accelerator hours",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "Table 1",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-v3-post",
+    "actorId": "deepseek",
+    "value": 5000,
+    "unit": "H800 GPU-hours",
+    "period": "2024 final V3 run",
+    "definition": "Posttraining accelerator hours",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "Table 1",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-v3-gpus",
+    "actorId": "deepseek",
+    "value": 2048,
+    "unit": "H800 GPUs",
+    "period": "2024 final V3 run",
+    "definition": "Training cluster device allocation",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "\u00a73.1",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-v3-parameters",
+    "actorId": "deepseek",
+    "value": 671000000000.0,
+    "unit": "parameters",
+    "period": "V3 v2",
+    "definition": "Total parameters, not activated subset",
+    "sourceIds": [
+      "v1-src-v3"
+    ],
+    "locator": "Abstract",
+    "evidenceType": "producer_report",
+    "limit": "H800 final training allocation; excludes earlier research/ablations. Serving configurations are disclosed units, not universal minima.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-h100-memory",
+    "actorId": "nvidia",
+    "value": 80,
+    "unit": "GB/device (decimal)",
+    "period": "SXM; checked 2026-09-09",
+    "definition": "Advertised memory capacity",
+    "sourceIds": [
+      "v1-src-h100"
+    ],
+    "locator": "Product Specifications, SXM column and sparsity footnote",
+    "evidenceType": "vendor_specification",
+    "limit": "Peaks and configured TDP, not achieved task throughput; NVLink total bandwidth is not one-way inter-node bandwidth.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-h100-bandwidth",
+    "actorId": "nvidia",
+    "value": 3.35,
+    "unit": "TB/s/device (decimal)",
+    "period": "SXM; checked 2026-09-09",
+    "definition": "Advertised HBM bandwidth",
+    "sourceIds": [
+      "v1-src-h100"
+    ],
+    "locator": "Product Specifications, SXM column and sparsity footnote",
+    "evidenceType": "vendor_specification",
+    "limit": "Peaks and configured TDP, not achieved task throughput; NVLink total bandwidth is not one-way inter-node bandwidth.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-h100-power",
+    "actorId": "nvidia",
+    "value": 700,
+    "unit": "W/device",
+    "period": "SXM; checked 2026-09-09",
+    "definition": "Up-to configurable device TDP",
+    "sourceIds": [
+      "v1-src-h100"
+    ],
+    "locator": "Product Specifications, SXM column and sparsity footnote",
+    "evidenceType": "vendor_specification",
+    "limit": "Peaks and configured TDP, not achieved task throughput; NVLink total bandwidth is not one-way inter-node bandwidth.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-h100-fp8",
+    "actorId": "nvidia",
+    "value": 1978.9,
+    "unit": "dense FP8 TFLOP/s/device",
+    "period": "H100 whitepaper v1.04",
+    "definition": "Dense tensor peak; excludes structured-sparse multiplier",
+    "sourceIds": [
+      "v1-src-h100-wp"
+    ],
+    "locator": "Printed p.20 Table 1; pp.23\u201324; p.47",
+    "evidenceType": "vendor_specification",
+    "limit": "Dense/sparse conventions must match actual operations. PDF table visually checked by read-only research lane.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-alpha-kernel",
+    "actorId": "google",
+    "value": 23,
+    "unit": "percent kernel speedup",
+    "period": "2025 report",
+    "definition": "Reported speedup of scoped kernel",
+    "sourceIds": [
+      "v1-src-alpha"
+    ],
+    "locator": "Enhancing AI training and inference",
+    "evidenceType": "producer_report",
+    "limit": "Kernel and whole-run percentages have different denominators. No recurring growth rate.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-alpha-total",
+    "actorId": "google",
+    "value": 1,
+    "unit": "percent whole training-time reduction",
+    "period": "2025 report",
+    "definition": "Reported end-to-end Gemini training saving",
+    "sourceIds": [
+      "v1-src-alpha"
+    ],
+    "locator": "Enhancing AI training and inference",
+    "evidenceType": "producer_report",
+    "limit": "Kernel and whole-run percentages have different denominators. No recurring growth rate.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-china-manufacturers-flow",
+    "actorId": "china-manufacturers",
+    "value": 295000,
+    "unit": "industrial robots/year",
+    "period": "2024",
+    "definition": "Annual industrial robot installations; rounded publisher release",
+    "sourceIds": [
+      "v1-src-ifr"
+    ],
+    "locator": "p.1 lead and US/China comparison",
+    "evidenceType": "industry_statistics",
+    "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-china-manufacturers-stock",
+    "actorId": "china-manufacturers",
+    "value": 2027200,
+    "unit": "operational industrial robots",
+    "period": "2024 year-end",
+    "definition": "Operational stock",
+    "sourceIds": [
+      "v1-src-ifr"
+    ],
+    "locator": "p.1 lead and US/China comparison",
+    "evidenceType": "industry_statistics",
+    "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-china-manufacturers-density",
+    "actorId": "china-manufacturers",
+    "value": 166,
+    "unit": "robots/10,000 manufacturing workers",
+    "period": "2024; revised April 2026",
+    "definition": "Density using publisher revised employment denominator",
+    "sourceIds": [
+      "v1-src-ifr-density"
+    ],
+    "locator": "Robot density by region",
+    "evidenceType": "industry_statistics",
+    "limit": "China denominator revision changes intensity comparison; preserve older vintage.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-us-manufacturers-flow",
+    "actorId": "us-manufacturers",
+    "value": 34200,
+    "unit": "industrial robots/year",
+    "period": "2024",
+    "definition": "Annual industrial robot installations; rounded publisher release",
+    "sourceIds": [
+      "v1-src-ifr"
+    ],
+    "locator": "p.1 lead and US/China comparison",
+    "evidenceType": "industry_statistics",
+    "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-us-manufacturers-stock",
+    "actorId": "us-manufacturers",
+    "value": 393700,
+    "unit": "operational industrial robots",
+    "period": "2024 year-end",
+    "definition": "Operational stock",
+    "sourceIds": [
+      "v1-src-ifr"
+    ],
+    "locator": "p.1 lead and US/China comparison",
+    "evidenceType": "industry_statistics",
+    "limit": "Installation flow and operational stock differ; neither is hours, productivity or humanoid adoption.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-us-manufacturers-density",
+    "actorId": "us-manufacturers",
+    "value": 307,
+    "unit": "robots/10,000 manufacturing workers",
+    "period": "2024; revised April 2026",
+    "definition": "Density using publisher revised employment denominator",
+    "sourceIds": [
+      "v1-src-ifr-density"
+    ],
+    "locator": "Robot density by region",
+    "evidenceType": "industry_statistics",
+    "limit": "China denominator revision changes intensity comparison; preserve older vintage.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-us-2025-flow",
+    "actorId": "us-manufacturers",
+    "value": 38000,
+    "unit": "industrial robots/year",
+    "period": "2025 preliminary",
+    "definition": "Preliminary annual installations; no matched China observation",
+    "sourceIds": [
+      "v1-src-ifr-2025"
+    ],
+    "locator": "Lead; United States vs. China",
+    "evidenceType": "industry_statistics",
+    "limit": "Matched Chinese preliminary count not published in this source; its China estimate is unused.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-china-2025-flow",
+    "actorId": "china-manufacturers",
+    "value": null,
+    "unit": "industrial robots/year",
+    "period": "2025 preliminary",
+    "definition": "Matched China count missing in inspected release",
+    "sourceIds": [
+      "v1-src-ifr-2025"
+    ],
+    "locator": "Lead; United States vs. China",
+    "evidenceType": "missing",
+    "limit": "Matched Chinese preliminary count not published in this source; its China estimate is unused.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-re-mining",
+    "actorId": "china-suppliers",
+    "value": 60,
+    "unit": "percent of global stage output",
+    "period": "2024",
+    "definition": "Share of magnet-rare-earth mining",
+    "sourceIds": [
+      "v1-src-iea-re"
+    ],
+    "locator": "Concentration; robotics demand; financing and qualification paragraphs",
+    "evidenceType": "institutional_analysis",
+    "limit": "Different mining/refining/magnet denominators. Scenarios beyond 2030 are not observed demand. CC BY 4.0; original exhibit identifies changes.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-re-refining",
+    "actorId": "china-suppliers",
+    "value": 91,
+    "unit": "percent of global stage output",
+    "period": "2024",
+    "definition": "Share of refining",
+    "sourceIds": [
+      "v1-src-iea-re"
+    ],
+    "locator": "Concentration; robotics demand; financing and qualification paragraphs",
+    "evidenceType": "institutional_analysis",
+    "limit": "Different mining/refining/magnet denominators. Scenarios beyond 2030 are not observed demand. CC BY 4.0; original exhibit identifies changes.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-re-magnets",
+    "actorId": "china-suppliers",
+    "value": 94,
+    "unit": "percent of global stage output",
+    "period": "2024",
+    "definition": "Share of permanent-magnet production",
+    "sourceIds": [
+      "v1-src-iea-re"
+    ],
+    "locator": "Concentration; robotics demand; financing and qualification paragraphs",
+    "evidenceType": "institutional_analysis",
+    "limit": "Different mining/refining/magnet denominators. Scenarios beyond 2030 are not observed demand. CC BY 4.0; original exhibit identifies changes.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-tcv-frequency",
+    "actorId": "tcv",
+    "value": 10000,
+    "unit": "Hz",
+    "period": "2022 publication",
+    "definition": "Controller loop frequency",
+    "sourceIds": [
+      "v1-src-tcv"
+    ],
+    "locator": "Methods: Tokamak \u00e0 Configuration Variable; Deployment; Figure 1",
+    "evidenceType": "experimental_result",
+    "limit": "TCV only. This run read publisher-indexed Methods; direct Nature retrieval failed. Existing verified source identity and staged use restrictions retained.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-tcv-budget",
+    "actorId": "tcv",
+    "value": 50,
+    "unit": "microseconds",
+    "period": "2022 publication",
+    "definition": "Allocated algorithm execution budget inside loop",
+    "sourceIds": [
+      "v1-src-tcv"
+    ],
+    "locator": "Methods: Tokamak \u00e0 Configuration Variable; Deployment; Figure 1",
+    "evidenceType": "experimental_result",
+    "limit": "TCV only. This run read publisher-indexed Methods; direct Nature retrieval failed. Existing verified source identity and staged use restrictions retained.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-east-pulse",
+    "actorId": "east",
+    "value": 1066,
+    "unit": "seconds",
+    "period": "2025-01-20 event",
+    "definition": "Reported H-mode pulse duration",
+    "sourceIds": [
+      "v1-src-east"
+    ],
+    "locator": "Body paragraphs 1\u20133",
+    "evidenceType": "official_facility_report",
+    "limit": "Header differs from historical bank publication date 2025-01-20; preserve bank. Pulse is not AI attribution, net electricity or plant availability.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-dones-dose",
+    "actorId": "dones",
+    "value": 50,
+    "unit": "dpa",
+    "period": "2025 design target",
+    "definition": "Irradiation dose target for scoped specimen volume",
+    "sourceIds": [
+      "v1-src-dones"
+    ],
+    "locator": "PDF p.1 paragraphs 1\u20132",
+    "evidenceType": "programme_design_target",
+    "limit": "Dose/volume/exposure and 2034 operation are design targets, not completed exposure. HTML 403; publisher-export PDF retrieved.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-dones-volume",
+    "actorId": "dones",
+    "value": 100,
+    "unit": "cm^3",
+    "period": "2025 design target",
+    "definition": "Volume at scoped dose target",
+    "sourceIds": [
+      "v1-src-dones"
+    ],
+    "locator": "PDF p.1 paragraphs 1\u20132",
+    "evidenceType": "programme_design_target",
+    "limit": "Dose/volume/exposure and 2034 operation are design targets, not completed exposure. HTML 403; publisher-export PDF retrieved.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-dones-exposure",
+    "actorId": "dones",
+    "value": 3,
+    "unit": "full-power years",
+    "period": "2025 design target",
+    "definition": "Exposure duration associated with dose/volume target",
+    "sourceIds": [
+      "v1-src-dones"
+    ],
+    "locator": "PDF p.1 paragraphs 1\u20132",
+    "evidenceType": "programme_design_target",
+    "limit": "Dose/volume/exposure and 2034 operation are design targets, not completed exposure. HTML 403; publisher-export PDF retrieved.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-cfs-plasma",
+    "actorId": "cfs",
+    "value": "To-do",
+    "unit": "milestone state",
+    "period": "checked 2026-09-09",
+    "definition": "Company page first-plasma milestone",
+    "sourceIds": [
+      "v1-src-cfs"
+    ],
+    "locator": "HTS, first plasma and net-energy milestone cards",
+    "evidenceType": "producer_status",
+    "limit": "HTS milestone marked Done; first plasma/net energy To-do. No independent system validation.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-qje-output",
+    "actorId": "support-workers",
+    "value": 15,
+    "unit": "percent issues resolved/hour gain",
+    "period": "fall 2020 / winter 2021 rollout",
+    "definition": "Rounded average assistant-access effect in source",
+    "sourceIds": [
+      "v1-src-qje"
+    ],
+    "locator": "\u00a7III.B\u2013C; Table II col.3; \u00a7V.C/Figure V; \u00a7VI.B",
+    "evidenceType": "quasi_experimental_result",
+    "limit": "One firm/subcontractors; most workers in Philippines serving US customers; staggered rollout not randomized; no causal hiring/wage effect.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-canaries-high",
+    "actorId": "us-young-workers",
+    "value": -11,
+    "unit": "percent employment change",
+    "period": "November 2022\u2013June 2026",
+    "definition": "Ages 22\u201325; top two AI-exposure quintiles; rounded descriptive change",
+    "sourceIds": [
+      "v1-src-canaries"
+    ],
+    "locator": "Printed p.3/Figure 3; \u00a72.4 p.16; \u00a7\u00a74.1\u20134.2 pp.25\u201326",
+    "evidenceType": "observational_analysis",
+    "limit": "ADP payroll sample ages 22\u201325. Descriptive changes; composition/education/pretrends and weaker national-survey evidence limit attribution. Earlier 13/16% regression estimates are different estimands.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-canaries-low",
+    "actorId": "us-young-workers",
+    "value": 10,
+    "unit": "percent employment change",
+    "period": "November 2022\u2013June 2026",
+    "definition": "Ages 22\u201325; bottom three AI-exposure quintiles; rounded descriptive change",
+    "sourceIds": [
+      "v1-src-canaries"
+    ],
+    "locator": "Printed p.3/Figure 3; \u00a72.4 p.16; \u00a7\u00a74.1\u20134.2 pp.25\u201326",
+    "evidenceType": "observational_analysis",
+    "limit": "ADP payroll sample ages 22\u201325. Descriptive changes; composition/education/pretrends and weaker national-survey evidence limit attribution. Earlier 13/16% regression estimates are different estimands.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-gsa-use",
+    "actorId": "gsa",
+    "value": 3959,
+    "unit": "employees using at least once",
+    "period": "2025-03-21\u20132025-04-25",
+    "definition": "GSA chat users during evaluation",
+    "sourceIds": [
+      "v1-src-gsa-use"
+    ],
+    "locator": "What We Evaluated; What We Learned",
+    "evidenceType": "administrative_observation",
+    "limit": "At-least-once use is extensive use, not repeated integration or service productivity.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-gsa-share",
+    "actorId": "gsa",
+    "value": 35,
+    "unit": "percent of GSA employees",
+    "period": "2025-03-21\u20132025-04-25",
+    "definition": "Approximate at-least-once usage share",
+    "sourceIds": [
+      "v1-src-gsa-use"
+    ],
+    "locator": "What We Evaluated; What We Learned",
+    "evidenceType": "administrative_observation",
+    "limit": "At-least-once use is extensive use, not repeated integration or service productivity.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  },
+  {
+    "id": "obs-asml-optics",
+    "actorId": "asml",
+    "value": "ASML identifies Carl Zeiss SMT as sole supplier of specified critical optics.",
+    "unit": "disclosed supplier relationship",
+    "period": "2025 annual report",
+    "definition": "Supplier qualification/production dependency, not an estimate of political leverage",
+    "sourceIds": [
+      "v1-src-asml"
+    ],
+    "locator": "Printed p.69, Operations: critical suppliers",
+    "evidenceType": "producer_risk_disclosure",
+    "limit": "Corporate disclosure; no measured disruption probability, substitute lead time or concession effect.",
+    "reviewStatus": "staged",
+    "humanReview": "not_recorded",
+    "lastVerified": "2026-09-09"
+  }
+]

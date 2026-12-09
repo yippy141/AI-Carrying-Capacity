@@ -1,0 +1,5 @@
+
+> ai-conversion-atlas@0.1.0 lint
+> python3 scripts/validate_design_placeholders.py && eslint . --max-warnings=0
+
+Design-reference placeholder validation passed.

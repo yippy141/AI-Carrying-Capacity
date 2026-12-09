@@ -1,0 +1,106 @@
+{
+  "version": "assumptions-v2-2026-09-22",
+  "status": "provisional model assumptions",
+  "author_adopted": false,
+  "not_jinhua_beliefs": true,
+  "probabilities": "No route discovery or political-event probability is estimated",
+  "constants": {
+    "schedules": {
+      "balanced": [
+        [
+          0.1,
+          0.55,
+          0.15,
+          0.2
+        ],
+        [
+          0.15,
+          0.3,
+          0.25,
+          0.3
+        ]
+      ],
+      "research-first": [
+        [
+          0.3,
+          0.3,
+          0.2,
+          0.2
+        ],
+        [
+          0.35,
+          0.15,
+          0.25,
+          0.25
+        ]
+      ],
+      "infrastructure-first": [
+        [
+          0.05,
+          0.7,
+          0.1,
+          0.15
+        ],
+        [
+          0.05,
+          0.5,
+          0.25,
+          0.2
+        ]
+      ],
+      "deployment-first": [
+        [
+          0.05,
+          0.35,
+          0.15,
+          0.45
+        ],
+        [
+          0.05,
+          0.15,
+          0.25,
+          0.55
+        ]
+      ]
+    },
+    "schedule_transition_year": 2031,
+    "engineering_work_hours_per_year": 1800,
+    "power_pathway_shares": [
+      0.25,
+      0.15,
+      0.6
+    ],
+    "expansion_pathway_shares": [
+      0.45,
+      0.3,
+      0.25
+    ],
+    "software_review_share_of_qualification": 0.45,
+    "software_triage_share_of_operation": 0.35,
+    "software_inference_reservation": 0.2,
+    "research_inference_reservation": 0.05,
+    "energy_cash_reservation": 0.65,
+    "route_lab_power_MW": 0.05,
+    "industry_hours_per_cell_year": 4000,
+    "industry_availability": 0.8,
+    "industry_demand_ceiling_cell_hours_per_year": 300000,
+    "science_availability": 0.7,
+    "research_reference_tokens_per_engineer_year": 10000000000.0,
+    "route_proposal_productivity_rule": "1 + max(0, task passage - anchor passage), only proposal stage",
+    "shared": {
+      "source_slots": 1.0,
+      "source_ready": 2032.0,
+      "service_capacity": 30.0,
+      "service_access": 1.0,
+      "shock": false,
+      "shock_start": 2030.0,
+      "shock_end": 2033.0,
+      "shock_access": 0.2,
+      "substitute": false,
+      "adaptation_delay": 1.0
+    },
+    "no_source_capacity_reclamation": "Booked time shares unused by a cash/power-limited actor are not reallocated in the same interval; not actual dose consumption."
+  },
+  "uncertainty": "Sensitivity ranges are not probability distributions",
+  "specialist_review": "not recorded"
+}

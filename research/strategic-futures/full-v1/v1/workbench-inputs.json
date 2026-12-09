@@ -1,0 +1,355 @@
+{
+  "inputs": {
+    "compute": {
+      "workloadId": "v3-weight-residency-and-decode-sensitivity",
+      "mode": "serving",
+      "precision": "FP8",
+      "sparsity": "dense",
+      "deviceCount": 16,
+      "peakTflops": 1978.9,
+      "peakPrecision": "FP8",
+      "peakSparsity": "dense",
+      "memoryGB": 80,
+      "memoryBandwidthTBs": 3.35,
+      "devicePowerW": 700,
+      "operationsPerTask": 74000000000.0,
+      "bytesFromMemoryPerTask": 37000000000.0,
+      "residentBytes": 671000000000.0,
+      "communicationBytesPerTask": 1000000000.0,
+      "aggregateNetworkGBs": 100,
+      "parallelEfficiency": 0.5,
+      "usableMemoryFraction": 0.9,
+      "validatedSharding": "met",
+      "legalAccess": "met",
+      "softwareCompatible": "met",
+      "facilityPowerKW": 20,
+      "pue": 1.2,
+      "availabilityFraction": 0.8,
+      "seconds": 3600,
+      "achievedTasksPerSecond": null,
+      "pricePerDeviceHour": null,
+      "priceCurrency": null
+    },
+    "embodiment": {
+      "periodYears": 1,
+      "shipmentDemandPerYear": 10000,
+      "actuatorsPerRobot": 20,
+      "magnetKgPerActuator": 0.1,
+      "thriftingFraction": 0,
+      "grossMagnetCapacityKgPerYear": 40000,
+      "rampFraction": 0.75,
+      "qualificationYield": 0.8,
+      "competingQualifiedDemandKgPerYear": 10000,
+      "openingQualifiedInventoryKg": 2000,
+      "inventoryDrawKg": 1000,
+      "assemblyCapacityPerYear": 9000,
+      "integrationCapacityPerYear": 5000,
+      "openingInstalledRobots": 1000,
+      "retiredRobots": 100,
+      "uptime": 0.8,
+      "newCohortOperatingFraction": 0.5,
+      "hoursPerYear": 2000
+    },
+    "science": {
+      "controllerBudgetMicroseconds": 50,
+      "worstCaseControllerMicroseconds": 40,
+      "requiredFullPowerYears": 3,
+      "achievedAvailability": 0.75
+    },
+    "requiredComputeTasks": 100000,
+    "requiredDeliveredRobots": 6000,
+    "requiredRobotHours": 5000000
+  },
+  "provenance": {
+    "compute.workloadId": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.mode": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.precision": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.sparsity": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.deviceCount": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.peakTflops": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-fp8"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.peakPrecision": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.peakSparsity": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.memoryGB": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-memory"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.memoryBandwidthTBs": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-bandwidth"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.devicePowerW": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-h100-power"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "compute.operationsPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Toy declared per-task traffic/operation accounting, inspired by active-parameter scale. Not disclosed V3 decode FLOPs or measured HBM traffic. Quality and batching not calibrated."
+    },
+    "compute.bytesFromMemoryPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Toy declared per-task traffic/operation accounting, inspired by active-parameter scale. Not disclosed V3 decode FLOPs or measured HBM traffic. Quality and batching not calibrated."
+    },
+    "compute.residentBytes": {
+      "basis": "derived_scenario",
+      "sourceIds": [
+        "obs-v3-parameters"
+      ],
+      "note": "Total parameters \u00d7 stipulated one byte/parameter. Simplified nominal weight storage; quantization scales, higher-precision tensors, cache and runtime overhead excluded."
+    },
+    "compute.communicationBytesPerTask": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.aggregateNetworkGBs": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.parallelEfficiency": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.usableMemoryFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.validatedSharding": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.legalAccess": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.softwareCompatible": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.facilityPowerKW": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.pue": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.availabilityFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.seconds": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.achievedTasksPerSecond": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.pricePerDeviceHour": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "compute.priceCurrency": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.periodYears": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.shipmentDemandPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.actuatorsPerRobot": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.magnetKgPerActuator": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.thriftingFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.grossMagnetCapacityKgPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.rampFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.qualificationYield": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.competingQualifiedDemandKgPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.openingQualifiedInventoryKg": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.inventoryDrawKg": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.assemblyCapacityPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.integrationCapacityPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.openingInstalledRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.retiredRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.uptime": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.newCohortOperatingFraction": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "embodiment.hoursPerYear": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "science.controllerBudgetMicroseconds": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-tcv-budget"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "science.worstCaseControllerMicroseconds": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "science.requiredFullPowerYears": {
+      "basis": "source",
+      "sourceIds": [
+        "obs-dones-exposure"
+      ],
+      "note": "Source condition retained; using it in this hypothetical configuration does not certify the configuration."
+    },
+    "science.achievedAvailability": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Deliberately stipulated sensitivity input, not a measured deployment."
+    },
+    "requiredComputeTasks": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    },
+    "requiredDeliveredRobots": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    },
+    "requiredRobotHours": {
+      "basis": "scenario",
+      "sourceIds": [],
+      "note": "Stipulated task requirement, not national demand."
+    }
+  },
+  "label": "Scenario sensitivity with explicitly identified vendor/document conditions; not an achieved V3 serving benchmark.",
+  "configuration": {
+    "hardware": "H100 SXM vendor specifications, historical architecture; hypothetical pooled 16-device serving comparison",
+    "hardwareVintage": "NVIDIA v1.04 whitepaper and product specifications checked 2026-09-09",
+    "network": "Aggregate one-direction effective GB/s is stipulated; advertised bidirectional NVLink is not substituted",
+    "softwareVersion": null,
+    "softwareNote": "No matched executed serving stack/version was retrieved. Compatibility and sharding are explicit scenario assumptions; HAI-LLM/DualPipe are the separate historical H800 training case.",
+    "powerVintage": "Up-to device TDP from checked H100 SXM specification; facility budget and PUE stipulated",
+    "priceVintage": null,
+    "actualWorkloadAnchor": "DeepSeek-V3 v2 Table 1, \u00a7\u00a73.1\u20133.4; H800 historical account remains separate from this H100 serving bound"
+  }
+}

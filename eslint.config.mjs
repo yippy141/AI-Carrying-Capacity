@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     ".claude/**",
+    ".worktrees/**",
     "coverage/**",
     "docs/claude-design/**",
     "node_modules/**",

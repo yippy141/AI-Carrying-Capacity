@@ -1,0 +1,109 @@
+# China Semiconductor Tooling Talent Atlas v1 Source Ledger
+
+## Scope and selection notes
+
+This ledger is optimized for **Mainland PRC**, **semiconductor manufacturing equipment**, and the tooling subdomains you specified: **etch/clean/strip, deposition, metrology/inspection, plus a lithography sidebar**. I prioritized sources that can generate **actual observations** rather than only narrative background: national and provincial education tables, local shortage directories with named roles and skills, university program/lab pages, company product/footprint pages, industrial-cluster pages, and research-output databases. citeturn33search2turn33search0turn7search4turn14search4turn21search0turn22search1
+
+The strongest observation-generating classes are: **MOE statistical tables** for supply baselines, **local HRSS shortage directories** for role-level demand signals, **official company and park pages** for geographic concentration and tool-category mapping, and **NSFC/CNIPA/Wanfang/NSTRS-type systems** for research and innovation proxies. Secondary sources from CSET, SIA, Deloitte, and McKinsey are included as framing, but they are lower-reuse than the primary Chinese sources below. citeturn33search2turn7search4turn14search4turn19search3turn21search0turn23search1turn30search6turn31search6turn28search1turn29search1
+
+No internal project files were available through accessible connectors in this run, so the ledger below is based on public sources only.
+
+## CSV-ready source ledger
+
+The rows below are fully quoted and can be copied into a spreadsheet or CSV workflow after stripping the citation tails.
+
+source_id,title,publisher,source_type,url,publication_date,language,access_date,reuse_value,caveats,notes
+
+"CN_EDU_MOE_BUL_2024","2024年全国教育事业发展统计公报","Ministry of Education of the PRC","official statistical bulletin","https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202506/t20250611_1193760.html","2025-06-11","zh-CN","2026-05-06","High","Aggregate education totals; not discipline-specific.","National baseline for school counts, higher-education gross enrollment, and macro supply trend checks." citeturn2search6
+
+"CN_EDU_MOE_HE_STUD_2024","高等教育学生数","Ministry of Education of the PRC","official dataset table","https://www.moe.gov.cn/jyb_sjzl/moe_560/2024/quanguo/202603/t20260318_1431284.html","2026-03-18","zh-CN","2026-05-06","High","National total only; no field-of-study split.","Useful for total postgraduate, bachelor, and vocational stock/flow baselines before allocating by province and discipline." citeturn3search0
+
+"CN_EDU_MOE_POSTGRAD_PROV_2024","高等学校（机构）研究生数","Ministry of Education of the PRC","official dataset table","https://www.moe.gov.cn/jyb_sjzl/moe_560/2024/gedi/202603/t20260317_1431200.html","2026-03-17","zh-CN","2026-05-06","High","Province-level, but still not major-specific.","Best official province-level source for postgraduate graduates, entrants, and enrolment in the annual MOE release." citeturn33search2
+
+"CN_EDU_MOE_UG_PROV_2024","高等教育普通本科学生数","Ministry of Education of the PRC","official dataset table","https://www.moe.gov.cn/jyb_sjzl/moe_560/2024/gedi/202603/t20260317_1431199.html","2026-03-17","zh-CN","2026-05-06","High","Province-level only; not by discipline.","Useful for province weighting of undergraduate talent pools that may feed tooling-relevant majors such as materials, chemistry, optics, instrumentation, and mechanical engineering." citeturn33search0
+
+"CN_EDU_MOE_UG_CATALOG_2025","教育部关于公布2024年度普通高等学校本科专业备案和审批结果及《普通高等学校本科专业目录（2025年）》的通知","Ministry of Education of the PRC","official discipline catalog","https://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202504/t20250422_1188239.html","2025-04-22","zh-CN","2026-05-06","High","Catalog and filing results; not enrollment counts.","Authoritative map of officially recognized undergraduate majors and newly added programs; useful for tracking tooling-adjacent major expansion." citeturn0search2
+
+"CN_EDU_MOE_GRAD_DIR_2022","研究生教育学科专业目录（2022年）发布，自2023年起实施","Ministry of Education of the PRC","official discipline catalog","https://fx.xwapp.moe.gov.cn/article/202209/63214de5f858056a22552341.html","2022-09-18","zh-CN","2026-05-06","High","Catalog, not graduate counts.","Authoritative graduate-discipline taxonomy; important for normalizing optics, instrumentation, materials, chemical engineering, mechanical engineering, and IC-related graduate programs." citeturn33search3
+
+"CN_EDU_NBS_YEARBOOK_2024","中国统计年鉴","National Bureau of Statistics of China","official yearbook portal","https://www.stats.gov.cn/sj/ndsj/","", "zh-CN","2026-05-06","Medium","Landing page rather than a direct education chapter; navigation can change.","Useful as a stable macro cross-check alongside MOE tables, especially for long-run national higher-education trend series." citeturn1search0
+
+"CN_SHORT_SH_DIR_2020","上海市经济信息化委等关于印发《上海市重点领域（产业类）紧缺人才开发目录》的通知","Shanghai Municipal Commission of Economy and Informatization and partner agencies","official shortage directory notice","https://www.shanghai.gov.cn/hqcyfz2/20230627/20bbcf483ac7497ca242f118d5eb889d.html","2020-05-12","zh-CN","2026-05-06","High","Older than other shortage sources; attachment-based.","Good benchmark source for Shanghai shortage categories and skill framing in strategic industries; useful historically for the IC/tooling ecosystem in the Yangtze River Delta." citeturn5search5
+
+"CN_SHORT_SZ_SEMI_2024","深圳市人力资源和社会保障局关于印发《深圳市半导体与集成电路产业高端紧缺岗位清单（试行）》《深圳市生物医药产业高端紧缺岗位清单（试行）》的通知","Shenzhen Municipal Human Resources and Social Security Bureau","official shortage directory notice","https://hrss.sz.gov.cn/gkmlpt/content/11/11472/post_11472010.html","2024-07-29","zh-CN","2026-05-06","High","Focused on Shenzhen and high-end roles; attachment contains the detail.","One of the most directly reusable official role-level demand sources for semiconductor and integrated-circuit talent in South China." citeturn7search4
+
+"CN_SHORT_BAOAN_2025","宝安构建重点产业“急需紧缺人才蓄水池”","Shenzhen Municipal Government","district-level shortage directory announcement","https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12075399.html","2025-03-17","zh-CN","2026-05-06","High","Announcement page summarizes the directory rather than reproducing all rows.","Valuable for role, salary, and tightness scoring in a district with meaningful semiconductor and manufacturing activity; especially useful for market-facing demand signals." citeturn5search0
+
+"CN_SHORT_TJ_DIR_2023","天津市高层次和急需紧缺人才开发目录","Tianjin Municipal Human Resources and Social Security Bureau","official shortage directory","https://hrss.tj.gov.cn/xinwenzixun/gggsnew/202311/t20231126_6465351.html","2023-11-26","zh-CN","2026-05-06","High","Covers 12 industry chains, not only semiconductors.","Strong official source because it explicitly includes the integrated-circuit chain and attaches the full directory." citeturn34search1
+
+"CN_SHORT_CY_DIR_2023","关于公布《成渝地区双城经济圈急需紧缺人才目录（2023年）》的通告","Sichuan Provincial Department of Human Resources and Social Security and Chongqing Municipal Human Resources and Social Security Bureau","official regional shortage directory notice","https://rst.sc.gov.cn/rst/gsgg/2023/12/18/517398c54bae4afca22f809222f0d4dc.shtml","2023-12-18","zh-CN","2026-05-06","High","Multi-industry regional document; semiconductor roles must be filtered from broader clusters.","Useful for West China demand mapping, especially where equipment, electronics, and advanced manufacturing talent markets overlap." citeturn8search0
+
+"CN_UNI_THU_DPI","精密仪器系概况","Tsinghua University","official university department page","https://www.dpi.tsinghua.edu.cn/info/1005/1010.htm","2020-09-27","zh-CN","2026-05-06","High","Department overview, not graduate output data.","High-value source for lithography-sidebar and metrology talent mapping because it documents instruments, optics, testing platforms, and training depth." citeturn10search0
+
+"CN_UNI_ZJU_OPTICS","光电科学与工程学院","Zhejiang University","official university school page","https://atc.zju.edu.cn/about/detail-27.html","", "zh-CN","2026-05-06","High","Static school profile; no enrollment figures on the page.","Important for optics, optical instrumentation, sensing, and imaging pipelines relevant to lithography and inspection." citeturn9search3
+
+"CN_UNI_HIT_INSTR","学院简介","Harbin Institute of Technology","official university school page","https://ise.hit.edu.cn/16155/list.htm","", "zh-CN","2026-05-06","High","School profile; no annual counts.","Useful for metrology and ultra-precision instrumentation talent, with explicit emphasis on precision instruments and measurement." citeturn9search5
+
+"CN_UNI_DUT_CHEMENG","学院简介","Dalian University of Technology","official university school page","https://chemeng.dlut.edu.cn/xygk/xyjj.htm","", "zh-CN","2026-05-06","Medium","Broad chemical-engineering profile rather than semiconductor-specific.","Good proxy for etch, clean, strip, wet-process, and materials-facing talent supply via chemical engineering and fine chemicals strengths." citeturn11search2
+
+"CN_UNI_FDU_ICMNE","学院简介","Fudan University","official university school page","https://icmne.fudan.edu.cn/xyjj/list.htm","", "zh-CN","2026-05-06","High","Institutional self-description.","High-value source for integrated-circuit process, CAD, and micro/nano-electronics training that can feed equipment and process-engineering roles." citeturn10search6
+
+"CN_UNI_TJU_PRECISION","精密仪器与光电子工程学院","Tianjin University","official university school page","https://www.tju.edu.cn/info/1044/1251.htm","", "zh-CN","2026-05-06","High","School profile, not yearly throughput.","Strong source for precision testing, micro/nano manufacturing, sensing, and optical engineering talent relevant to metrology and inspection." citeturn11search0
+
+"CN_FIRM_NAURA","半导体装备","NAURA Technology Group","official company product page","https://www.naura.com/product/semiconductor.html","", "zh-CN","2026-05-06","High","Corporate self-description; no disclosed workforce-by-function.","Very reusable for tool-category mapping because it explicitly lists etch, PVD, CVD, WET, furnace, implant, RTP, and epi products plus manufacturing bases." citeturn14search4
+
+"CN_FIRM_AMEC","Advanced Micro-Fabrication Equipment Inc. China","AMEC","official company product page","https://www.amec-inc.com/en/","", "en-US","2026-05-06","High","Corporate source; English site emphasizes product families more than personnel data.","Core source for etch and deposition product-line mapping and for the lithography-constraint side note that China is stronger in etch/deposition than lithography." citeturn14search3
+
+"CN_FIRM_PIOTECH","拓荆科技股份有限公司","Piotech","official company page","https://www.piotech.cn/index.php/About","", "zh-CN","2026-05-06","High","Corporate source; no province-by-province talent detail.","Very useful for deposition category coverage because it lists PECVD, ALD, SACVD, HDPCVD, Flowable CVD, hybrid bonding, and related metrology." citeturn14search1
+
+"CN_FIRM_ACM_SH","盛美半导体设备（上海）股份有限公司","ACM Research Shanghai","official company page","https://www.acmrcsh.com.cn/about-qy.html","", "zh-CN","2026-05-06","High","Corporate source; some claims are marketing-oriented.","High-value clean-tool source with wet cleaning, electroplating, furnace, track, and PECVD coverage; especially useful for clean/strip and adjacent front-end tools." citeturn14search2
+
+"CN_FIRM_BEIM","北京电子量检测装备有限责任公司","Beijing Electronics Inspection and Metrology Equipment","official company profile","https://www.beim.com.cn/StaticPage/AboutUs/companyprofile.html","", "zh-CN","2026-05-06","High","Corporate source; product breadth may exceed front-end semiconductor tooling.","Useful metrology/inspection anchor source because it explicitly covers pattern defect inspection, micro/nano morphology metrology, and mask/inspection-adjacent capabilities." citeturn16search3
+
+"CN_FIRM_SMEE","上海微电子装备(集团)股份有限公司","SMEE","official company homepage","https://www.smee.com.cn/","", "zh-CN","2026-05-06","High","Homepage is broad; detailed product pages may need separate scraping later.","Essential lithography-sidebar source for mapping China’s main domestic lithography champion and its IC, packaging, display, MEMS, LED, and power-device application footprint." citeturn15search0
+
+"CN_PARK_ORIENTAL_CHIP_PORT","Oriental Chip Port of Lingang Special Area","Shanghai Municipal Commission of Economy and Informatization","official industrial park page","https://english.shanghai.gov.cn/en-SpecialIndustrialParks/20240202/2186cfc4c746456695e1d14c5c789e91.html","", "en-US","2026-05-06","High","English-language summary page rather than a full tenant list.","Excellent park-level source because it explicitly highlights distinctive processes, key equipment, basic materials, and packaging/testing in Lingang." citeturn19search3
+
+"CN_PARK_BEIJING_ETOWN_IC","北京亦庄创新发布第626次网络发布","Beijing Economic-Technological Development Area","official industrial-cluster release","https://kfqgw.beijing.gov.cn/zwgkkfq/yzttkfq/cxzc/202306/t20230629_3150053.html","2023-06-29","zh-CN","2026-05-06","High","Cluster release rather than a structured directory.","Very useful for cluster geography because it explicitly says Beijing E-Town has design, manufacturing, packaging, equipment, parts, and materials in one IC chain." citeturn18search5
+
+"CN_PARK_SIP_IC","《苏州工业园区全面推进集成电路产业创新集群发展行动计划（2022-2025）》","Suzhou Industrial Park Administrative Committee","official cluster action plan","https://www.sipac.gov.cn/kjhxxhj/kjzc/202209/bd7a1de8fdbb4389af3e7c80b00c97a5.shtml","2022-06-01","zh-CN","2026-05-06","High","Policy/action-plan source rather than a tenant directory.","Strong for cluster observation design because it explicitly names key equipment directions such as lithography, epitaxy, and test, and gives talent and firm targets." citeturn20search1
+
+"CN_PARK_HAICANG_IC","厦门海沧集成电路产业园","Haicang District Government of Xiamen","official industrial park page","https://www.haicang.gov.cn/zjhc/cyjj/41898/202408/t20240806_1062693.htm","2024-08-06","zh-CN","2026-05-06","High","Park profile; counts are cluster-level and may change over time.","Useful South China park source with named functional zones and resident manufacturing projects; good for geographic demand mapping and partner-ecosystem screening." citeturn17search7
+
+"CN_PROXY_NSFC","资助项目查询","National Natural Science Foundation of China","official research-grants query portal","https://www.nsfc.gov.cn/p1/3281/3286/3304/3348/jhyzczzxmcx.html","", "zh-CN","2026-05-06","High","Project query is not tooling-specific; results need keyword design and discipline filters.","Best official grant proxy for tracking institutions and topics in plasma, deposition, optics, instrumentation, process chemistry, and related fields." citeturn22search1
+
+"CN_PROXY_CNIPA_PSS","国家知识产权局专利检索及分析系统介绍","China National Intellectual Property Administration","official patent search and analysis system","https://www.cnipa.gov.cn/art/2023/2/13/art_3166_182074.html","2023-02-13","zh-CN","2026-05-06","High","Requires careful query design; patent counts can overstate practical capability.","Best official patent proxy for company, inventor, region, and topic trends in etch, clean, deposition, metrology, optics, and semiconductor equipment subsystems." citeturn21search0
+
+"CN_PROXY_WANFANG","万方数据知识服务平台","Wanfang Data","research database","https://www.wanfangdata.com.cn/","", "zh-CN","2026-05-06","Medium","Commercial platform; access may depend on institutional subscription.","Strong literature proxy for Chinese-language papers, theses, standards-adjacent content, and institutional publication clustering." citeturn23search1
+
+"CN_PROXY_NSTRS","国家科技报告服务系统","National Science and Technology Report Service System","official research-report database","https://www.nstrs.cn/","", "zh-CN","2026-05-06","High","Coverage depends on deposited reports; some full text requires authenticated access.","Useful for state-funded project reports and technical-report searches that can surface applied tooling and process-development work beyond journal articles." citeturn23search0
+
+"CN_PROXY_CSCD","中国科学院文献情报中心","National Science Library, Chinese Academy of Sciences","official portal to CSCD access","https://www.las.cas.cn/","", "zh-CN","2026-05-06","Medium","Homepage links to CSCD rather than giving a direct dataset description on the same page.","Useful citation-index proxy for high-quality Chinese scientific output and institutional influence in engineering, optics, materials, and instrumentation." citeturn27search0
+
+"SEC_CSET_SME_2021","China’s Progress in Semiconductor Manufacturing Equipment","Center for Security and Emerging Technology","think-tank report","https://cset.georgetown.edu/publication/chinas-progress-in-semiconductor-manufacturing-equipment/","2021-03-01","en-US","2026-05-06","Medium","Analytical framing piece, not a primary Chinese observation source.","High-value framing report on China’s strengths and weaknesses in SME, especially the gap between etch/deposition progress and lithography/metrology constraints." citeturn30search6
+
+"SEC_CSET_BEIJING_2025","Inside Beijing’s Chipmaking Offensive","Center for Security and Emerging Technology","think-tank article","https://cset.georgetown.edu/article/inside-beijings-chipmaking-offensive/","2025-07-14","en-US","2026-05-06","Medium","Article-level framing built on CSET ETO rather than a raw Chinese dataset.","Useful current framing for which Chinese tool segments are gaining share, with especially relevant discussion of dry etch, clean, deposition, CMP, and lithography constraints." citeturn30search0
+
+"SEC_SIA_WORKFORCE_2023","America Faces Significant Shortage of Tech Workers in Semiconductor Industry and Throughout U.S. Economy","Semiconductor Industry Association","industry-association report announcement","https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/","2023-07-25","en-US","2026-05-06","Medium","U.S.-focused and not China-specific.","Useful comparative framing for how semiconductor workforce shortages are measured and communicated, and for benchmarking demand-side logic." citeturn31search6
+
+"SEC_DELOITTE_2026","2026 Global Semiconductor Industry Outlook","Deloitte","industry outlook","https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/semiconductor-industry-outlook.html","2026-02-05","en-US","2026-05-06","Medium","Global outlook; not China-tooling specific.","Useful for macro framing on capex, AI-driven equipment demand, packaging, memory, infrastructure, and talent availability as strategic constraints." citeturn28search1
+
+"SEC_MCKINSEY_TALENT_2024","Filling the talent gap in semiconductors","McKinsey & Company","consulting analysis","https://www.mckinsey.com/industries/semiconductors/our-insights/how-semiconductor-companies-can-fill-the-expanding-talent-gap","", "en-US","2026-05-06","Medium","Global and modeled rather than built from Chinese public administrative data.","Useful comparative framing for engineer and technician bottlenecks, talent clusters, and how equipment makers are affected by the same labor constraints as fabs." citeturn29search1
+
+## What this ledger is strongest at
+
+For **supply-side mapping**, the best core stack is the MOE province tables plus the discipline catalogs. Those let you normalize where higher-education volume sits and then tie that volume to tooling-relevant disciplines such as optics, instrumentation, materials, chemistry, mechanical engineering, and IC-related fields. citeturn33search2turn33search0turn0search2turn33search3
+
+For **demand-side mapping**, the most reusable sources are the Shenzhen, Bao’an, Tianjin, and Chengdu-Chongqing shortage directories, because they expose occupation names, skill requirements, salary bands or tightness ratings, and industrial-chain context. citeturn7search4turn5search0turn34search1turn8search0
+
+For **tool-category and geography mapping**, the highest-yield sources are NAURA, AMEC, Piotech, ACM Shanghai, BEIM, SMEE, and the official cluster sources for Lingang, Beijing E-Town, Suzhou Industrial Park, and Haicang. Together they cover etch/clean/strip, deposition, metrology/inspection, and the lithography sidebar. citeturn14search4turn14search3turn14search1turn14search2turn16search3turn15search0turn19search3turn18search5turn20search1turn17search7
+
+For **research-output proxies**, NSFC and CNIPA are the most valuable official sources, while Wanfang, NSTRS, and CSCD broaden the signal to papers, technical reports, and citation influence. citeturn22search1turn21search0turn23search1turn23search0turn27search0
+
+## Open questions and limitations
+
+Several high-value university and company pages are **static profiles** rather than annually updated datasets, so they are best used for **program presence and capability mapping**, not direct headcount estimation. citeturn10search0turn9search3turn9search5turn11search0turn14search4turn14search2
+
+Some local shortage sources are **announcement pages with attachments**, meaning a later data-collection pass should scrape the attached directories themselves when you move from ledger-building to observation extraction. That is especially true for Shenzhen, Shanghai, and Tianjin. citeturn7search4turn5search5turn34search1
+
+I did **not** include every possible commercial literature source or every regional repost of official directories. Where I had to choose, I favored the most official and observation-rich sources over broader but less stable aggregators.

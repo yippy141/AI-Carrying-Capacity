@@ -1,0 +1,528 @@
+
+> ai-conversion-atlas@0.1.0 test:evidence
+> node --test --experimental-strip-types lib/*.test.ts
+
+TAP version 13
+# (node:11513) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/adoptionDepth.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Figure 1 reads its expected values from the canonical observation file
+ok 1 - Figure 1 reads its expected values from the canonical observation file
+  ---
+  duration_ms: 4.828042
+  type: 'test'
+  ...
+# Subtest: all plotted observations resolve to reviewed canonical sources
+ok 2 - all plotted observations resolve to reviewed canonical sources
+  ---
+  duration_ms: 18.556625
+  type: 'test'
+  ...
+# Subtest: the figure keeps source-specific denominators and reference windows separate
+ok 3 - the figure keeps source-specific denominators and reference windows separate
+  ---
+  duration_ms: 0.570209
+  type: 'test'
+  ...
+# Subtest: China NBS adoption context remains explicit and non-comparable
+ok 4 - China NBS adoption context remains explicit and non-comparable
+  ---
+  duration_ms: 0.366333
+  type: 'test'
+  ...
+# Subtest: SVG and PNG export source is generated from the plotted model
+ok 5 - SVG and PNG export source is generated from the plotted model
+  ---
+  duration_ms: 4.361166
+  type: 'test'
+  ...
+# Subtest: restricted contextual NBS value is neither plotted nor exported
+ok 6 - restricted contextual NBS value is neither plotted nor exported
+  ---
+  duration_ms: 0.678334
+  type: 'test'
+  ...
+# (node:11514) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/conversionEngine.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent Python mirror agrees on every output field in 16 scenarios
+ok 7 - independent Python mirror agrees on every output field in 16 scenarios
+  ---
+  duration_ms: 327.715625
+  type: 'test'
+  ...
+# Subtest: trajectory anchors, early doubling, and monotone reference scenarios
+ok 8 - trajectory anchors, early doubling, and monotone reference scenarios
+  ---
+  duration_ms: 0.170958
+  type: 'test'
+  ...
+# Subtest: correct CES limit, unit reference, and diminishing cognitive returns
+ok 9 - correct CES limit, unit reference, and diminishing cognitive returns
+  ---
+  duration_ms: 0.083583
+  type: 'test'
+  ...
+# Subtest: actor-relative baseline is one; stocks retain common sector units
+ok 10 - actor-relative baseline is one; stocks retain common sector units
+  ---
+  duration_ms: 0.972333
+  type: 'test'
+  ...
+# Subtest: equal parameters produce equal trajectories; labels never change the kernel
+ok 11 - equal parameters produce equal trajectories; labels never change the kernel
+  ---
+  duration_ms: 5.355083
+  type: 'test'
+  ...
+# Subtest: pipeline conservation and commissioning use opening stocks; all stage floors hold
+ok 12 - pipeline conservation and commissioning use opening stocks; all stage floors hold
+  ---
+  duration_ms: 19.00325
+  type: 'test'
+  ...
+# Subtest: zero investment gives no new commissions; fusion research cannot energize grid
+ok 13 - zero investment gives no new commissions; fusion research cannot energize grid
+  ---
+  duration_ms: 2.285583
+  type: 'test'
+  ...
+# Subtest: permitting changes serial latency, not CES factors; supply changes factors, not latency
+ok 14 - permitting changes serial latency, not CES factors; supply changes factors, not latency
+  ---
+  duration_ms: 2.545583
+  type: 'test'
+  ...
+# Subtest: bypass has an elapsed-time gate; delay and failure cannot grant early relief
+ok 15 - bypass has an elapsed-time gate; delay and failure cannot grant early relief
+  ---
+  duration_ms: 5.0425
+  type: 'test'
+  ...
+# Subtest: country controls move crossings; no-crossover and reversed advantages are supported
+ok 16 - country controls move crossings; no-crossover and reversed advantages are supported
+  ---
+  duration_ms: 3.136917
+  type: 'test'
+  ...
+# Subtest: share and exported inputs reproduce; malformed and stale runs fail
+ok 17 - share and exported inputs reproduce; malformed and stale runs fail
+  ---
+  duration_ms: 9.066125
+  type: 'test'
+  ...
+# (node:11515) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/conversionV2.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: v2 schema round trip retains every reproduction field, including nested provenance
+ok 18 - v2 schema round trip retains every reproduction field, including nested provenance
+  ---
+  duration_ms: 100.578417
+  type: 'test'
+  ...
+# Subtest: catalog and its embedded run retain exact input identity
+ok 19 - catalog and its embedded run retain exact input identity
+  ---
+  duration_ms: 10.074541
+  type: 'test'
+  ...
+# Subtest: real v2 exact-use approval remains refused
+ok 20 - real v2 exact-use approval remains refused
+  ---
+  duration_ms: 1.177833
+  type: 'test'
+  ...
+# (node:11516) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/evidenceStatus.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: review status gates public rendering without changing evidence basis
+ok 21 - review status gates public rendering without changing evidence basis
+  ---
+  duration_ms: 0.822167
+  type: 'test'
+  ...
+# Subtest: claim semantics do not collapse caveated claims into observed
+ok 22 - claim semantics do not collapse caveated claims into observed
+  ---
+  duration_ms: 0.071958
+  type: 'test'
+  ...
+# Subtest: observations, scenarios, targets, and estimates remain distinct
+ok 23 - observations, scenarios, targets, and estimates remain distinct
+  ---
+  duration_ms: 0.124833
+  type: 'test'
+  ...
+# (node:11517) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/fullV1.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SI conversions give the declared memory, network and facility ceilings
+ok 24 - SI conversions give the declared memory, network and facility ceilings
+  ---
+  duration_ms: 1.054292
+  type: 'test'
+  ...
+# Subtest: eight nominal H100 memories cannot hold 671B one-byte weights; active parameters do not replace total
+ok 25 - eight nominal H100 memories cannot hold 671B one-byte weights; active parameters do not replace total
+  ---
+  duration_ms: 0.182667
+  type: 'test'
+  ...
+# Subtest: more nominal FLOPs need not improve a network-bound task
+ok 26 - more nominal FLOPs need not improve a network-bound task
+  ---
+  duration_ms: 0.186791
+  type: 'test'
+  ...
+# Subtest: known bandwidth increase is monotone under fixed constraints, saturating at other limits
+ok 27 - known bandwidth increase is monotone under fixed constraints, saturating at other limits
+  ---
+  duration_ms: 1.02775
+  type: 'test'
+  ...
+# Subtest: precision and sparsity mismatch fail instead of manufacturing a comparison
+ok 28 - precision and sparsity mismatch fail instead of manufacturing a comparison
+  ---
+  duration_ms: 0.454959
+  type: 'test'
+  ...
+# Subtest: missing communication or efficiency remains unknown; no price imputation
+ok 29 - missing communication or efficiency remains unknown; no price imputation
+  ---
+  duration_ms: 0.208708
+  type: 'test'
+  ...
+# Subtest: zero communication permits no network bound; unknown sharding does not pool memory silently
+ok 30 - zero communication permits no network bound; unknown sharding does not pool memory silently
+  ---
+  duration_ms: 0.164708
+  type: 'test'
+  ...
+# Subtest: power and legal availability are independent feasibility checks
+ok 31 - power and legal availability are independent feasibility checks
+  ---
+  duration_ms: 0.103416
+  type: 'test'
+  ...
+# Subtest: compute rejects negative, NaN, infinity, fractional devices, over-unity efficiency and inconsistent achieved observations
+ok 32 - compute rejects negative, NaN, infinity, fractional devices, over-unity efficiency and inconsistent achieved observations
+  ---
+  duration_ms: 0.684584
+  type: 'test'
+  ...
+# Subtest: historical training accounting keeps tokens, GPU hours and equivalent elapsed days distinct
+ok 33 - historical training accounting keeps tokens, GPU hours and equivalent elapsed days distinct
+  ---
+  duration_ms: 0.517125
+  type: 'test'
+  ...
+# Subtest: embodiment dimensional identity and useful cohort accounting
+ok 34 - embodiment dimensional identity and useful cohort accounting
+  ---
+  duration_ms: 0.69775
+  type: 'test'
+  ...
+# Subtest: material supply increase cannot defeat a fixed integration constraint
+ok 35 - material supply increase cannot defeat a fixed integration constraint
+  ---
+  duration_ms: 0.181834
+  type: 'test'
+  ...
+# Subtest: integration expansion shifts binding constraint to qualified material
+ok 36 - integration expansion shifts binding constraint to qualified material
+  ---
+  duration_ms: 0.090084
+  type: 'test'
+  ...
+# Subtest: supply/yield monotonicity applies only holding other inputs fixed
+ok 37 - supply/yield monotonicity applies only holding other inputs fixed
+  ---
+  duration_ms: 0.634208
+  type: 'test'
+  ...
+# Subtest: stock inventory is not multiplied by years and cannot be drawn twice
+ok 38 - stock inventory is not multiplied by years and cannot be drawn twice
+  ---
+  duration_ms: 0.133292
+  type: 'test'
+  ...
+# Subtest: competing demand and stock retirement are validated
+ok 39 - competing demand and stock retirement are validated
+  ---
+  duration_ms: 0.158458
+  type: 'test'
+  ...
+# Subtest: missing supply stays missing; a stipulated magnet-free alternative bypasses that route
+ok 40 - missing supply stays missing; a stipulated magnet-free alternative bypasses that route
+  ---
+  duration_ms: 0.072708
+  type: 'test'
+  ...
+# Subtest: zero uptime has no useful hours; robots do not become labor hours
+ok 41 - zero uptime has no useful hours; robots do not become labor hours
+  ---
+  duration_ms: 0.066292
+  type: 'test'
+  ...
+# Subtest: invalid units/fractions/counts and impossible inputs fail
+ok 42 - invalid units/fractions/counts and impossible inputs fail
+  ---
+  duration_ms: 0.313041
+  type: 'test'
+  ...
+# Subtest: science preserves full-power years vs calendar time and unknown/zero availability
+ok 43 - science preserves full-power years vs calendar time and unknown/zero availability
+  ---
+  duration_ms: 0.125833
+  type: 'test'
+  ...
+# Subtest: controller timing pass, failure and missingness are independent of offline speedup
+ok 44 - controller timing pass, failure and missingness are independent of offline speedup
+  ---
+  duration_ms: 0.163875
+  type: 'test'
+  ...
+# Subtest: alternative and joint prerequisites follow full three-valued truth table
+ok 45 - alternative and joint prerequisites follow full three-valued truth table
+  ---
+  duration_ms: 0.816458
+  type: 'test'
+  ...
+# Subtest: unknown negation remains unknown and empty conjunction is rejected
+ok 46 - unknown negation remains unknown and empty conjunction is rejected
+  ---
+  duration_ms: 0.284916
+  type: 'test'
+  ...
+# Subtest: cycles, missing references and duplicate IDs fail
+ok 47 - cycles, missing references and duplicate IDs fail
+  ---
+  duration_ms: 0.1315
+  type: 'test'
+  ...
+# Subtest: blocked local route can be bypassed by validated hosted access
+ok 48 - blocked local route can be bypassed by validated hosted access
+  ---
+  duration_ms: 1.978792
+  type: 'test'
+  ...
+# Subtest: a protected research case survives but does not automatically derive welfare
+ok 49 - a protected research case survives but does not automatically derive welfare
+  ---
+  duration_ms: 1.075042
+  type: 'test'
+  ...
+# Subtest: fresh-problem failure blocks recurrence even with stipulated frontier lead
+ok 50 - fresh-problem failure blocks recurrence even with stipulated frontier lead
+  ---
+  duration_ms: 1.80075
+  type: 'test'
+  ...
+# Subtest: accepted alternative assurance bypasses unknown irradiation but does not establish electricity
+ok 51 - accepted alternative assurance bypasses unknown irradiation but does not establish electricity
+  ---
+  duration_ms: 0.845042
+  type: 'test'
+  ...
+# Subtest: high-field success alone leaves fuel and heat unresolved
+ok 52 - high-field success alone leaves fuel and heat unresolved
+  ---
+  duration_ms: 1.825041
+  type: 'test'
+  ...
+# Subtest: concentrated ownership can transmit consumer benefits and procurement does not imply ownership
+ok 53 - concentrated ownership can transmit consumer benefits and procurement does not imply ownership
+  ---
+  duration_ms: 1.210875
+  type: 'test'
+  ...
+# Subtest: entry pathway can fail despite useful incumbent service
+ok 54 - entry pathway can fail despite useful incumbent service
+  ---
+  duration_ms: 0.686375
+  type: 'test'
+  ...
+# Subtest: procurement or treaty announcements do not establish execution/compliance
+ok 55 - procurement or treaty announcements do not establish execution/compliance
+  ---
+  duration_ms: 1.378917
+  type: 'test'
+  ...
+# Subtest: inventory and substitution can defeat restriction; interruption need not extract concessions
+ok 56 - inventory and substitution can defeat restriction; interruption need not extract concessions
+  ---
+  duration_ms: 1.615125
+  type: 'test'
+  ...
+# Subtest: feedback can interrupt a later deployment step without a same-step cycle
+ok 57 - feedback can interrupt a later deployment step without a same-step cycle
+  ---
+  duration_ms: 2.683584
+  type: 'test'
+  ...
+# Subtest: no desired output or numeric gate can be directly overridden; budgets cannot be duplicated
+ok 58 - no desired output or numeric gate can be directly overridden; budgets cannot be duplicated
+  ---
+  duration_ms: 0.697
+  type: 'test'
+  ...
+# Subtest: numeric gates change an industrial conclusion, with trace
+ok 59 - numeric gates change an industrial conclusion, with trace
+  ---
+  duration_ms: 1.301167
+  type: 'test'
+  ...
+# Subtest: scenario roundtrip and before/after changes preserve selected inputs and unknowns
+ok 60 - scenario roundtrip and before/after changes preserve selected inputs and unknowns
+  ---
+  duration_ms: 1.550416
+  type: 'test'
+  ...
+# Subtest: complete case-state export preserves changed workbench and actor context; rejects unknown selections
+ok 61 - complete case-state export preserves changed workbench and actor context; rejects unknown selections
+  ---
+  duration_ms: 0.615625
+  type: 'test'
+  ...
+# Subtest: source-backed exhibits carry calculation lineage and do not mistake index points for percent
+ok 62 - source-backed exhibits carry calculation lineage and do not mistake index points for percent
+  ---
+  duration_ms: 0.1725
+  type: 'test'
+  ...
+# Subtest: schema rejects missing provenance, fabricated crosswalks and unlabelled missing observations
+ok 63 - schema rejects missing provenance, fabricated crosswalks and unlabelled missing observations
+  ---
+  duration_ms: 13.262709
+  type: 'test'
+  ...
+# Subtest: staged records and Chinese translation states cannot enter publication
+ok 64 - staged records and Chinese translation states cannot enter publication
+  ---
+  duration_ms: 8.405208
+  type: 'test'
+  ...
+# Subtest: committed generated exhibits equal current data-derived outputs
+ok 65 - committed generated exhibits equal current data-derived outputs
+  ---
+  duration_ms: 0.428208
+  type: 'test'
+  ...
+# (node:11518) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/futureRules.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the strongest frontier case can reinforce research and change the physical path
+ok 66 - the strongest frontier case can reinforce research and change the physical path
+  ---
+  duration_ms: 3.03025
+  type: 'test'
+  ...
+# Subtest: diffusion changes exclusive leverage without automatically transferring ownership or welfare
+ok 67 - diffusion changes exclusive leverage without automatically transferring ownership or welfare
+  ---
+  duration_ms: 0.729208
+  type: 'test'
+  ...
+# Subtest: deployment, a political bargain and interruption have distinct consequential effects
+ok 68 - deployment, a political bargain and interruption have distinct consequential effects
+  ---
+  duration_ms: 0.19625
+  type: 'test'
+  ...
+# Subtest: every selectable combination is a complete qualitative construction; malformed inputs fail
+ok 69 - every selectable combination is a complete qualitative construction; malformed inputs fail
+  ---
+  duration_ms: 2.483125
+  type: 'test'
+  ...
+# Subtest: strategic runtime boundary rejects manufactured probabilities, unsupported options and broken lineage
+ok 70 - strategic runtime boundary rejects manufactured probabilities, unsupported options and broken lineage
+  ---
+  duration_ms: 5.646834
+  type: 'test'
+  ...
+# Subtest: checkpoint support follows the selected premise rather than always favoring compounding and diffusion
+ok 71 - checkpoint support follows the selected premise rather than always favoring compounding and diffusion
+  ---
+  duration_ms: 0.090792
+  type: 'test'
+  ...
+# (node:11519) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jinhuayip/Developer/AI%20Carrying%20Capacty/.worktrees/acm-flagship-v1/lib/readerEdition.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/jinhuayip/Developer/AI Carrying Capacty/.worktrees/acm-flagship-v1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: finite candidate uses render as drafts, never upgrade source identity or human review
+ok 72 - finite candidate uses render as drafts, never upgrade source identity or human review
+  ---
+  duration_ms: 9.024459
+  type: 'test'
+  ...
+# Subtest: permitted exact reviewed factual use passes with required caveats and vintage
+ok 73 - permitted exact reviewed factual use passes with required caveats and vintage
+  ---
+  duration_ms: 0.198708
+  type: 'test'
+  ...
+# Subtest: negative use cases: reviewed source alone, missing caveat, target, company, translation, unsafe URL, reuse
+ok 74 - negative use cases: reviewed source alone, missing caveat, target, company, translation, unsafe URL, reuse
+  ---
+  duration_ms: 1.600792
+  type: 'test'
+  ...
+# Subtest: runtime boundary handles quoted CSV and rejects malformed data and unsafe paths
+ok 75 - runtime boundary handles quoted CSV and rejects malformed data and unsafe paths
+  ---
+  duration_ms: 1.363542
+  type: 'test'
+  ...
+# Subtest: all 31 staged profiles preserve 62 original submissions and 155 dimensions without false selections
+ok 76 - all 31 staged profiles preserve 62 original submissions and 155 dimensions without false selections
+  ---
+  duration_ms: 16.239209
+  type: 'test'
+  ...
+# Subtest: one-project arithmetic and topology: serial 40→34, parallel 32→32; both stages improve
+ok 77 - one-project arithmetic and topology: serial 40→34, parallel 32→32; both stages improve
+  ---
+  duration_ms: 0.201208
+  type: 'test'
+  ...
+# Subtest: repeated-output bottleneck moves; capacity inputs are independent of project time
+ok 78 - repeated-output bottleneck moves; capacity inputs are independent of project time
+  ---
+  duration_ms: 0.235416
+  type: 'test'
+  ...
+# Subtest: review status contradictions fail in preview and approved figures remain eligible
+ok 79 - review status contradictions fail in preview and approved figures remain eligible
+  ---
+  duration_ms: 0.288792
+  type: 'test'
+  ...
+# Subtest: incremental added work can erase or reverse the project saving without changing capacities
+ok 80 - incremental added work can erase or reverse the project saving without changing capacities
+  ---
+  duration_ms: 0.322459
+  type: 'test'
+  ...
+# Subtest: only METR carries a sourced relative interval; no QJE percentage interval is invented
+ok 81 - only METR carries a sourced relative interval; no QJE percentage interval is invented
+  ---
+  duration_ms: 0.323708
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 576.181625

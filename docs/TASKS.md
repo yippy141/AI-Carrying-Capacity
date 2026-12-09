@@ -1,5 +1,55 @@
 # Tasks
 
+## ACM v2.0 consolidation — 2026-12-09
+
+- [x] Snapshot dirty `main` state onto `archive/dec-8-main-snapshot` (`16835b3`) and branch `feat/acm-v2-flagship` from `e08e54a`.
+- [x] Bank the three 8 December 2026 Deep Research reports under `research/deep-research/2026-12/`.
+- [x] Streamline `AGENTS.md` to lock product altitude, calibrated transparency (`observed / estimated / official_claim / prior / missing`), and one-gate review convergence.
+- [x] Build `lib/acm-v2/engine.ts` + mirrored `scripts/acm_v2_engine.py` + `lib/acm-v2/parameters.json` + `lib/acm-v2/sources.ts` and verify `< 1e-9` parity across 18 preset × rival runs, symmetry, strict monotonicity, VCAD pacing delay, and cohort-queue aging.
+- [x] Build warm-paper editorial print-instrument UI across `/`, `/model`, `/domains`, `/domains/[slug]`, and `/evidence`.
+- [ ] Optional: user approval to import Group A/B historical reports from `~/Downloads/deep research reports` (24 unintegrated files; exclude 29 unrelated-project files).
+- [ ] Draft and publish companion Substack launch essay with live deep-links to `/model?v=2&...`.
+- [ ] Prune redundant legacy June/July git worktrees (`aicc-*`, `.claude/worktrees/*`) after owner inspects `feat/acm-v2-flagship`.
+- [ ] Conduct uncoached human reader beta (5 readers) and optional blind external model audit on `docs/ACM_V2.md`.
+- [ ] Obtain owner decision before merging `feat/acm-v2-flagship` into `main` / pushing to Vercel.
+
+## Active delivery — model-led V1 Task 1, 19 September 2026
+
+Execution amendment: `EXEC-2026-09-19` in DECISIONS; no method-authority change.
+
+- [x] Inspect main, draft PR #43 and all local worktrees; preserve unpushed Batch A and uncommitted old worktree files.
+- [x] Continue Batch A ancestry in isolated `codex/conversion-v1`; leave main and PR #43 unchanged.
+- [x] Two actual read-only research lanes; primary-source workload and historical trajectory contracts.
+- [x] Shared multi-actor dynamic kernel: orders, physical build floors, engineering qualification, retirement, usable operation, finite investment/power/labor/supplier allocations.
+- [x] Distinct compute, industrial operation and materials-campaign outcomes; scoped access/substitution, fixed/priority/responsive allocation rules.
+- [x] Versioned source/parameter/assumption records; genuine METR import, separate future paths and unavailable AFM historical replication recorded.
+- [x] Reproducible scenario/parameter/structural grid with explicit right censoring and failed-run preservation.
+- [x] Connected root/model chart, actor/pathway selection, baseline/change, resource history, provenance and export/restore.
+- [x] Numerical critic and one correction verification; all three reported P1 issues fixed.
+- [x] Complete browser/publication/history validation; save local commit and exact continuation checkpoint (see VALIDATION/CONTINUATION).
+- [ ] Next empirical work: matched production serving transfer, matched industrial qualification logs, irradiation access/acceptance protocol. No national calibration currently established.
+- [ ] Task 1 extension: independently modeled access/weight-transfer/adaptation routes and empirically identified scientific acceptance remain unresolved; current held-fixed assumptions are documented.
+- [ ] Task 2: complete five-mode navigation, broad landscape, model-derived guided paper, richer geographic context and full-product review on this branch.
+- [ ] Optional AFM follow-on: obtain the archived August engine, or label a pinned current-code evaluation as new; never claim older preset reproduction from its name alone.
+- [ ] Coupled frontier feedback, successor-training dynamics and benefit-transmission models remain unimplemented; no UI implies they run.
+
+
+## Current batch — restored strategic direction, 6 September 2026
+
+- [x] Verify existing draft PR #43 and local/remote head e0eb839; preserve branch work.
+- [x] Record explicit owner-directed scope and separate scenario-schema/display amendment.
+- [x] Build strategic opening, strong compounding trajectory, four proposed futures,
+  one persistent canvas, four consequential controls and pinned comparison.
+- [x] Keep accepted eight couplings, historical crosswalk and all S/profile records intact.
+- [x] Retain productivity study and paper as supporting routes with original exports/tests.
+- [x] Verify nine selective source/account uses; keep new wording and Chinese translation staged.
+- [x] Explain every rule and first-person draft in ordinary author-facing Markdown.
+- [x] Complete current build, historical checks, scenario browser journeys and artifacts.
+- [x] Prepare the same draft PR update with source notes, test evidence and screenshots; no merge/publication.
+
+No new expert recruitment, generalized red team, sector programme or worksheet
+gate is required for this labelled prototype. Human feedback has not occurred.
+
 ## Done
 
 - [x] Create repo scaffold for research, data, docs, content, scripts, and future app work.
@@ -166,3 +216,82 @@
 - [ ] Evaluate `citrini_2028_gic` as a staged stress test and seek counter-scenarios; do not treat it as a finding or fifth anchor by default.
 - [ ] Add dated premise and coupling reviews plus event-triggered refresh rules to the revised WP3–WP5 prompts.
 - [ ] Defer automated source monitoring and any public freshness dashboard until after the three-anchor pilot identifies load-bearing sources.
+
+## First reader edition — 2026-09-06
+
+- [x] Verify merged PR #42 and its adjudication/checkpoint on current main; create `release/first-reader-edition`.
+- [x] Adopt finite release scope; separate this edition from completion of all country/sector/expert/forecast work.
+- [x] Build 31 staged profiles, 62 original review rows and 155 linked dispositions; carry only 12 historical S5 selections and keep all other selections null.
+- [x] Amend model-assessment display wording and nullable schema without altering historical raw codings or S definitions.
+- [x] Build continuous four-figure study, shared paper/print view, finite evidence access and draft contribution statement.
+- [x] Preserve legacy scatter and unfinished routes in the public archive; correct NBS unplotted presentation without modifying observations.
+- [x] Stage the finite QJE/METR source set and three exact operational/fusion uses with caveats, tool vintage, quality, uncertainty, reuse and actual review state.
+- [x] Separate historical snapshot integrity, current runtime/provenance/publication checks and PR scope; retain original expected hashes.
+- [x] Write author explanation and proposed comprehension tasks; do not invent human feedback.
+- [x] Complete local browser/security/build verification, with 12 browser checks and zero known lockfile vulnerabilities; record results and real limitations.
+- [x] Open draft PR #43; verify hosted CI passes, and check the existing automatic Vercel preview redirects unauthenticated requests to sign-in.
+- [ ] Jinhua reads QJE Table II/design, METR original plus February update, and TCV task-to-plant boundary; edits the plain Markdown author brief passages and makes the byline/publication decision.
+- [ ] Obtain five actual outside-reader attempts once recipients/channels are supplied; record hesitation rather than simulated reactions.
+- [ ] Choose root code and original-content/data terms; do not call an unlicensed repository open source.
+
+Earlier broad profile-UI/country/expert tasks remain backlog work, not hidden
+release dependencies. Human review of restricted translated wording and any
+publisher-figure/raw-dataset reuse still blocks those specific uses.
+
+## Draft PR #43 integrated revision — 2026-09-06
+
+- [x] Resolve head at start: unchanged from reviewed `1dee9c186972d06b1e75ff92bb8ee192a9650d68`; preserve existing branch/PR.
+- [x] Add one production-aware build pipeline and negative/positive synthetic publication tests; keep real approvals pending.
+- [x] Explain the access-versus-upgrade boundary, mechanisms/alternatives and contribution in the visible reading path.
+- [x] Verify support-case geography; add actor map, separate normalized operational comparisons and original TCV loop.
+- [x] Add optional incremental project overhead with correct shorter/unchanged/longer wording; keep capacity independent, binding station marked and scale fixed.
+- [x] Reread the finite QJE/METR/TCV passages; correct locators and TCV article-level permissions; retain staged exact uses.
+- [x] Provide editable Markdown author paragraphs and three understanding-focused reader tasks; no new generalized review requirement.
+- [ ] Owner reads/edits headline uses and author copy, confirms byline and decides publication; separate from model verification.
+- [ ] Optional future evidence lead: a within-workflow comparison of model versions would address the upgrade question more directly. Do not start it in this revision.
+
+## Full-V1 Batch A — 9 September 2026
+
+- [x] Verify PR #43 exact head and isolate `product/full-v1`; preserve main and the original release branch.
+- [x] Inventory existing research and use three actual bounded read-only lanes with one integrator.
+- [x] Integrate four substantive pathway arguments, rivals, source-backed exhibit data, mechanisms and signposts.
+- [x] Implement bounded compute and material/delivery workbenches plus science constraints, three-valued alternatives and traced scenario outcomes.
+- [x] Preserve exact source/coding/approval history; add versioned records, fixtures and explain-it-back material.
+- [x] Validate executable examples, countercases and historical preservation; record validation in the handoff.
+- [ ] Batch B: connect the five product modes, selected actor/case/model state, four event trajectories, sharing and accessible/print/browser journeys using these foundations.
+- [ ] Consequential evidence: matched achieved serving workload; qualified robot task/intensity; accepted alternative fusion assurance; repeatable research effects; distribution/entry/public-service outcomes. Missing values remain visible; no blanket source-promotion gate before interface work.
+- [ ] At Batch B’s authorized conclusion, prepare one replacement draft PR against main; no duplicate partial PR from Batch A.
+
+
+## AI Conversion Model continuation — 22 September 2026
+
+- [x] Preserve main, draft PR43, existing unpushed work and immutable v1 inputs/runs.
+- [x] Make before-edit local review bundle and audit assumption-to-output behavior.
+- [x] Implement task passage, conditional receiving review, fixed-duration queues,
+  shared allocation, conditional alternate route, source/receiver bounds and access.
+- [x] Add matched experiments, evidence-anchored/country-linked case scope and
+  reproducible within-benchmark check; retain external-validation limitations.
+- [x] Connect five-mode workspace to the Python engine with local-only execution.
+- [ ] Author and specialist review of task transfer, specimen admissibility and
+  auxiliary-drive application; no approval is inferred from implementation/tests.
+- [ ] Identify representative national cohorts/weights before any national total.
+- [ ] Complete empirical production validation and full economic closure before
+  profit, reinvestment or household-benefit claims.
+- [ ] Address exact remaining items in reports/conversion-v2/CONTINUATION.md.
+
+- [x] Finish the substantive review/correction, desktop/mobile and export tests,
+  preserve original v1 screenshots, verify an extracted review ZIP, and record
+  exact continuation with material missing mechanisms and national coverage.
+
+## 2026-10-15 — ACM flagship V1
+
+- [x] Continue in isolated descendant of `82ef42d`; preserve main, PR #43 and legacy engines/registers.
+- [x] Five-domain deterministic quarterly TS/Python model with common sector units, coupled pipeline, separate grid/fusion, qualification delay/failure and symmetry invariants.
+- [x] Root/model narrative workspace, four plots, six primary controls, advanced settings, pinned baseline, share/export/restore and inspectable programme model.
+- [x] Keep adoption source corrections and NBS restriction; label national inputs as assumptions.
+- [x] Document mean-residence pipeline limitation, exogenous paths, task-velocity interpretation and Benjamin Jones reference.
+- [ ] Future structural variant: age-structured project cohorts if a hard minimum qualification time per project is required.
+- [ ] Future empirical work: calibrate national initial stocks, investment and integration before treating crossover dates as forecasts.
+- [x] Verify full TS/Python mirror, legacy Python, desktop/mobile browser and accessibility checks, preview/publication gates, and protected-file integrity; save screenshots and local review report.
+- [x] Fresh visual review and one correction batch: mobile final tick, advanced-settings discoverability and chapter-reading link; final verdict pass.
+- [ ] P2: enlarge secondary mobile stage labels in a future responsive legibility pass.

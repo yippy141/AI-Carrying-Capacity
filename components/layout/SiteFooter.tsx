@@ -2,28 +2,33 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-hairline bg-paper">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-x-8 gap-y-3 px-6 py-[26px] text-[13px] text-ink-soft sm:px-8">
-        <p>Frontier Is Not Fate · Jinhua Yip · Evidence cutoff 2026-07-11</p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.05em]">
-          <Link className="focus-ring" href="/about">
-            About
-          </Link>
-          <Link className="focus-ring" href="/evidence">
-            Claim ledger
-          </Link>
-          <Link className="focus-ring" href="/evidence#source-register">
-            Source register
-          </Link>
+    <footer className="acm2-footer">
+      <div className="acm2-footer-inner">
+        <div>
+          <strong style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1rem", color: "var(--v2-ink)" }}>
+            AI Conversion Model (ACM v2.0)
+          </strong>
+          <p style={{ margin: "0.35rem 0 0" }}>
+            Jinhua Yip · Released 9 December 2026 · Evidence cutoff 8 December 2026. Conditional
+            scenario simulator and primary-source atlas; no single composite country score. All
+            calculations run client-side.
+          </p>
+        </div>
+        <nav aria-label="Footer navigation" className="acm2-footer-links">
+          <Link href="/">Study</Link>
+          <Link href="/model">Workbench</Link>
+          <Link href="/domains">Domains</Link>
+          <Link href="/evidence">Sources &amp; Equations</Link>
+          <Link href="/evidence#missingness">Missingness</Link>
+          <Link href="/evidence#about">Citation &amp; Disclosure</Link>
           <a
-            className="focus-ring"
-            href="https://github.com/yippy141/AI-Carrying-Capacity/commits/main"
+            href="https://github.com/yippy141/AI-Carrying-Capacity"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Changelog
+            GitHub ↗
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );

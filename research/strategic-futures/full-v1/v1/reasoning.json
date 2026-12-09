@@ -1,0 +1,1063 @@
+{
+  "premises": [
+    {
+      "id": "api_permission",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Adopter is legally permitted to use the specified hosted service."
+    },
+    {
+      "id": "weights_permission",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Adopter is permitted to obtain/use weights for this task."
+    },
+    {
+      "id": "independent_development",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Adopter supplies its own task-capable model, independent of the leading supplier."
+    },
+    {
+      "id": "hosted_continuity",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Hosted route remains available under the selected disruption."
+    },
+    {
+      "id": "local_stack_compatible",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Local runtime, model and operators pass the declared compatibility test."
+    },
+    {
+      "id": "task_validation",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Relevant accuracy, latency and quality have passed task evaluation."
+    },
+    {
+      "id": "task_throughput_validated",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "End-to-end service throughput meets demand; a resource ceiling does not establish this."
+    },
+    {
+      "id": "compute_resource_envelope",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Declared resource upper bound does not exclude the required task volume."
+    },
+    {
+      "id": "initial_frontier_lead",
+      "kind": "scenario_stipulation",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Selected lead actor has the task-relevant opening lead. This is a stipulation, never a measured country ranking."
+    },
+    {
+      "id": "fresh_research_gains",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Useful improvements repeat on fresh problems after earlier gains are incorporated."
+    },
+    {
+      "id": "trusted_evaluation",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Independent task evaluation rejects brittle or invalid improvements."
+    },
+    {
+      "id": "experiment_capacity",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Experiments and researcher time are available for the next cycle."
+    },
+    {
+      "id": "reinvest_savings",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Owner chooses and can deploy savings into the next research cycle."
+    },
+    {
+      "id": "material_delivery_envelope",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Material, assembly, demand and integration arithmetic permits the specified delivery volume."
+    },
+    {
+      "id": "material_operating_envelope",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Cohort/uptime arithmetic permits the specified operating-hour volume."
+    },
+    {
+      "id": "robot_task_validated",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Selected form factor passes task reliability/safety/customer acceptance."
+    },
+    {
+      "id": "controller_timing",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Controller fits the measured execution-time allocation."
+    },
+    {
+      "id": "rl_transfer_accepted",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "RL controller transfers safely to the scoped facility and passes acceptance."
+    },
+    {
+      "id": "conventional_control_accepted",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "A conventional controller is accepted for this facility task."
+    },
+    {
+      "id": "conventional_design_qualified",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Conventional configuration and components are qualified."
+    },
+    {
+      "id": "hts_components_qualified",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "High-temperature superconducting components qualify for scoped application."
+    },
+    {
+      "id": "revised_design_validated",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Revised design passes integrated validation; proposing it does not imply success."
+    },
+    {
+      "id": "irradiation_applicable",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Applicable irradiation evidence covers the scoped component environment."
+    },
+    {
+      "id": "post_irradiation_exam",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Required examinations are completed and interpretable."
+    },
+    {
+      "id": "material_acceptance",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Relevant authority/engineering process accepts those material results."
+    },
+    {
+      "id": "alternative_assurance_accepted",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "A different assurance route is explicitly accepted for the scoped design."
+    },
+    {
+      "id": "external_fuel_secured",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Sufficient external fuel is secured for the scoped pilot."
+    },
+    {
+      "id": "breeding_recovery_demonstrated",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "An adequate breeding/recovery route is demonstrated."
+    },
+    {
+      "id": "heat_extraction",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Integrated heat extraction passes the task requirement."
+    },
+    {
+      "id": "commissioning",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Integrated commissioning is complete."
+    },
+    {
+      "id": "reliability_accepted",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Required maintenance and reliability evidence is accepted."
+    },
+    {
+      "id": "connection_authorized",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Applicable authorization and usable grid connection are secured."
+    },
+    {
+      "id": "local_data_fit",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Authoritative local data is usable under the task rules."
+    },
+    {
+      "id": "workflow_integration",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Operators, workflow and checking are ready."
+    },
+    {
+      "id": "service_quality_verified",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Service quality/correction/appeals meet the explicit standard."
+    },
+    {
+      "id": "ownership_concentrated",
+      "kind": "scenario_stipulation",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Residual ownership is concentrated; this alone determines no welfare outcome."
+    },
+    {
+      "id": "price_pass_through",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Delivered cost reductions reach users through lower prices."
+    },
+    {
+      "id": "worker_bargaining",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Workers secure a compensation share from the gain."
+    },
+    {
+      "id": "revenue_collected",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Taxable gains are actually collected net of relevant collection costs."
+    },
+    {
+      "id": "procurement_execution",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Funded contracts produce the required service, not merely an announcement."
+    },
+    {
+      "id": "demand_expands",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Demand expansion retains an entry route at the scoped employer."
+    },
+    {
+      "id": "training_redesigned",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Redesigned supervised work produces the required skill progression."
+    },
+    {
+      "id": "backlash",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Exclusion/errors provoke a response that threatens deployment continuity."
+    },
+    {
+      "id": "adjustment_accepted",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Adjustment response is credible to affected users/workers."
+    },
+    {
+      "id": "jurisdiction_reach",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Supplier coalition has jurisdiction and practical reach over the specified input."
+    },
+    {
+      "id": "coalition_compliance",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Relevant coalition suppliers comply with the restriction."
+    },
+    {
+      "id": "cost_willingness",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Coalition is willing to bear the restriction\u2019s supplier and domestic costs."
+    },
+    {
+      "id": "inventory_covers_horizon",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Buyer inventory covers the specified interruption horizon."
+    },
+    {
+      "id": "qualified_substitute",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "A substitute meets the same task/specification in time."
+    },
+    {
+      "id": "concession_response",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Affected actor would make the specified concession rather than absorb costs; evidence usually missing."
+    },
+    {
+      "id": "agreement_signed",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Actors choose a coordination agreement."
+    },
+    {
+      "id": "verification_working",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Verification can detect relevant noncompliance."
+    },
+    {
+      "id": "agreement_compliance",
+      "kind": "uncertain_response",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Participants actually comply."
+    },
+    {
+      "id": "shock_active",
+      "kind": "scenario_stipulation",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "A disruptive event interrupts the scoped physical/cooperative inputs."
+    },
+    {
+      "id": "research_funded",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Research has positive finite budget allocation; adequacy remains separate."
+    },
+    {
+      "id": "deployment_funded",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Deployment has positive finite budget allocation; adequacy remains separate."
+    },
+    {
+      "id": "procurement_funded",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Procurement has positive finite budget allocation; execution remains separate."
+    },
+    {
+      "id": "adjustment_funded",
+      "kind": "intervention",
+      "value": "unknown",
+      "basis": "hypothesis",
+      "evidenceIds": [],
+      "explanation": "Adjustment has positive finite budget allocation; effectiveness remains separate."
+    },
+    {
+      "id": "tcv_demonstrated",
+      "kind": "present_condition",
+      "value": "met",
+      "basis": "observation",
+      "evidenceIds": [
+        "obs-tcv-frequency",
+        "obs-tcv-budget"
+      ],
+      "explanation": "TCV RL controller demonstrated at the named research facility."
+    },
+    {
+      "id": "east_pulse_reported",
+      "kind": "present_condition",
+      "value": "met",
+      "basis": "observation",
+      "evidenceIds": [
+        "obs-east-pulse"
+      ],
+      "explanation": "EAST reports a long H-mode pulse, without AI attribution."
+    },
+    {
+      "id": "novice_output_gain",
+      "kind": "present_condition",
+      "value": "met",
+      "basis": "observation",
+      "evidenceIds": [
+        "obs-qje-output"
+      ],
+      "explanation": "The bounded support study reports an access-related output gain."
+    }
+  ],
+  "rules": [
+    {
+      "id": "hosted_access",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "ref": "api_permission"
+          },
+          {
+            "ref": "hosted_continuity"
+          }
+        ]
+      },
+      "explanation": "A hosted path survives only with usable permission and service continuity.",
+      "caseIds": [
+        "case-compute",
+        "case-political"
+      ]
+    },
+    {
+      "id": "local_access",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "any": [
+              {
+                "ref": "weights_permission"
+              },
+              {
+                "ref": "independent_development"
+              }
+            ]
+          },
+          {
+            "ref": "local_stack_compatible"
+          },
+          {
+            "ref": "compute_resource_envelope"
+          }
+        ]
+      },
+      "explanation": "Released weights or independent innovation can supply the model; local compatible resources still matter.",
+      "caseIds": [
+        "case-compute"
+      ]
+    },
+    {
+      "id": "task_access",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "any": [
+              {
+                "ref": "hosted_access"
+              },
+              {
+                "ref": "local_access"
+              }
+            ]
+          },
+          {
+            "ref": "task_validation"
+          },
+          {
+            "ref": "task_throughput_validated"
+          }
+        ]
+      },
+      "explanation": "Either access route can sustain the validated task. A resource bound alone cannot establish achieved service.",
+      "caseIds": [
+        "case-compute",
+        "case-political"
+      ]
+    },
+    {
+      "id": "research_cycle",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "ref": "task_access"
+          },
+          {
+            "ref": "trusted_evaluation"
+          },
+          {
+            "ref": "experiment_capacity"
+          },
+          {
+            "ref": "research_funded"
+          },
+          {
+            "ref": "reinvest_savings"
+          }
+        ]
+      },
+      "explanation": "Validated gains require experiments, a funded next cycle and actual reinvestment.",
+      "caseIds": [
+        "case-compute"
+      ]
+    },
+    {
+      "id": "repeatable_research",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "research_cycle"
+          },
+          {
+            "ref": "fresh_research_gains"
+          }
+        ]
+      },
+      "explanation": "Repeated useful feedback is feasible only with separately posited fresh-problem gains. No rate is calculated.",
+      "caseIds": [
+        "case-compute"
+      ]
+    },
+    {
+      "id": "protected_research_option",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "initial_frontier_lead"
+          },
+          {
+            "ref": "repeatable_research"
+          },
+          {
+            "not": {
+              "ref": "qualified_substitute"
+            }
+          },
+          {
+            "not": {
+              "ref": "shock_active"
+            }
+          }
+        ]
+      },
+      "explanation": "A stipulated opening lead can preserve a research option under tested conditions; durability beyond the horizon is unresolved.",
+      "caseIds": [
+        "case-compute"
+      ]
+    },
+    {
+      "id": "industrial_service",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "material_delivery_envelope"
+          },
+          {
+            "ref": "material_operating_envelope"
+          },
+          {
+            "ref": "robot_task_validated"
+          },
+          {
+            "ref": "deployment_funded"
+          },
+          {
+            "not": {
+              "ref": "shock_active"
+            }
+          }
+        ]
+      },
+      "explanation": "Qualified delivery plus integration, operation and task acceptance permits the scoped robotic service.",
+      "caseIds": [
+        "case-embodied"
+      ]
+    },
+    {
+      "id": "accepted_control",
+      "kind": "derived_constraint",
+      "expression": {
+        "any": [
+          {
+            "ref": "conventional_control_accepted"
+          },
+          {
+            "all": [
+              {
+                "ref": "controller_timing"
+              },
+              {
+                "ref": "rl_transfer_accepted"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "An accepted conventional controller can bypass the RL path; historical TCV success does not certify transfer.",
+      "caseIds": [
+        "case-science"
+      ]
+    },
+    {
+      "id": "accepted_design",
+      "kind": "derived_constraint",
+      "expression": {
+        "any": [
+          {
+            "ref": "conventional_design_qualified"
+          },
+          {
+            "all": [
+              {
+                "ref": "hts_components_qualified"
+              },
+              {
+                "ref": "revised_design_validated"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Conventional and validated high-field configurations are alternatives; HTS availability alone is insufficient.",
+      "caseIds": [
+        "case-science"
+      ]
+    },
+    {
+      "id": "accepted_material_route",
+      "kind": "outcome",
+      "expression": {
+        "any": [
+          {
+            "all": [
+              {
+                "ref": "irradiation_applicable"
+              },
+              {
+                "ref": "post_irradiation_exam"
+              },
+              {
+                "ref": "material_acceptance"
+              }
+            ]
+          },
+          {
+            "ref": "alternative_assurance_accepted"
+          }
+        ]
+      },
+      "explanation": "Accepted alternative assurance can bypass the named irradiation pathway. Unknown is not failure.",
+      "caseIds": [
+        "case-science"
+      ]
+    },
+    {
+      "id": "fuel_route",
+      "kind": "derived_constraint",
+      "expression": {
+        "any": [
+          {
+            "ref": "external_fuel_secured"
+          },
+          {
+            "ref": "breeding_recovery_demonstrated"
+          }
+        ]
+      },
+      "explanation": "Scoped pilot fuel can be external or demonstrated breeding/recovery; neither establishes fleet economics.",
+      "caseIds": [
+        "case-science"
+      ]
+    },
+    {
+      "id": "dependable_electricity",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "accepted_control"
+          },
+          {
+            "ref": "accepted_design"
+          },
+          {
+            "ref": "accepted_material_route"
+          },
+          {
+            "ref": "fuel_route"
+          },
+          {
+            "ref": "heat_extraction"
+          },
+          {
+            "ref": "commissioning"
+          },
+          {
+            "ref": "reliability_accepted"
+          },
+          {
+            "ref": "connection_authorized"
+          },
+          {
+            "not": {
+              "ref": "shock_active"
+            }
+          }
+        ]
+      },
+      "explanation": "This declared service requires accepted systems and repeatable operations, not only a control result or a planned facility.",
+      "caseIds": [
+        "case-science"
+      ]
+    },
+    {
+      "id": "deployment_continuity",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "not": {
+              "ref": "shock_active"
+            }
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "ref": "backlash"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "ref": "adjustment_funded"
+                  },
+                  {
+                    "ref": "adjustment_accepted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Backlash may interrupt the next deployment step unless funded adjustment is accepted; a shock is independently evaluated.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "verified_service",
+      "kind": "derived_constraint",
+      "expression": {
+        "all": [
+          {
+            "ref": "task_access"
+          },
+          {
+            "ref": "local_data_fit"
+          },
+          {
+            "ref": "workflow_integration"
+          },
+          {
+            "ref": "service_quality_verified"
+          },
+          {
+            "ref": "deployment_funded"
+          },
+          {
+            "ref": "deployment_continuity"
+          }
+        ]
+      },
+      "explanation": "Permission/pooling must be followed by usable data, integration, quality and continued operation.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "public_service_channel",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "verified_service"
+          },
+          {
+            "ref": "procurement_funded"
+          },
+          {
+            "ref": "procurement_execution"
+          }
+        ]
+      },
+      "explanation": "Procurement can fund delivered service without assuming public ownership or fresh tax revenue.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "fiscal_reinvestment_channel",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "verified_service"
+          },
+          {
+            "ref": "revenue_collected"
+          },
+          {
+            "ref": "procurement_funded"
+          },
+          {
+            "ref": "procurement_execution"
+          }
+        ]
+      },
+      "explanation": "A separate collected-revenue channel supports public reinvestment; neither revenue nor execution follows from productivity.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "user_benefit_channel",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "verified_service"
+          },
+          {
+            "any": [
+              {
+                "ref": "price_pass_through"
+              },
+              {
+                "ref": "worker_bargaining"
+              },
+              {
+                "ref": "public_service_channel"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Price, compensation or delivered public service can transmit gains; concentrated ownership is not a veto. Net welfare remains unquantified.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "entry_learning_route",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "verified_service"
+          },
+          {
+            "any": [
+              {
+                "ref": "demand_expands"
+              },
+              {
+                "all": [
+                  {
+                    "ref": "adjustment_funded"
+                  },
+                  {
+                    "ref": "training_redesigned"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Entry can persist through new demand or effective supervised learning. Neither is inferred from incumbent productivity.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "restriction_option",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "jurisdiction_reach"
+          },
+          {
+            "ref": "coalition_compliance"
+          },
+          {
+            "ref": "cost_willingness"
+          },
+          {
+            "not": {
+              "ref": "inventory_covers_horizon"
+            }
+          },
+          {
+            "not": {
+              "ref": "qualified_substitute"
+            }
+          }
+        ]
+      },
+      "explanation": "A credible option to interrupt the specified input requires jurisdiction, partners and willingness as well as exposed demand.",
+      "caseIds": [
+        "case-embodied",
+        "case-compute"
+      ]
+    },
+    {
+      "id": "coercive_concession",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "restriction_option"
+          },
+          {
+            "ref": "concession_response"
+          }
+        ]
+      },
+      "explanation": "Even an effective interruption does not establish a political concession without the target response.",
+      "caseIds": [
+        "case-political"
+      ]
+    },
+    {
+      "id": "coordinated_limits",
+      "kind": "outcome",
+      "expression": {
+        "all": [
+          {
+            "ref": "agreement_signed"
+          },
+          {
+            "ref": "verification_working"
+          },
+          {
+            "ref": "agreement_compliance"
+          },
+          {
+            "not": {
+              "ref": "shock_active"
+            }
+          }
+        ]
+      },
+      "explanation": "Signing, verification and compliance are separate; no treaty success is an input label.",
+      "caseIds": [
+        "case-political"
+      ]
+    }
+  ]
+}

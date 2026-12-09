@@ -1,0 +1,24 @@
+{
+  "version": "contract-assumptions-1.0.0",
+  "status": "provisional-assumption",
+  "review_status": "staged",
+  "author": "Codex integrator; no Jinhua adoption",
+  "period": "2026–2040",
+  "uncertainty": "Scenario choices and structural alternatives, not empirical distributions",
+  "source": "User-supplied proposed model scope plus independently specified sensitivity inputs",
+  "update_trigger": "Matched operator/resource/access records or an explicitly chosen author scenario",
+  "records": [
+    {"id":"allocation-default","definition":"Discretionary investment, engineering and operating-power shares","value":{"capital":[0.45,0.25,0.3],"engineering":[0.4,0.35,0.25],"power":[0.25,0.15,0.6]},"unit":"fraction; compute/industry/science","scope":"Each hypothetical portfolio; fixed simultaneous allocation","limitation":"Not observed policies or preferences; unused allocation is reported"},
+    {"id":"supplier-serving","value":80,"unit":"8-H100 benchmark system equivalents","scope":"One shared hypothetical lawful foreign serving pool","limitation":"Capacity, legal availability and transfer equivalence unmeasured"},
+    {"id":"supplier-irradiation","value":1,"unit":"full-power irradiation service share","scope":"One prospective shared third-country service; both portfolios","limitation":"Not operating DONES capacity; proportional allocation assumes available beam time and admissible spectrum"},
+    {"id":"reference-thresholds","value":{"compute":1000000,"industry":100000,"science":1},"unit":{"compute":"output tokens/s","industry":"useful cell-hours/year","science":"modeled accepted specimen campaign"},"scope":"Common task definitions across both actors","limitation":"Selected comparison targets, not strategic-power thresholds"},
+    {"id":"sustain-rule","value":{"compute":1,"industry":1,"science":0},"unit":"years","scope":"First continuous threshold window; scientific acceptance is an event","limitation":"A reached milestone can later lose service"},
+    {"id":"policy-priority","value":{"industrial":{"capital":[0.25,0.5,0.25],"engineering":[0.2,0.6,0.2]},"science":{"capital":[0.25,0.15,0.6],"engineering":[0.2,0.2,0.6]},"responsive":{"capital":[0.6,0.2,0.2],"engineering":[0.55,0.25,0.2]}},"unit":"fractions","scope":"Selected actor from 2030; responsive rule uses previous interval's unmet compute demand","limitation":"Bounded rules, no optimizing government or equilibrating economy"},
+    {"id":"disruption","value":{"start":2030,"end":2033,"hardware_fraction":0.2,"power_fraction":0.6},"unit":"decimal years and fractions","scope":"Selected actor's exposed new hardware-order channel and contracted power envelope","limitation":"Not actual export-control law or forecast; installed stocks are not confiscated"},
+    {"id":"service-adaptation","value":{"capital_fraction":0.3,"delay_years":1,"performance":0.7},"unit":"fractions and years","scope":"Foreign service substitution from the same compute investment envelope","limitation":"Qualification is assumed after the delay; legal access, provider and performance must be evidenced"},
+    {"id":"rolling-examination","value":0.5,"unit":"fraction of required exposure before examination can start","scope":"Alternative assumed acceptance workflow, preserving complete exposure and post-exposure time floor","limitation":"No regulator or customer acceptance established"},
+    {"id":"recovery-rule","value":{"service_ratio":0.95,"sustain_years":1},"unit":"fraction of no-disruption reference and years","scope":"Compute/industry service after specified disruption","limitation":"Operational comparison only, no welfare or political recovery inference"},
+    {"id":"scenario-grid","value":{"budget":[12,24,36],"engineers":[20,40,60]},"unit":{"budget":"million constant-2026 USD/year","engineers":"engineer-years/year"},"scope":"Selected portfolio from 2030, all three pathways","limitation":"Unweighted scenario endpoints; no joint probability distribution"},
+    {"id":"upstream-transfer","value":{"stalling":[60,60,60],"intermediate":[60,240,960,3840],"rapid":[60,3840,245760,15728640]},"unit":"stipulated human-task minutes at 50% success; dated knots in trajectories.json","scope":"Independent FINF paths with separate capped integration-labor bridge","limitation":"No AFM forecast, not METR extrapolation, no broad physical-domain validation"}
+  ]
+}

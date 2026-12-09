@@ -1,0 +1,896 @@
+[
+  {
+    "case": "reference",
+    "dt": 0.25,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 736281.9819312694,
+          "industry": 96400.78379068688,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28057.63109560041,
+          "verified": 24279.87948317086,
+          "deployed": 23824.25448317086,
+          "served": 1985.3545402642378,
+          "tokens": 244867.6641159839,
+          "industry": 997741.4984615212,
+          "operating_cost": 23.74214196517868,
+          "capital_cost": 106.52800000000008,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1079.9872254105628,
+        "undeployed": 455.625
+      },
+      "b": {
+        "final": {
+          "compute": 736281.9819312694,
+          "industry": 96400.78379068688,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28057.63109560041,
+          "verified": 24279.87948317086,
+          "deployed": 23824.25448317086,
+          "served": 1985.3545402642378,
+          "tokens": 244867.6641159839,
+          "industry": 997741.4984615212,
+          "operating_cost": 23.74214196517868,
+          "capital_cost": 106.52800000000008,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1079.9872254105628,
+        "undeployed": 455.625
+      }
+    },
+    "exposure": {
+      "a": 2.6234250144910884,
+      "b": 2.6234250144910884
+    }
+  },
+  {
+    "case": "reference",
+    "dt": 0.125,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 737421.8029455148,
+          "industry": 95744.70580797974,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28084.22718850225,
+          "verified": 24294.75305809704,
+          "deployed": 23839.12805809704,
+          "served": 1986.59400484142,
+          "tokens": 242924.99247363178,
+          "industry": 1012240.4754728309,
+          "operating_cost": 23.744211714244774,
+          "capital_cost": 106.52800000000043,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1090.0571239499839,
+        "undeployed": 455.6250000000001
+      },
+      "b": {
+        "final": {
+          "compute": 737421.8029455148,
+          "industry": 95744.70580797974,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28084.22718850225,
+          "verified": 24294.75305809704,
+          "deployed": 23839.12805809704,
+          "served": 1986.59400484142,
+          "tokens": 242924.99247363178,
+          "industry": 1012240.4754728309,
+          "operating_cost": 23.744211714244774,
+          "capital_cost": 106.52800000000043,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1090.0571239499839,
+        "undeployed": 455.6250000000001
+      }
+    },
+    "exposure": {
+      "a": 2.6144944317231973,
+      "b": 2.6144944317231973
+    }
+  },
+  {
+    "case": "reference",
+    "dt": 0.0625,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 733542.9321656827,
+          "industry": 97533.13534397626,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28097.50756102594,
+          "verified": 24302.122075773215,
+          "deployed": 23846.497075773215,
+          "served": 1987.2080896477687,
+          "tokens": 241948.3179381896,
+          "industry": 1021449.2170414334,
+          "operating_cost": 23.755856065038895,
+          "capital_cost": 106.52799999999968,
+          "staff_cost": 67.19999999999972,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1095.1496990556939,
+        "undeployed": 455.6249999999998
+      },
+      "b": {
+        "final": {
+          "compute": 733542.9321656827,
+          "industry": 97533.13534397626,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28097.50756102594,
+          "verified": 24302.122075773215,
+          "deployed": 23846.497075773215,
+          "served": 1987.2080896477687,
+          "tokens": 241948.3179381896,
+          "industry": 1021449.2170414334,
+          "operating_cost": 23.755856065038895,
+          "capital_cost": 106.52799999999968,
+          "staff_cost": 67.19999999999972,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1095.1496990556939,
+        "undeployed": 455.6249999999998
+      }
+    },
+    "exposure": {
+      "a": 2.6099792883060333,
+      "b": 2.6099792883060333
+    }
+  },
+  {
+    "case": "conditional-route",
+    "dt": 0.25,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 727595.5335218435,
+          "industry": 89794.58520495499,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28057.63109560041,
+          "verified": 24279.87948317086,
+          "deployed": 23824.25448317086,
+          "served": 1985.3545402642378,
+          "tokens": 243237.73023039004,
+          "industry": 947208.7356933069,
+          "operating_cost": 23.860765260629496,
+          "capital_cost": 106.44800000000008,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 7.199999999999999,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.5,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2032.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.75,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2038.0,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1079.9872254105628,
+        "undeployed": 455.625
+      },
+      "b": {
+        "final": {
+          "compute": 727595.5335218435,
+          "industry": 89794.58520495499,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28057.63109560041,
+          "verified": 24279.87948317086,
+          "deployed": 23824.25448317086,
+          "served": 1985.3545402642378,
+          "tokens": 243237.73023039004,
+          "industry": 947208.7356933069,
+          "operating_cost": 23.860765260629496,
+          "capital_cost": 106.44800000000008,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 7.199999999999999,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.5,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2032.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.75,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2038.0,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1079.9872254105628,
+        "undeployed": 455.625
+      }
+    },
+    "exposure": {
+      "a": 2.648866235375596,
+      "b": 2.648866235375596
+    }
+  },
+  {
+    "case": "conditional-route",
+    "dt": 0.125,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 724898.22574513,
+          "industry": 91350.4278281234,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28084.22718850225,
+          "verified": 24294.75305809704,
+          "deployed": 23839.12805809704,
+          "served": 1986.59400484142,
+          "tokens": 241274.6642153835,
+          "industry": 963695.4032927492,
+          "operating_cost": 23.877178500041957,
+          "capital_cost": 106.60600000000042,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 7.200000000000001,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.375,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2031.75,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.5,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2037.75,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1090.0571239499839,
+        "undeployed": 455.6250000000001
+      },
+      "b": {
+        "final": {
+          "compute": 724898.22574513,
+          "industry": 91350.4278281234,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28084.22718850225,
+          "verified": 24294.75305809704,
+          "deployed": 23839.12805809704,
+          "served": 1986.59400484142,
+          "tokens": 241274.6642153835,
+          "industry": 963695.4032927492,
+          "operating_cost": 23.877178500041957,
+          "capital_cost": 106.60600000000042,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 7.200000000000001,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.375,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2031.75,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.5,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2037.75,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1090.0571239499839,
+        "undeployed": 455.6250000000001
+      }
+    },
+    "exposure": {
+      "a": 2.6423475244928607,
+      "b": 2.6423475244928607
+    }
+  },
+  {
+    "case": "conditional-route",
+    "dt": 0.0625,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 723404.7394293126,
+          "industry": 92102.68798556249,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28097.50756102594,
+          "verified": 24302.122075773215,
+          "deployed": 23846.497075773215,
+          "served": 1987.2080896477687,
+          "tokens": 240271.72488518397,
+          "industry": 972265.2704583762,
+          "operating_cost": 23.882394080578305,
+          "capital_cost": 106.67899999999997,
+          "staff_cost": 67.19999999999972,
+          "route_cost": 7.200000000000001,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.3125,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2031.6875,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.4375,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2037.6875,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1095.1496990556939,
+        "undeployed": 455.6249999999998
+      },
+      "b": {
+        "final": {
+          "compute": 723404.7394293126,
+          "industry": 92102.68798556249,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28097.50756102594,
+          "verified": 24302.122075773215,
+          "deployed": 23846.497075773215,
+          "served": 1987.2080896477687,
+          "tokens": 240271.72488518397,
+          "industry": 972265.2704583762,
+          "operating_cost": 23.882394080578305,
+          "capital_cost": 106.67899999999997,
+          "staff_cost": 67.19999999999972,
+          "route_cost": 7.200000000000001,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "deployed",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": true
+          },
+          {
+            "stage": "replication",
+            "completed": 2029.3125,
+            "conditional_success": true
+          },
+          {
+            "stage": "performance",
+            "completed": 2031.6875,
+            "conditional_success": true
+          },
+          {
+            "stage": "qualification",
+            "completed": 2035.4375,
+            "conditional_success": true
+          },
+          {
+            "stage": "pilot-commissioning",
+            "completed": 2037.6875,
+            "conditional_success": true
+          }
+        ],
+        "unreviewed": 1095.1496990556939,
+        "undeployed": 455.6249999999998
+      }
+    },
+    "exposure": {
+      "a": 2.6377954142545583,
+      "b": 2.6377954142545583
+    }
+  },
+  {
+    "case": "science-resourced",
+    "dt": 0.25,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 2050734.5659509986,
+          "industry": 190327.2008357552,
+          "science": 1.0,
+          "software": 3645.0,
+          "access": 208.33333333333334
+        },
+        "cumulative": {
+          "attempts": 70559.99999999999,
+          "valid": 56115.26219120082,
+          "verified": 48559.75896634172,
+          "deployed": 47648.50896634172,
+          "served": 2812.500000000001,
+          "tokens": 586663.1570638451,
+          "industry": 1694371.2277764746,
+          "operating_cost": 37.00650620738021,
+          "capital_cost": 214.63600000000022,
+          "staff_cost": 134.40000000000015,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "reached",
+          "year": 2039.0
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2026.5,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 2159.9744508211256,
+        "undeployed": 911.25
+      },
+      "b": {
+        "final": {
+          "compute": 834215.2882803862,
+          "industry": 109223.1096426722,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28057.63109560041,
+          "verified": 24279.87948317086,
+          "deployed": 23824.25448317086,
+          "served": 1985.3545402642378,
+          "tokens": 188486.35120292022,
+          "industry": 774557.8254893911,
+          "operating_cost": 23.386840578022028,
+          "capital_cost": 106.52800000000008,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1079.9872254105628,
+        "undeployed": 455.625
+      }
+    },
+    "exposure": {
+      "a": 3.0,
+      "b": 3.0
+    }
+  },
+  {
+    "case": "science-resourced",
+    "dt": 0.125,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 2080990.4672466125,
+          "industry": 192271.83126539632,
+          "science": 1.0,
+          "software": 3645.0,
+          "access": 208.33333333333334
+        },
+        "cumulative": {
+          "attempts": 70559.99999999999,
+          "valid": 56168.4543770045,
+          "verified": 48589.50611619408,
+          "deployed": 47678.25611619408,
+          "served": 2812.4999999999977,
+          "tokens": 585087.6243743303,
+          "industry": 1712411.1936654663,
+          "operating_cost": 36.64128001502568,
+          "capital_cost": 214.6359999999998,
+          "staff_cost": 134.40000000000015,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "reached",
+          "year": 2038.875
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2026.5,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 2180.1142478999677,
+        "undeployed": 911.2500000000002
+      },
+      "b": {
+        "final": {
+          "compute": 833871.922297737,
+          "industry": 108267.50926407088,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28084.22718850225,
+          "verified": 24294.75305809704,
+          "deployed": 23839.12805809704,
+          "served": 1986.59400484142,
+          "tokens": 185976.71490481545,
+          "industry": 781954.6826927329,
+          "operating_cost": 23.566155932325437,
+          "capital_cost": 106.52800000000043,
+          "staff_cost": 67.20000000000007,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1090.0571239499839,
+        "undeployed": 455.6250000000001
+      }
+    },
+    "exposure": {
+      "a": 3.0,
+      "b": 3.0
+    }
+  },
+  {
+    "case": "science-resourced",
+    "dt": 0.0625,
+    "summary": {
+      "a": {
+        "final": {
+          "compute": 2095761.2972762499,
+          "industry": 194845.69874975237,
+          "science": 1.0,
+          "software": 3645.0,
+          "access": 208.33333333333334
+        },
+        "cumulative": {
+          "attempts": 70559.99999999999,
+          "valid": 56195.01512205188,
+          "verified": 48604.24415154643,
+          "deployed": 47692.99415154643,
+          "served": 2812.500000000004,
+          "tokens": 584341.2495941311,
+          "industry": 1720543.9222890933,
+          "operating_cost": 36.454436483572046,
+          "capital_cost": 214.63600000000073,
+          "staff_cost": 134.39999999999944,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "reached",
+          "year": 2038.75
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2026.5,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 2190.2993981113877,
+        "undeployed": 911.2499999999995
+      },
+      "b": {
+        "final": {
+          "compute": 833701.5245085363,
+          "industry": 109284.35315821905,
+          "science": 0.0,
+          "software": 1822.5,
+          "access": 151.875
+        },
+        "cumulative": {
+          "attempts": 35279.99999999999,
+          "valid": 28097.50756102594,
+          "verified": 24302.122075773215,
+          "deployed": 23846.497075773215,
+          "served": 1987.2080896477687,
+          "tokens": 186213.76454725504,
+          "industry": 793935.61827329,
+          "operating_cost": 23.48954809368188,
+          "capital_cost": 106.52799999999968,
+          "staff_cost": 67.19999999999972,
+          "route_cost": 0.8,
+          "service_cost": 0.0
+        },
+        "science_acceptance": {
+          "status": "right-censored",
+          "year": null
+        },
+        "software_1000_year": 2026.5,
+        "route_stage": "proposal",
+        "route_events": [
+          {
+            "stage": "proposal",
+            "completed": 2027.0,
+            "conditional_success": false
+          }
+        ],
+        "unreviewed": 1095.1496990556939,
+        "undeployed": 455.6249999999998
+      }
+    },
+    "exposure": {
+      "a": 3.0,
+      "b": 3.0
+    }
+  }
+]

@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'workspace.spec.ts',workers:1,retries:0,timeout:45000,outputDir:'../../test-results/acm',reporter:[['list'],['json',{outputFile:'../../reports/acm-flagship-v1/browser-results.json'}]],use:{baseURL:'http://127.0.0.1:3190',browserName:'chromium',trace:'retain-on-failure',reducedMotion:'reduce'},projects:[{name:'desktop',use:{viewport:{width:1440,height:1000}}},{name:'mobile',use:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}]});

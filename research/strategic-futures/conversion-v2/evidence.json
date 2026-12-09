@@ -1,0 +1,267 @@
+{
+  "version": "evidence-2026-09-22.1",
+  "checked_date": "2026-09-22",
+  "human_review": "not recorded",
+  "author_adopted": false,
+  "observations": [
+    {
+      "id": "20260217_mini-v2.0.0_gpt-5-2-high",
+      "name": "GPT 5.2 (high)",
+      "source_id": "swe-pinned",
+      "date": "2026-02-17",
+      "checked": null,
+      "task": "SWE-bench Verified, 500 fixed issues",
+      "scaffold": "mini-SWE-agent 2.0.0; Bash Only; high reasoning",
+      "attempts": 500,
+      "resolved": 364,
+      "pass_fraction": 0.728,
+      "cost": 236.78350885,
+      "api_calls": 17523,
+      "failed_cost": 90.77376,
+      "failed_calls": 5826,
+      "holdout": {
+        "train_n": 400,
+        "train_pass": 292,
+        "test_n": 100,
+        "test_pass": 72,
+        "predicted_pass": 73.0,
+        "held_ids_sha256": "86cecbbe3b14d9e63dd9a67ac07323ff7ef5e41690949908e95ce0e0b436bd1f"
+      }
+    },
+    {
+      "id": "20260217_mini-v2.0.0_deepseek-3-2-high",
+      "name": "DeepSeek V3.2 (high)",
+      "source_id": "swe-pinned",
+      "date": "2026-02-17",
+      "checked": null,
+      "task": "SWE-bench Verified, 500 fixed issues",
+      "scaffold": "mini-SWE-agent 2.0.0; Bash Only; high reasoning",
+      "attempts": 500,
+      "resolved": 350,
+      "pass_fraction": 0.7,
+      "cost": 223.92324825,
+      "api_calls": 44253,
+      "failed_cost": 90.15488366,
+      "failed_calls": 15283,
+      "holdout": {
+        "train_n": 400,
+        "train_pass": 281,
+        "test_n": 100,
+        "test_pass": 69,
+        "predicted_pass": 70.25,
+        "held_ids_sha256": "86cecbbe3b14d9e63dd9a67ac07323ff7ef5e41690949908e95ce0e0b436bd1f"
+      }
+    }
+  ],
+  "scopes": {
+    "reference": {
+      "geographic_unit": "No geographic unit",
+      "actor_class": "Hypothetical programme coordinator",
+      "coverage": "Two deliberately equal portfolios",
+      "denominator": "500 identical benchmark issues; future receiving cohort separately stipulated as 1,000 teams",
+      "owned_assets": "Not measured by these benchmark records; receiving assets are scenario assumptions",
+      "accessible_assets": "Model access stipulated independently of country label; no presumption of durable API or weights access",
+      "cohort_weights": null,
+      "national_scaling_factor": null,
+      "missing": [
+        "National inventory and workload mix",
+        "Review and deployment reliability",
+        "Actual access rights and receiving capacity",
+        "National cohort weights"
+      ],
+      "shared_external_resources": [
+        "Same issue set and evaluation scaffold",
+        "Potential cross-border model service",
+        "External irradiation source and benchmark hardware"
+      ]
+    },
+    "us-linked": {
+      "geographic_unit": "Country-linked developers; deployment geography unspecified",
+      "actor_class": "Selected benchmarked model/scaffold, used by a hypothetical receiving programme",
+      "coverage": "Two selected configurations, not a representative national sample",
+      "denominator": "500 identical benchmark issues; future receiving cohort separately stipulated as 1,000 teams",
+      "owned_assets": "Not measured by these benchmark records; receiving assets are scenario assumptions",
+      "accessible_assets": "Model access stipulated independently of country label; no presumption of durable API or weights access",
+      "cohort_weights": null,
+      "national_scaling_factor": null,
+      "missing": [
+        "National inventory and workload mix",
+        "Review and deployment reliability",
+        "Actual access rights and receiving capacity",
+        "National cohort weights"
+      ],
+      "shared_external_resources": [
+        "Same issue set and evaluation scaffold",
+        "Potential cross-border model service",
+        "External irradiation source and benchmark hardware"
+      ],
+      "developer": "OpenAI / United States-linked"
+    },
+    "china-linked": {
+      "geographic_unit": "Country-linked developers; deployment geography unspecified",
+      "actor_class": "Selected benchmarked model/scaffold, used by a hypothetical receiving programme",
+      "coverage": "Two selected configurations, not a representative national sample",
+      "denominator": "500 identical benchmark issues; future receiving cohort separately stipulated as 1,000 teams",
+      "owned_assets": "Not measured by these benchmark records; receiving assets are scenario assumptions",
+      "accessible_assets": "Model access stipulated independently of country label; no presumption of durable API or weights access",
+      "cohort_weights": null,
+      "national_scaling_factor": null,
+      "missing": [
+        "National inventory and workload mix",
+        "Review and deployment reliability",
+        "Actual access rights and receiving capacity",
+        "National cohort weights"
+      ],
+      "shared_external_resources": [
+        "Same issue set and evaluation scaffold",
+        "Potential cross-border model service",
+        "External irradiation source and benchmark hardware"
+      ],
+      "developer": "DeepSeek / China-linked"
+    }
+  },
+  "sources": [
+    {
+      "id": "swe-pinned",
+      "title": "SWE-bench official leaderboard, pinned raw data",
+      "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
+      "sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+      "locator": "Verified/results/20260217_mini-v2.0.0_{gpt-5-2-high,deepseek-3-2-high}; per_instance_details",
+      "use": "Observed benchmark passage, cost and failure counts; not deployment quality",
+      "basis": "benchmark observation"
+    },
+    {
+      "id": "swe-audit",
+      "title": "OpenAI audit of SWE-bench Verified, 23 February 2026",
+      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+      "locator": "Test flaws in 59.4% of selected 138-task hard subset; contamination examples",
+      "use": "Rival evidence: benchmark passage may mismeasure real correctness; 59.4% is not whole-benchmark defect prevalence",
+      "basis": "benchmark audit"
+    },
+    {
+      "id": "deepseek-identity",
+      "title": "DeepSeek Chinese update log",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "locator": "2025-12-01 V3.2 release, separate from Speciale",
+      "use": "Exact model identity; no national capacity coefficient",
+      "basis": "producer documentation"
+    },
+    {
+      "id": "metr-rct",
+      "title": "METR experienced-developer randomized study, 10 July 2025",
+      "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+      "locator": "16 developers; 246 issues; 19% longer completion time with AI",
+      "use": "Contrary evidence to universal time savings; not used as a software success multiplier",
+      "basis": "task-specific experiment"
+    },
+    {
+      "id": "metr-followup",
+      "title": "METR follow-up, 24 February 2026",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "locator": "Selection and timing issues make newer speedup estimates unreliable",
+      "use": "Do not generalize earlier slowdown as permanent or universal",
+      "basis": "research update"
+    },
+    {
+      "id": "mlperf-nvidia",
+      "title": "MLPerf v4.1 NVIDIA DGX H100 Server result",
+      "url": "https://github.com/mlcommons/inference_results_v4.1/blob/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+      "locator": "VALID, 21605.79 output tokens/s, 8 H100 SXM 80GB, TTFT 2s / TPOT .2s limits",
+      "use": "Fixed reference-workload throughput, no conversion to intelligence",
+      "basis": "benchmark observation"
+    },
+    {
+      "id": "mlperf-lenovo",
+      "title": "MLPerf v4.1 Lenovo SR675 V3 H100 NVL Server result",
+      "url": "https://github.com/mlcommons/inference_results_v4.1/blob/198fc46799b3328b36ee4bcbdebfa2db5a8e6183/closed/Lenovo/results/SR675_V3_8xH100_NVL_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+      "sha256": "b8cb7230d70db03950bdb82fde5cbc56b3b00136b09377351cda2c7de5f9e321",
+      "locator": "VALID, 13074.68 output tokens/s, 8 H100 NVL 94GB, same quality/latency class",
+      "use": "Specific configurations differ; ratio is not a national efficiency factor",
+      "basis": "benchmark observation"
+    },
+    {
+      "id": "fen-alvier",
+      "title": "Alvier auxiliary motor design, 2026 conference abstract",
+      "url": "https://www.magneticsconference.com/2026-presentations/electrical-motor-design-utilizing-new-materials",
+      "locator": "Under 10kW; rated torque >=1.5Nm, peak >=3Nm, up to 6000rpm; prototype under dynamic testing",
+      "use": "Application design envelope; simulated >90% efficiency is not accepted operating performance",
+      "basis": "design target"
+    },
+    {
+      "id": "fen-doe",
+      "title": "DOE project determination, 16 March 2026",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/CX-035479.pdf",
+      "locator": "p1: Niron manufacture, IIT analysis, ORNL tests, Drive System Design, Alvier",
+      "use": "Separate specialist institutions; no assumed right to allocate their entire capacity",
+      "basis": "project scope"
+    },
+    {
+      "id": "niron-scale",
+      "title": "Niron steel raising, 10 September 2026",
+      "url": "https://nironmagnetics.com/niron-magnetics-marks-steel-raising-at-sartell-manufacturing-site/",
+      "locator": "2027 operation / up to 1500t per year are company targets",
+      "use": "No opening production or portfolio-owned plant coefficient",
+      "basis": "company target"
+    },
+    {
+      "id": "dream",
+      "title": "Sheffield/Royce DREAM collaboration",
+      "url": "https://sheffield.ac.uk/royce-institute/impact-and-outreach/impact/case-studies/collaboration-rapidly-develops-rare-earth-free-materials",
+      "locator": "Quarterly shortlists over one year, measurements feed back; final-quarter mini-scale demonstration",
+      "use": "Distinct MatNex workflow analogy, never Niron discovery history or universal speed multiplier",
+      "basis": "collaborator report"
+    },
+    {
+      "id": "dones",
+      "title": "IAEA DONES specimen irradiation design",
+      "url": "https://conferences.iaea.org/event/406/contributions/37622/contribution.pdf",
+      "locator": "p1: 50 dpa / 100 cm3 over 3 full-power years",
+      "use": "Selected exposure design target; temperature/spectrum/protocol/evaluator admissibility remains unverified",
+      "basis": "facility design target"
+    },
+    {
+      "id": "figure-bmw",
+      "title": "Figure production at BMW, 19 November 2025",
+      "url": "https://www.figure.ai/news/production-at-bmw",
+      "locator": "Producer account: more than 90000 parts and more than 1250 operating hours; deployment context, not a matched per-robot denominator",
+      "use": "Industrial task anchor only. Does not identify the model's future hours, utilization, acceptance, cell costs or national adoption.",
+      "basis": "producer deployment report"
+    }
+  ],
+  "compute_observations": [
+    {
+      "label": "NVIDIA DGX H100 / 8 SXM",
+      "tokens": 21605.79,
+      "source_id": "mlperf-nvidia"
+    },
+    {
+      "label": "Lenovo SR675 V3 / 8 NVL",
+      "tokens": 13074.68,
+      "source_id": "mlperf-lenovo"
+    }
+  ],
+  "task_contract": {
+    "accepted": "Expected deployed issue fixes after benchmark-valid attempt, receiving review and release",
+    "quality": "Benchmark test passage is an imperfect proxy. Receiving acceptance is a conditional fraction given a benchmark-valid candidate (default 0.9, provisional), after paid finite review. No independence between these stages is asserted; production reliability remains unmeasured.",
+    "attempt_cost": "All attempts pay triage, reference-equivalent inference and consumables; per-attempt proxy is provisional, not API-call-to-token inference.",
+    "transfer": "Log-odds, linear probability and no-transfer futures are independent conditional constructions, not AFM forecasts.",
+    "rework": "Unresolved attempts receive no credit; replacement attempts are new tasks in an expected-flow cohort. No repeated-pass independence assumption or modeled eventual success.",
+    "projection": "All 2026\u20132040 portfolio outputs are conditional projections."
+  },
+  "science_contract": {
+    "specimen": "One time-shared 100cm3-class RAFM specimen campaign per actor",
+    "spectrum": "DONES-like fusion neutron design, equivalence not established",
+    "damage": "50 dpa design objective; three full-power years is a scoped source design target",
+    "temperature": null,
+    "protocol": null,
+    "evaluator": null,
+    "acceptance": "Conditional programme acceptance only if admissible flag stipulated true; not general materials qualification or plant readiness",
+    "facility": "Hypothetical contracted source, ready 2032 by assumption; not DONES opening forecast"
+  },
+  "limitations": [
+    "No national aggregation or country ranking",
+    "No household welfare, wage, profit, tax or reinvestment equation",
+    "Research and physical transitions are provisional, not empirically identified",
+    "Internal holdout is not uncontaminated external validation"
+  ]
+}
