@@ -17,7 +17,7 @@ export function SiteHeader() {
       <div className="acm2-header-inner">
         <Link className="acm2-brand" href="/">
           <span className="acm2-brand-title">AI Conversion Model</span>
-          <span className="acm2-brand-tag">v2.2 · Dec 2026</span>
+          <span className="acm2-brand-tag">December 2026</span>
         </Link>
         <nav aria-label="Primary navigation" className="acm2-nav">
           {NAV_ITEMS.map((item) => (

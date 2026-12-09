@@ -14,7 +14,8 @@ export function AllocationBar({
   onChangeCyber,
   vcadCapActive,
   onToggleVcad,
-  compact = false
+  compact = false,
+  stackedSliders = false
 }: {
   actorLabel: string;
   actorColor: string;
@@ -28,6 +29,7 @@ export function AllocationBar({
   vcadCapActive?: boolean;
   onToggleVcad?: () => void;
   compact?: boolean;
+  stackedSliders?: boolean;
 }) {
   const buckets = PARAMS.allocationBuckets;
   const rdPct = Math.round(allocation.capabilities_rd * 100);
@@ -116,14 +118,25 @@ export function AllocationBar({
       </div>
 
       {/* Primary bottom rail directly mutating Capabilities R&D share */}
-      <div style={{ marginTop: "0.35rem" }}>
-        <div className="acm2-slider-note">
-          <span>← More downstream serving &amp; safety</span>
-          <span style={{ color: "var(--v2-crimson)", fontWeight: 500 }}>
-            Capabilities R&amp;D: {rdPct}% {vcadCapActive ? "(capped at 20% from 2027 Q1)" : ""}
-          </span>
-          <span>Faster frontier R&amp;D →</span>
-        </div>
+      <div style={{ marginTop: "0.45rem" }}>
+        {stackedSliders ? (
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.4rem", fontFamily: "var(--font-inter), sans-serif", fontSize: "0.82rem" }}>
+            <span style={{ color: "var(--v2-crimson)", fontWeight: 600 }}>
+              Frontier R&amp;D {vcadCapActive ? "(capped at 20%)" : "share"}
+            </span>
+            <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", color: "var(--v2-crimson)", fontWeight: 500 }}>
+              {rdPct}%
+            </span>
+          </div>
+        ) : (
+          <div className="acm2-slider-note">
+            <span>← More downstream serving &amp; safety</span>
+            <span style={{ color: "var(--v2-crimson)", fontWeight: 500 }}>
+              Capabilities R&amp;D: {rdPct}% {vcadCapActive ? "(capped at 20% from 2027 Q1)" : ""}
+            </span>
+            <span>Faster frontier R&amp;D →</span>
+          </div>
+        )}
         <input
           aria-label={`${actorLabel} capabilities R&D share`}
           className="acm2-range acm2-range-crimson"
@@ -135,15 +148,28 @@ export function AllocationBar({
           type="range"
           value={allocation.capabilities_rd}
         />
+        {stackedSliders && (
+          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--font-inter), sans-serif", fontSize: "0.72rem", color: "var(--v2-ink-muted)" }}>
+            <span>← More deployment &amp; safety</span>
+            <span>More frontier R&amp;D →</span>
+          </div>
+        )}
       </div>
 
       {/* Fine-grained bucket split (available symmetrically for both US and China) */}
       {!compact && onChangeScience && onChangeIndustrial && onChangeCyber && (
-        <div className="acm2-grid-3" style={{ gap: "0.85rem", marginTop: "0.35rem" }}>
-          <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
+        <div
+          className={stackedSliders ? undefined : "acm2-grid-3"}
+          style={
+            stackedSliders
+              ? { display: "flex", flexDirection: "column", gap: "0.55rem", marginTop: "0.45rem" }
+              : { gap: "0.85rem", marginTop: "0.35rem" }
+          }
+        >
+          <label style={{ fontSize: "0.82rem", color: "var(--v2-ink-mid)", fontFamily: "var(--font-inter), sans-serif" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Science / Biomed (50/50)</span>
-              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.science_rd * 100)}%</span>
+              <span>Science &amp; Biomed (50/50 split)</span>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", color: "var(--v2-ink)" }}>{Math.round(allocation.science_rd * 100)}%</span>
             </div>
             <input
               className="acm2-range"
@@ -155,10 +181,10 @@ export function AllocationBar({
               value={allocation.science_rd}
             />
           </label>
-          <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
+          <label style={{ fontSize: "0.82rem", color: "var(--v2-ink-mid)", fontFamily: "var(--font-inter), sans-serif" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Industry / Grid (62/38)</span>
-              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.industrial_inference * 100)}%</span>
+              <span>Industry &amp; Grid (62/38 split)</span>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", color: "var(--v2-ink)" }}>{Math.round(allocation.industrial_inference * 100)}%</span>
             </div>
             <input
               className="acm2-range"
@@ -170,10 +196,10 @@ export function AllocationBar({
               value={allocation.industrial_inference}
             />
           </label>
-          <label style={{ fontSize: "0.74rem", color: "var(--v2-ink-mid)" }}>
+          <label style={{ fontSize: "0.82rem", color: "var(--v2-ink-mid)", fontFamily: "var(--font-inter), sans-serif" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Software / Cyber (100%)</span>
-              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>{Math.round(allocation.strategic_cyber * 100)}%</span>
+              <span>Software &amp; Cyber (100%)</span>
+              <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", color: "var(--v2-ink)" }}>{Math.round(allocation.strategic_cyber * 100)}%</span>
             </div>
             <input
               className="acm2-range"

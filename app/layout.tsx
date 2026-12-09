@@ -39,7 +39,7 @@ const ibmPlexMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "AI Conversion Model (ACM v2.2)",
+    default: "AI Conversion Model",
     template: "%s · AI Conversion Model"
   },
   description:

@@ -6,10 +6,10 @@ export function SiteFooter() {
       <div className="acm2-footer-inner">
         <div>
           <strong style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1rem", color: "var(--v2-ink)" }}>
-            AI Conversion Model (ACM v2.2)
+            AI Conversion Model
           </strong>
           <p style={{ margin: "0.35rem 0 0" }}>
-            Jinhua Yip · Released 9 December 2026 · Evidence cutoff 8 December 2026. Conditional
+            Jinhua Yip · Updated 9 December 2026 · Evidence cutoff 8 December 2026. Conditional
             scenario simulator and source atlas; no single composite country score. All
             calculations run strictly client-side.
           </p>

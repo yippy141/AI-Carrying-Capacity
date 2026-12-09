@@ -14,6 +14,8 @@ import {
   cesVelocity,
   computeStateCommandMetrics,
   decodeShareQuery,
+  describeRelativeState,
+  diffControlsFromPreset,
   effectiveSigma,
   encodeShareQuery,
   formatCoreEquationsText,
@@ -498,4 +500,58 @@ test("15. public equations string matches PARAMS.globals identically and URL dec
   assert.ok(hostile.controls.usRdShare >= 0 && hostile.controls.usRdShare <= 0.95);
   const hostileRun = simulateV2(hostile.controls);
   assert.ok(Number.isFinite(hostileRun.snapshots[hostileRun.snapshots.length - 1].actors.US.usableB300e));
+});
+
+test("16. custom pinned runs serialize cleanly via URL, preset diffs detect changes, and relative descriptions never hide the leader", () => {
+  const customPin = sanitizeControls({
+    ...BASELINE_CONTROLS,
+    diffusionLagMonths: 21,
+    substitutabilityRegime: "broad_automation",
+    vcadCapActive: true
+  });
+  const activeModified = sanitizeControls({
+    ...BASELINE_CONTROLS,
+    cnDomesticChipRate: 0.34,
+    usGridReform: 0.7
+  });
+
+  // Diff helper catches exact edited fields vs baseline
+  const diffs = diffControlsFromPreset(activeModified, "baseline-dec-2026");
+  assert.deepStrictEqual(
+    diffs.map((d) => d.key).sort(),
+    ["cnDomesticChipRate", "usGridReform"]
+  );
+  assert.strictEqual(diffControlsFromPreset(BASELINE_CONTROLS, "baseline-dec-2026").length, 0);
+
+  // Full custom pin + allSectors URL roundtrip
+  const qs = encodeShareQuery({
+    presetId: "baseline-dec-2026",
+    view: "trajectory",
+    domain: "industrial_defense",
+    allSectors: true,
+    actorFocus: "US",
+    inspectYear: 2035,
+    showMc: true,
+    showCutoff: false,
+    tornadoMetric: "ratio",
+    pinnedPresetId: null,
+    pinnedControls: customPin,
+    controls: activeModified
+  });
+  assert.ok(qs.includes("pin=custom"), "Expected pin=custom in share query");
+  const dec = decodeShareQuery(qs);
+  assert.strictEqual(dec.allSectors, true);
+  assert.ok(dec.pinnedControls !== null && dec.pinnedControls !== undefined);
+  assert.strictEqual(dec.pinnedControls!.diffusionLagMonths, 21);
+  assert.strictEqual(dec.pinnedControls!.substitutabilityRegime, "broad_automation");
+  assert.strictEqual(dec.pinnedControls!.vcadCapActive, true);
+  assert.ok(Math.abs(dec.controls.cnDomesticChipRate - 0.34) < 1e-6);
+
+  // Unambiguous relative-state English (never ambiguous "Still ahead in 2040")
+  const baseRun = simulateV2(BASELINE_CONTROLS);
+  const indDesc = describeRelativeState(baseRun, "industrial_defense", 2035);
+  assert.strictEqual(indDesc.isNormalizedGrowth, true);
+  assert.ok(indDesc.headline.includes("does not imply higher absolute national capacity"));
+  assert.ok(!indDesc.crossoverSentence.includes("Still ahead"));
+  assert.ok(indDesc.crossoverSentence.includes("China") || indDesc.crossoverSentence.includes("United States"));
 });

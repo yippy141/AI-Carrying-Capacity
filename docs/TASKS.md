@@ -1,5 +1,13 @@
 # Tasks
 
+## UI/UX Redesign Pass 1 (`/model` & Crisp Print-Modern Editorial) — 2026-12-09
+
+- [x] Shift visual tokens (`components/v2/styles.css`) to Crisp Print-Modern Editorial (`#fcfbf8` ground, `#ffffff` pure white data/workspace surfaces, `14–15px` Inter UI controls, `IBM Plex Mono` strictly for numeric data/math) and update `DESIGN.md` & `PRODUCT.md`.
+- [x] Reconstruct `/model` into modular components (`ScenarioToolbar`, `OutcomeHeadline`, `SmallMultiplesGrid`, `ControlRail`, slim `ModelWorkbench`) keeping the main trajectory SVG 100% above the fold on `1440×900`.
+- [x] Add `All 5 sectors` synchronized small-multiples mode, direct chart click/drag quarter scrubbing, `Lock Y-axis`, docked sticky `GPU Allocation` + `Export & Data` tabs, and mobile top drawer above the chart.
+- [x] Fix verified UI/state defects: `Modified from <Preset>` diff strip, custom pinned-run URL round-tripping (`pin=custom`), unambiguous `describeRelativeState()` & `"None by 2040"` copy, and debounced Monte Carlo (`140ms`) + URL sync (`180ms`).
+- [ ] **UI/UX Pass 2 (queued after user inspection of Pass 1):** Bespoke visual opening on `/` + unbundled Step 3 toggles (fixing Defect D), qualitative pipeline index on `/domains`, bespoke empirical charts for `biomed-health` & `science-materials` + inline `<SourceLink>` citations across all 5 dossiers, and claim-to-parameter deep links on `/evidence`.
+
 ## ACM v2.2.0 pre-publication polish — 2026-12-09
 
 - [x] Fix UI/engine `sigmaUsed` mismatch via single-source `effectiveSigma()` lifting all five sectors strictly above `σ = 1.0` under Broad Automation.

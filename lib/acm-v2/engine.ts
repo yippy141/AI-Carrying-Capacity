@@ -208,13 +208,31 @@ export type ShareState = {
   presetId: string;
   view: ViewTab;
   domain: DomainId;
+  allSectors?: boolean;
   actorFocus: Actor;
   inspectYear: number;
   showMc: boolean;
   showCutoff: boolean;
   tornadoMetric: TornadoMetric;
   pinnedPresetId: string | null;
+  pinnedControls?: Controls | null;
   controls: Controls;
+};
+
+export type ControlDiffItem = {
+  key: keyof Controls;
+  current: Controls[keyof Controls];
+  reference: Controls[keyof Controls];
+};
+
+export type RelativeStateSummary = {
+  isNormalizedGrowth: boolean;
+  leader: Actor | "TIE";
+  usPctChange: number;
+  cnPctChange: number;
+  headline: string;
+  crossoverSentence: string;
+  catchUpSentence: string;
 };
 
 export const PARAMS = rawParams;
@@ -1417,10 +1435,95 @@ export function monteCarloBands(
 }
 
 export function formatQuarter(year: number | null): string {
-  if (year === null) return "Still ahead in 2040";
+  if (year === null) return "None by 2040";
   const y = Math.floor(year);
   const q = Math.min(4, Math.max(1, Math.floor((year - y) * 4 + 1e-6) + 1));
   return `${y} Q${q}`;
+}
+
+/** Return every control that differs from the named reference preset. */
+export function diffControlsFromPreset(controls: Controls, presetId: string): ControlDiffItem[] {
+  const presetObj = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
+  const ref = presetObj.controls as Controls;
+  const diffs: ControlDiffItem[] = [];
+  for (const key of Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>) {
+    const cur = controls[key];
+    const refVal = ref[key];
+    if (typeof cur === "number" && typeof refVal === "number") {
+      if (Math.abs(cur - refVal) > 1e-6) diffs.push({ key, current: cur, reference: refVal });
+    } else if (cur !== refVal) {
+      diffs.push({ key, current: cur, reference: refVal });
+    }
+  }
+  return diffs;
+}
+
+/** Unambiguous plain-English description of indexed growth, crossover, and fixed-level catch-up. */
+export function describeRelativeState(
+  run: RunResult,
+  domain: DomainId,
+  inspectYear: number
+): RelativeStateSummary {
+  const snap =
+    run.snapshots.find((s) => Math.abs(s.year - inspectYear) < 0.01) ??
+    run.snapshots[run.snapshots.length - 1];
+  const open = run.snapshots[0];
+  const usCap = snap.actors.US.domains[domain].capacity;
+  const cnCap = snap.actors.CN.domains[domain].capacity;
+  const usOpen = Math.max(1e-6, open.actors.US.domains[domain].capacity);
+  const cnOpen = Math.max(1e-6, open.actors.CN.domains[domain].capacity);
+  const usPctChange = ((usCap - usOpen) / usOpen) * 100;
+  const cnPctChange = ((cnCap - cnOpen) / cnOpen) * 100;
+  const isNormalizedGrowth =
+    run.controls.equalStartingPriors || !run.controls.asymmetricOpeningLevels;
+  const unitNoun = isNormalizedGrowth ? "growth index" : "stylized scenario index";
+
+  const leader: Actor | "TIE" =
+    Math.abs(usCap - cnCap) < 0.25 ? "TIE" : usCap > cnCap ? "US" : "CN";
+  const trailingName = leader === "US" ? "China" : "the United States";
+  const leaderName = leader === "US" ? "the United States" : "China";
+
+  const headline =
+    leader === "TIE"
+      ? `Roughly matched in ${formatQuarter(snap.year)} (US ${formatSigned(usPctChange, 0)}% vs. China ${formatSigned(cnPctChange, 0)}%).`
+      : isNormalizedGrowth
+        ? `${leaderName.charAt(0).toUpperCase() + leaderName.slice(1)} grows faster from its late-2026 baseline (${formatSigned(leader === "US" ? usPctChange : cnPctChange, 0)}% vs. ${formatSigned(leader === "US" ? cnPctChange : usPctChange, 0)}%) — this does not imply higher absolute national capacity.`
+        : `${leaderName.charAt(0).toUpperCase() + leaderName.slice(1)} leads on stylized relative levels (${(leader === "US" ? usCap : cnCap).toFixed(0)} vs. ${(leader === "US" ? cnCap : usCap).toFixed(0)}).`;
+
+  const cross = run.crossovers[domain];
+  const lastSnap = run.snapshots[run.snapshots.length - 1];
+  const endUs = lastSnap.actors.US.domains[domain].capacity;
+  const endCn = lastSnap.actors.CN.domains[domain].capacity;
+  const endLeaderName =
+    Math.abs(endUs - endCn) < 0.25
+      ? "neither country"
+      : endUs > endCn
+        ? "the United States"
+        : "China";
+  const crossoverSentence =
+    cross !== null
+      ? `Series cross in ${formatQuarter(cross)} (${endLeaderName} leads on ${unitNoun} by 2040).`
+      : endLeaderName === "neither country"
+        ? `No crossover through 2040 (series remain near parity).`
+        : `No crossover through 2040 (${endLeaderName} remains ahead on ${unitNoun}).`;
+
+  const catchUp = computeCatchUpAtYear(run.snapshots, domain, snap.year);
+  const catchUpSentence =
+    catchUp.leader === "TIE"
+      ? `Both indices match in ${formatQuarter(snap.year)}.`
+      : catchUp.quarters === null
+        ? `${trailingName.charAt(0).toUpperCase() + trailingName.slice(1)} does not reach ${leaderName}'s ${formatQuarter(snap.year)} ${unitNoun} before 2040.`
+        : `${trailingName.charAt(0).toUpperCase() + trailingName.slice(1)} reaches ${leaderName}'s ${formatQuarter(snap.year)} ${unitNoun} roughly ${(catchUp.quarters / 4).toFixed(1)} years later.`;
+
+  return {
+    isNormalizedGrowth,
+    leader,
+    usPctChange,
+    cnPctChange,
+    headline,
+    crossoverSentence,
+    catchUpSentence
+  };
 }
 
 export function formatYearMonth(year: number | null): string {
@@ -1438,19 +1541,19 @@ export function formatSigned(val: number, decimals = 0): string {
   return val < 0 ? `−${str}` : `+${str}`;
 }
 
-/** Full URL query-param serializer preserving complete analysis state without silent truncation. */
+/** Full URL query-param serializer preserving active run AND custom pinned comparisons without loss. */
 export function encodeShareQuery(state: ShareState): string {
   const q = new URLSearchParams();
-  q.set("v", "2.2");
+  q.set("v", "2.3");
   q.set("preset", state.presetId);
   q.set("view", state.view);
   q.set("domain", state.domain);
+  if (state.allSectors) q.set("all", "1");
   q.set("actor", state.actorFocus);
   q.set("y", String(state.inspectYear));
   if (!state.showMc) q.set("mc", "0");
   if (state.showCutoff) q.set("cut", "1");
   if (state.tornadoMetric !== "ratio") q.set("tm", state.tornadoMetric);
-  if (state.pinnedPresetId) q.set("pin", state.pinnedPresetId);
 
   const presetObj = PRESETS.find((p) => p.id === state.presetId);
   const ref = (presetObj?.controls ?? BASELINE_CONTROLS) as Controls;
@@ -1463,6 +1566,35 @@ export function encodeShareQuery(state: ShareState): string {
     } else if (val !== refVal) {
       q.set(key, String(val));
     }
+  }
+
+  // Preserve both preset pins AND custom modified pinned runs cleanly!
+  if (state.pinnedControls) {
+    const matchedPreset = PRESETS.find((p) =>
+      (Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>).every((k) => {
+        const pv = state.pinnedControls![k];
+        const rv = (p.controls as Controls)[k];
+        return typeof pv === "number" && typeof rv === "number"
+          ? Math.abs(pv - rv) <= 1e-9
+          : pv === rv;
+      })
+    );
+    if (matchedPreset) {
+      q.set("pin", matchedPreset.id);
+    } else {
+      q.set("pin", "custom");
+      for (const key of Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>) {
+        const val = state.pinnedControls[key];
+        const refVal = BASELINE_CONTROLS[key];
+        if (typeof val === "number" && typeof refVal === "number") {
+          if (Math.abs(val - refVal) > 1e-9) q.set(`p.${key}`, String(Number(val.toPrecision(7))));
+        } else if (val !== refVal) {
+          q.set(`p.${key}`, String(val));
+        }
+      }
+    }
+  } else if (state.pinnedPresetId) {
+    q.set("pin", state.pinnedPresetId);
   }
   return q.toString();
 }
@@ -1480,19 +1612,23 @@ export function decodeShareQuery(search: string): ShareState {
     if (!q.has("substitutabilityRegime")) delete base.substitutabilityRegime;
   }
 
-  for (const key of Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>) {
-    const raw = q.get(key);
-    if (raw === null) continue;
-    const def = BASELINE_CONTROLS[key];
-    if (typeof def === "boolean") {
-      base[key] = raw === "true" || raw === "1";
-    } else if (typeof def === "number") {
-      const parsed = Number(raw);
-      if (Number.isFinite(parsed)) base[key] = parsed;
-    } else {
-      base[key] = raw;
+  const parseControlOverrides = (target: Record<string, unknown>, prefix: string) => {
+    for (const key of Object.keys(BASELINE_CONTROLS) as Array<keyof Controls>) {
+      const raw = q.get(`${prefix}${key}`);
+      if (raw === null) continue;
+      const def = BASELINE_CONTROLS[key];
+      if (typeof def === "boolean") {
+        target[key] = raw === "true" || raw === "1";
+      } else if (typeof def === "number") {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) target[key] = parsed;
+      } else {
+        target[key] = raw;
+      }
     }
-  }
+  };
+
+  parseControlOverrides(base, "");
 
   const validViews: ViewTab[] = ["trajectory", "delta", "tornado", "delivery", "sensitivity"];
   const rawView = q.get("view");
@@ -1501,6 +1637,7 @@ export function decodeShareQuery(search: string): ShareState {
 
   const domRaw = q.get("domain") as DomainId | null;
   const domain: DomainId = domRaw && DOMAINS.includes(domRaw) ? domRaw : "industrial_defense";
+  const allSectors = q.get("all") === "1";
   const actRaw = q.get("actor") as Actor | null;
   const actorFocus: Actor = actRaw && ACTORS.includes(actRaw) ? actRaw : "US";
   const yNum = Number(q.get("y"));
@@ -1514,18 +1651,28 @@ export function decodeShareQuery(search: string): ShareState {
     tmRaw === "ratio" || tmRaw === "us_delta" || tmRaw === "cn_delta" ? tmRaw : "ratio";
 
   const pinRaw = q.get("pin");
-  const pinnedPresetId = pinRaw && PRESETS.some((p) => p.id === pinRaw) ? pinRaw : null;
+  let pinnedPresetId: string | null = null;
+  let pinnedControls: Controls | null = null;
+  if (pinRaw === "custom") {
+    const pinBase: Record<string, unknown> = { ...BASELINE_CONTROLS };
+    parseControlOverrides(pinBase, "p.");
+    pinnedControls = sanitizeControls(pinBase as Partial<Controls>);
+  } else if (pinRaw && PRESETS.some((p) => p.id === pinRaw)) {
+    pinnedPresetId = pinRaw;
+  }
 
   return {
     presetId: presetObj.id,
     view,
     domain,
+    allSectors,
     actorFocus,
     inspectYear,
     showMc: q.get("mc") !== "0",
     showCutoff: q.get("cut") === "1",
     tornadoMetric,
     pinnedPresetId,
+    pinnedControls,
     controls: sanitizeControls(base as Partial<Controls>)
   };
 }

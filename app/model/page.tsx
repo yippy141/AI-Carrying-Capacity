@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ModelWorkbench } from "@/components/v2/ModelWorkbench";
 
 export const metadata: Metadata = {
-  title: "Model Workbench"
+  title: "Scenario Simulator"
 };
 
 export default function ModelPage() {
@@ -11,8 +11,8 @@ export default function ModelPage() {
     <main id="main-content">
       <Suspense
         fallback={
-          <div className="acm2-page" style={{ padding: "4rem 2rem", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.85rem", color: "var(--v2-ink-muted)" }}>
-            Loading AI Conversion Model v2.2…
+          <div className="acm2-sim-page" style={{ padding: "4rem 2rem", fontFamily: "var(--font-inter), sans-serif", fontSize: "0.9rem", color: "var(--v2-ink-muted)" }}>
+            Loading AI Conversion Model simulator…
           </div>
         }
       >

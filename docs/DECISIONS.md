@@ -1,5 +1,15 @@
 # Decision Log
 
+## 2026-12-09 (5): UI/UX Pass 1 — Crisp Print-Modern Editorial visual grammar & `/model` simulator reconstruction
+
+Decision: Redesign the design system (`components/v2/styles.css`, `DESIGN.md`, `PRODUCT.md`) and `/model` workbench (`ModelWorkbench.tsx` + modular `components/v2/workbench/*`) around a **Crisp Print-Modern Editorial** aesthetic (`#fcfbf8` ground, pure `#ffffff` chart and rail surfaces, `14–15px` Inter controls, `IBM Plex Mono` strictly for numeric tables/math):
+1. Place the primary chart, plain-English headline verdict, and quarter scrubber **100% above the fold on `1440×900`** via a compact single-row grouped experiment toolbar (`Reference`, `Structural hypotheses`, `Policy & shock interventions`, removing repeated dates and internal version chrome).
+2. Add **`All 5 sectors`** synchronized small-multiples overview, direct pointer click/drag scrubbing on `TrajectorySvg`, and a **`Lock Y-axis`** toggle.
+3. Dock **GPU Allocation** (`AllocationBar`) and **Export & Data** directly inside a sticky scrollable right rail (`Assumptions` | `GPU Allocation` | `Export & Data`), moving technical CES `α/σ` diagnostics and six advanced sliders into an explicit collapsible disclosure (`Model math & advanced parameters`).
+4. Close verified UI/UX & state integrity defects: explicit **`Modified from <Preset>`** diff banner (`diffControlsFromPreset`), lossless URL sharing for custom modified pinned runs (`pin=custom` + `p.<key>`), unambiguous indexed-growth / catch-up wording (`describeRelativeState`, `formatQuarter(null) = "None by 2040"`), debounced Monte Carlo (`140ms`) and debounced URL sync (`180ms`) for smooth slider dragging, and a mobile top drawer directly above the chart below `1040px`.
+
+Reasoning: Eliminates the "beige AI-generated academic terminal" feel and makes the core cross-sector divergence immediately legible to non-specialist readers while giving modelers faster, richer interactive inspection without sacrificing any mathematical rigor or `< 10⁻⁹` TS ↔ Python parity.
+
 ## 2026-12-09 (4): ACM v2.2.0 pre-publication polish — single-source `σ > 1`, `Own 2026 Q4 = 100` default, zero-drift equations & publication-first homepage
 
 Decision: Ship **`ACM v2.2.0`** closing the two source-confirmed `v2.1` discrepancies and streamlining the public editorial architecture:
