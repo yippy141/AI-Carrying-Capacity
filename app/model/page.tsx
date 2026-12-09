@@ -12,7 +12,7 @@ export default function ModelPage() {
       <Suspense
         fallback={
           <div className="acm2-page" style={{ padding: "4rem 2rem", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.85rem", color: "var(--v2-ink-muted)" }}>
-            Loading AI Conversion Model v2.1…
+            Loading AI Conversion Model v2.2…
           </div>
         }
       >

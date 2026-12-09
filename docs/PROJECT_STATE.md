@@ -1,6 +1,13 @@
 # Project State
 
-## Current flagship — ACM v2.1.0 · 2026-12-09
+## Current flagship — ACM v2.2.0 · 2026-12-09
+
+Pre-publication release (`acm-v2.2.0`) on `main` resolving the final source-confirmed discrepancies and restructuring `/` into a tighter publication-first narrative while keeping the full interactive scenario engine in `/model` and the complete reference atlas in `/evidence`.
+
+- **Engine & reproducibility (`lib/acm-v2/engine.ts`, `scripts/acm_v2_engine.py`, `lib/acm-v2/parameters.json`):** Single-source `effectiveSigma()` lifting all five sectors strictly above `σ = 1.0` under Broad Automation; `Own 2026 Q4 = 100` default for both US and China (stylized asymmetric opening levels opt-in experimental); linear `powerGridExponent = 1.00`; symmetric CTS `interval80` sampling; auto-generated equations via `formatCoreEquationsText()` checked by automated test; 15 acceptance suites passing including `< 1e-9` recursive TS ↔ Python parity across 29 verification runs and malformed-URL fuzz resilience.
+- **Editorial & evidence surfaces:** Streamlined `/` opening directly with three concrete real-world cases (Software/Cyber, Fusion/Materials, Electricity/Grids), Figure 1 (`73× / 11× / 8.1× / 10.8×`), 3-step comparison + what survives across regimes + BIS remote-compute policy decision box, historical precedents, 5 dossiers, and 4 falsifiable 2028 signposts. Detailed external macro benchmarks (without synthetic velocity aggregates) and FY2025 stack margins sit in `/evidence#macro`; 50 curated external sources (+ 2 internal syntheses) including direct IFMIF-DONES and ORNL neutron-irradiation records; HSTS configured in `next.config.ts`; individual AI-assisted review banners added to all staged review files.
+
+## Prior milestone — ACM v2.1.0 · 2026-12-09
 
 Post-audit remediation release (`acm-v2.1.0`) on `main` following a comprehensive 10-report external audit pass (1 full code/equation/citation audit, 6 specialist domain reviews, 2 blind web red-team reviews, and 1 privacy check). The two Nov 17 personal-portfolio files were permanently purged from local Git and `origin/main` (`3fbac33`). Full six-month evolution and iteration history is logged in `docs/PROJECT_HISTORY.md`. Prior snapshots remain preserved on local branch refs `archive/dec-8-main-snapshot` (`16835b3`) and `codex/acm-commissioning` (`4ffb0ab`).
 

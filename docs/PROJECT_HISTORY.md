@@ -2,7 +2,7 @@
 
 **Author:** Jinhua Yip  
 **Span:** May – December 2026 (22+ merged pull requests, 8 major architectural prototypes, 38 archived research reports)  
-**Purpose:** Record how this project evolved from an initial research question into **ACM v2.1.0** — documenting false starts, scope drift, real mathematical bugs caught in audit, retired branding, and why each design choice was kept or dropped.
+**Purpose:** Record how this project evolved from an initial research question into **ACM v2.2.0** — documenting false starts, scope drift, real mathematical bugs caught in audit, retired branding, and why each design choice was kept or dropped.
 
 Every commit hash below is verifiable in `git log` (preserving branch refs for unmerged prototypes such as `codex/acm-commissioning` and `archive/dec-8-main-snapshot`).
 
@@ -91,6 +91,14 @@ Across six months of drafting, coding, literature review, and informal debate wi
   - **Counterfactual, CES, macro & citation rigor:** Froze opening inference productivity so null runs yield exact `0.00` ΔY and `0.00%` velocity lift; moved CES to log-space; replaced heuristic TFP/capex lines with grouped external tables; replaced the hidden 5-domain Powell composite with per-domain log-ratio shifts; separated live crossover from censored fixed-level catch-up; fixed Army capacity, Niron Sep 2025, ITER module #1, Rentosertib 18-patient arm, Epoch R&D compute, Fed computer net exports, CTS App. F/G (`15%` BIS / `4.9×` BW), IFR Nov 2026 (`US 323 / CN 193`), and non-pooled grid pipelines; deleted legacy `/api/conversion` Python handler.
   - **Verification:** Expanded to **13 automated acceptance tests** including whole-object `< 1e-9` TS ↔ Python parity across **28 runs**, plus Playwright + `@axe-core/playwright` verification on desktop (`1440×900`) and mobile (`390×844`).
   - **Staged specialist reviews retained:** Six AI-assisted specialist review packs are archived and clearly labeled in `reports/README.md` for future empirical follow-up.
+
+### Phase 10 — Pre-Publication Hardening & Editorial Refit (`ACM v2.2.0`, 9 Dec 2026)
+- **Trigger:** A final pre-publication red-team audit caught two source-confirmed discrepancies in `v2.1.0` (`ModelWorkbench.tsx` recomputed `effSigma` as `>= 1.22` while `engine.ts` left all five Broad Automation elasticities `< 1`; `/evidence#equations` still printed stale exponents `0.65 / 0.22 / 0.12` vs. implemented `0.48 / 0.20 / 0.10`), plus three core framing weaknesses (invented opening CN capability indices `68/96/112/78/66` as default, synthetic `+97.6% / +124.7%` velocity lift placed beside TFP/GDP tables, and an overloaded dashboard homepage).
+- **What changed in `ACM v2.2.0`:**
+  - Unified `effectiveSigma()` in engine and UI so Broad Automation genuinely tests `σ > 1` (`1.29–1.72`) across all five sectors; auto-generated `/evidence#equations` directly from `parameters.json` (`formatCoreEquationsText()`).
+  - Flipped default starting stocks to `Own 2026 Q4 = 100` for both US and China (moving stylized relative opening levels behind an explicit experimental checkbox); switched grid power scaling to linear (`1.00`); made Monte Carlo CTS ratio sampling symmetric and relabeled it transparently as an illustrative parameter sensitivity band.
+  - Streamlined `/` into a readable publication opening with three concrete real-world cases (Software, Materials/Fusion, Electricity), removed synthetic velocity aggregates from macro tables, added primary IFMIF-DONES & ORNL neutron-irradiation sources (50 external + 2 internal), split `/domains/science-materials` into distinct magnet vs. fusion case studies, added HSTS in `next.config.ts`, and prepended individual AI-review banners to all staged specialist review files.
+  - Expanded acceptance tests to **15 suites across 29 TS ↔ Python parity runs**, ready for uncoached human reader and specialist review.
 
 ---
 

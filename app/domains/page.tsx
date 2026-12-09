@@ -15,7 +15,7 @@ export default function DomainsIndexPage() {
       </h1>
       <p className="acm2-lead" style={{ fontSize: "1.12rem", marginTop: "0.85rem" }}>
         Each dossier documents the primary empirical sources, six-stage delivery parameterization,
-        US–China structural context, and explicit missing measurements behind ACM v2.1. Quantum
+        US–China structural context, and explicit missing measurements behind ACM v2.2. Quantum
         computing is deliberately excluded from the quantitative engine because software benchmark
         progress shows no demonstrated transfer to fault-tolerant logical qubits.
       </p>
@@ -43,7 +43,7 @@ export default function DomainsIndexPage() {
                   <Link className="acm2-btn acm2-btn-primary" href={`/domains/${d.slug}`}>
                     Open dossier
                   </Link>
-                  <Link className="acm2-btn" href={`/model?v=2.1&preset=baseline-dec-2026&view=delivery&domain=${dId}`}>
+                  <Link className="acm2-btn" href={`/model?v=2.2&preset=baseline-dec-2026&view=delivery&domain=${dId}`}>
                     Simulate delivery path ↗
                   </Link>
                 </div>

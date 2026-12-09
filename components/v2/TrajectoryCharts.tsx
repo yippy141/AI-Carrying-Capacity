@@ -477,7 +477,9 @@ export function TrajectorySvg({
         x={padL}
         y={14}
       >
-        Scenario index · US 2026 Q4 = 100
+        {!run.controls.equalStartingPriors && run.controls.asymmetricOpeningLevels
+          ? "Stylized index · US 2026 Q4 = 100 (asymmetric CN priors)"
+          : "Indexed growth · Own 2026 Q4 = 100"}
       </text>
     </svg>
   );
@@ -547,7 +549,7 @@ export function DeltaYChart({
             <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.35rem", fontSize: "0.82rem", marginBottom: "0.35rem" }}>
               <strong>{r.name}</strong>
               <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", color: "var(--v2-ink-muted)" }}>
-                Dep. haircut · US {fmtNum(r.usCut)} / CN {fmtNum(r.cnCut)}
+                Supply-cutoff cap. · US {fmtNum(r.usCut)} / CN {fmtNum(r.cnCut)}
               </span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 88px", gap: "0.45rem", alignItems: "center", marginBottom: "0.25rem" }}>
@@ -785,7 +787,7 @@ export function DeliveryBreakdownChart({
                   )}
                   {s.clockLocked && (
                     <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.64rem", color: "#181715", border: "1px solid #181715", padding: "0.05rem 0.3rem", marginLeft: "0.45rem", textTransform: "uppercase" }}>
-                      Clock-locked
+                      Min. elapsed time
                     </span>
                   )}
                 </span>
@@ -812,9 +814,10 @@ export function DeliveryBreakdownChart({
         })}
       </div>
       <p style={{ fontSize: "0.74rem", color: "var(--v2-ink-muted)", margin: "0.75rem 0 0" }}>
-        Clock-locked stages (such as neutron irradiation exposure and human clinical follow-up) do
-        not shorten under global floor relaxation. Use the <strong>Input sensitivity</strong> tab
-        to compare isolated +10% resource perturbations.
+        Stages marked <strong>Min. elapsed time</strong> (neutron irradiation exposure and human
+        clinical follow-up) require a minimum calendar duration and do not shorten under global
+        floor relaxation. Use the <strong>Input sensitivity</strong> tab to compare isolated +10%
+        resource perturbations.
       </p>
     </div>
   );
@@ -874,15 +877,7 @@ export function InputSensitivityChart({
   );
 }
 
-export function MacroBenchmarkTable({
-  usVelocityLiftPct,
-  cnVelocityLiftPct,
-  inspectYearLabel
-}: {
-  usVelocityLiftPct: number;
-  cnVelocityLiftPct: number;
-  inspectYearLabel: string;
-}) {
+export function MacroBenchmarkTable() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
       {MACRO_BENCHMARK_GROUPS.map((grp) => (
@@ -920,21 +915,11 @@ export function MacroBenchmarkTable({
           ))}
         </div>
       ))}
-
-      {/* Active ACM run kept strictly separate from published national accounts */}
-      <div style={{ background: "var(--v2-ivory)", border: "1px solid var(--v2-rule-strong)", padding: "0.65rem 0.8rem" }}>
-        <div style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.68rem", color: "var(--v2-crimson)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.25rem" }}>
-          Active ACM scenario readout ({inspectYearLabel}) · NOT national-accounts TFP
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.35rem 1rem", fontSize: "0.82rem" }}>
-          <span>Domain-weighted AI velocity lift vs. matched frozen-2026 counterfactual</span>
-          <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontWeight: 600 }}>
-            <span style={{ color: "var(--v2-us)" }}>US {formatSigned(usVelocityLiftPct, 1)}%</span>
-            {" · "}
-            <span style={{ color: "var(--v2-cn)" }}>CN {formatSigned(cnVelocityLiftPct, 1)}%</span>
-          </span>
-        </div>
-      </div>
+      <p style={{ margin: 0, fontSize: "0.74rem", color: "var(--v2-ink-muted)", borderTop: "1px solid var(--v2-rule)", paddingTop: "0.55rem" }}>
+        ACM simulates indexed sectoral capacity and commissioning delays, not national-accounts GDP
+        or TFP. No synthetic aggregate productivity score is plotted alongside these published
+        benchmarks.
+      </p>
     </div>
   );
 }

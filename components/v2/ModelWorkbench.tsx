@@ -267,11 +267,9 @@ export function ModelWorkbench() {
   // 2027 Q1 snapshot shows both VCAD cap (2027 Q1+) and post-BIS compute cleanly inside AllocationBar
   const allocSnap = run.snapshots[1] ?? run.snapshots[0];
   const domainMeta = PARAMS.domains[domain];
-  const effSigma =
-    controls.substitutabilityRegime === "broad_automation"
-      ? Math.max(1.22, domainMeta.sigma * 1.48 * controls.sigmaScale)
-      : domainMeta.sigma * controls.sigmaScale;
-  const fixedPhysCeiling = cesFixedPhysicalCeiling(domainMeta.alpha, effSigma);
+  // Single source of truth: read sigmaUsed directly from the live simulation snapshot (never recomputed in UI!)
+  const liveSigma = usD.sigmaUsed;
+  const fixedPhysCeiling = cesFixedPhysicalCeiling(domainMeta.alpha, liveSigma);
 
   return (
     <div className="acm2-page" style={{ paddingTop: "1.15rem", paddingBottom: "4rem" }}>
@@ -409,7 +407,11 @@ export function ModelWorkbench() {
           {/* 4 Transparent Strategic Readouts */}
           <div className="acm2-readout-strip">
             <div className="acm2-readout-cell">
-              <div className="acm2-readout-label">Scenario capacity ({formatQuarter(snap.year)})</div>
+              <div className="acm2-readout-label">
+                {!controls.equalStartingPriors && controls.asymmetricOpeningLevels
+                  ? `Stylized index (${formatQuarter(snap.year)})`
+                  : `Indexed growth (${formatQuarter(snap.year)})`}
+              </div>
               <div className="acm2-readout-num">
                 <span style={{ color: "var(--v2-us)" }}>{usD.capacity >= 1000 ? Math.round(usD.capacity) : usD.capacity.toFixed(0)}</span>
                 <span style={{ color: "var(--v2-ink-muted)", margin: "0 0.25rem", fontSize: "1rem" }}>/</span>
@@ -429,14 +431,14 @@ export function ModelWorkbench() {
             </div>
 
             <div className="acm2-readout-cell">
-              <div className="acm2-readout-label">Illustrative dep. haircut</div>
+              <div className="acm2-readout-label">Supply-cutoff capacity</div>
               <div className="acm2-readout-num">
                 <span style={{ color: "var(--v2-us)" }}>{usD.cutoffHaircut.toFixed(0)}</span>
                 <span style={{ color: "var(--v2-ink-muted)", margin: "0 0.25rem", fontSize: "1rem" }}>/</span>
                 <span style={{ color: "var(--v2-cn)" }}>{cnD.cutoffHaircut.toFixed(0)}</span>
               </div>
               <div className="acm2-readout-sub">
-                Static haircut under severed foreign chips, cloud &amp; rare earths
+                Estimated capacity retained if foreign chips, cloud &amp; rare earths are cut off
               </div>
             </div>
 
@@ -497,7 +499,7 @@ export function ModelWorkbench() {
                       onChange={(e) => setShowMc(e.target.checked)}
                       type="checkbox"
                     />
-                    P10–P90 fan
+                    Sensitivity band
                   </label>
                   <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", cursor: "pointer" }}>
                     <input
@@ -505,7 +507,7 @@ export function ModelWorkbench() {
                       onChange={(e) => setShowCutoff(e.target.checked)}
                       type="checkbox"
                     />
-                    Dep. haircut
+                    Supply-cutoff line
                   </label>
                 </div>
               )}
@@ -538,8 +540,13 @@ export function ModelWorkbench() {
                   <span style={{ color: "var(--v2-us)" }}>━━ US (solid)</span>
                   <span style={{ color: "var(--v2-cn)" }}>╍╍ China (dashed)</span>
                   {pinnedRun && <span>┄┄ Pinned comparison</span>}
-                  {showMc && <span>░ P10–P90 / P25–P75 Monte Carlo (n=96) + 2040 4-structure whiskers</span>}
-                  {showCutoff && <span>···· Static dependency haircut</span>}
+                  {showMc && (
+                    <span>
+                      ░ Parameter sensitivity band (n=96 independent draws — not calibrated
+                      probabilities) + 2040 4-structure whiskers
+                    </span>
+                  )}
+                  {showCutoff && <span>···· Supply-cutoff capacity</span>}
                 </div>
               </>
             )}
@@ -583,7 +590,7 @@ export function ModelWorkbench() {
                   Inspect quarter
                 </span>
                 <span className="acm2-slider-val" style={{ whiteSpace: "normal" }}>
-                  {formatQuarter(snap.year)} · {domainMeta.shortName} US:CN shift:{" "}
+                  {formatQuarter(snap.year)} · Annualized relative shift:{" "}
                   {formatSigned(usD.logRatioShiftPerYr * 100, 1)} log pts/yr
                   {snap.actors.US.idleChipB300e > 0.05 && (
                     <span style={{ color: "var(--v2-crimson)", marginLeft: "0.5rem" }}>
@@ -653,22 +660,17 @@ export function ModelWorkbench() {
           <div className="acm2-figure" style={{ marginTop: "1.5rem" }}>
             <div className="acm2-fig-head">
               <div>
-                <span className="acm2-fig-num">External macro comparators ({formatQuarter(snap.year)})</span>
+                <span className="acm2-fig-num">External macro comparators (context only)</span>
                 <h2 className="acm2-fig-title" style={{ fontSize: "1.15rem" }}>
                   Keep TFP, labor productivity, GDP scenarios, and quarterly capex separate.
                 </h2>
                 <p className="acm2-fig-sub">
-                  ACM outputs a domain-weighted AI velocity index relative to a frozen-2026
-                  counterfactual, not a national-accounts TFP or GDP growth-accounting series.
-                  Published external studies appear below in their own unit groups.
+                  Published macroeconomic studies appear below in their own unit groups for context.
+                  ACM models sectoral commissioning and capacity growth, not national-accounts GDP or TFP.
                 </p>
               </div>
             </div>
-            <MacroBenchmarkTable
-              cnVelocityLiftPct={snap.actors.CN.aiVelocityGainPct}
-              inspectYearLabel={formatQuarter(snap.year)}
-              usVelocityLiftPct={snap.actors.US.aiVelocityGainPct}
-            />
+            <MacroBenchmarkTable />
           </div>
 
           {/* Accessible Data Table + Export */}
@@ -677,7 +679,7 @@ export function ModelWorkbench() {
             <div style={{ display: "flex", gap: "0.6rem", margin: "0.75rem 0", flexWrap: "wrap" }}>
               <button
                 className="acm2-btn"
-                onClick={() => downloadFile(`acm-v2-1-${presetId}.csv`, exportRunCsv(run), "text/csv")}
+                onClick={() => downloadFile(`acm-v2-2-${presetId}.csv`, exportRunCsv(run), "text/csv")}
                 type="button"
               >
                 Download CSV
@@ -686,7 +688,7 @@ export function ModelWorkbench() {
                 className="acm2-btn"
                 onClick={() =>
                   downloadFile(
-                    `acm-v2-1-${presetId}.json`,
+                    `acm-v2-2-${presetId}.json`,
                     JSON.stringify(
                       {
                         version: run.version,
@@ -779,14 +781,21 @@ export function ModelWorkbench() {
           </button>
 
           <div className={mobileAssumptionsOpen ? "" : "acm2-desktop-only"}>
-            {/* Disclose mathematical fixed-physical ceiling explicitly */}
-            {fixedPhysCeiling !== null && (
-              <p style={{ margin: "0 0 0.7rem", padding: "0.45rem 0.55rem", background: "var(--v2-paper)", border: "1px solid var(--v2-rule)", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.67rem", color: "var(--v2-ink-mid)", lineHeight: 1.45 }}>
-                Active {domainMeta.shortName} CES (α={domainMeta.alpha}, σ={effSigma.toFixed(2)}): fixed-physical
-                velocity ceiling = <strong>{fixedPhysCeiling.toFixed(2)}×</strong>. Switch to{" "}
-                <em>Broad automation</em> to lift this bound.
-              </p>
-            )}
+            {/* Single-source CES diagnostic derived strictly from live engine snapshot sigmaUsed */}
+            <p style={{ margin: "0 0 0.7rem", padding: "0.45rem 0.55rem", background: "var(--v2-paper)", border: "1px solid var(--v2-rule)", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.67rem", color: "var(--v2-ink-mid)", lineHeight: 1.45 }}>
+              {fixedPhysCeiling !== null ? (
+                <>
+                  Active {domainMeta.shortName} CES (α={domainMeta.alpha}, σ={liveSigma.toFixed(2)}): fixed-physical
+                  velocity ceiling = <strong>{fixedPhysCeiling.toFixed(2)}×</strong>. Switch to{" "}
+                  <em>Broad automation</em> for σ &gt; 1.
+                </>
+              ) : (
+                <>
+                  Active {domainMeta.shortName} CES (α={domainMeta.alpha}, σ={liveSigma.toFixed(2)} &gt; 1):{" "}
+                  <strong>no fixed-physical velocity ceiling</strong> (genuine broad-automation rival).
+                </>
+              )}
+            </p>
 
             {/* Layer Denominator (runnable fleet layers only — allied fabrication is evidence-only) */}
             <div style={{ paddingBottom: "0.8rem", borderBottom: "1px solid var(--v2-rule)", marginBottom: "0.4rem" }}>
@@ -912,7 +921,16 @@ export function ModelWorkbench() {
                   onChange={(e) => patch("equalStartingPriors", e.target.checked)}
                   type="checkbox"
                 />
-                <span>Equal starting stocks (set US &amp; CN opening indices = 100)</span>
+                <span>Equal structural priors (isolate compute &amp; allocation alone)</span>
+              </label>
+              <label style={{ display: "flex", gap: "0.45rem", alignItems: "flex-start", cursor: controls.equalStartingPriors ? "not-allowed" : "pointer", opacity: controls.equalStartingPriors ? 0.55 : 1 }}>
+                <input
+                  checked={!controls.equalStartingPriors && controls.asymmetricOpeningLevels}
+                  disabled={controls.equalStartingPriors}
+                  onChange={(e) => patch("asymmetricOpeningLevels", e.target.checked)}
+                  type="checkbox"
+                />
+                <span>Experimental: stylized relative opening levels (CN 68/96/112/78/66 vs. US 100 — uncalibrated prior)</span>
               </label>
               <label style={{ display: "flex", gap: "0.45rem", alignItems: "flex-start", cursor: "pointer" }}>
                 <input

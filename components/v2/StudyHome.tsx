@@ -12,7 +12,6 @@ import {
   formatQuarter,
   formatYearMonth,
   simulateV2,
-  tornadoSensitivity,
   type Controls,
   type DomainId,
   type RunnableLayerId,
@@ -22,97 +21,67 @@ import {
 import {
   EXTERNAL_SOURCES_COUNT,
   HISTORICAL_PRECEDENTS,
-  SIGNPOSTS_2028,
-  VALUE_CAPTURE_STACK
+  SIGNPOSTS_2028
 } from "@/lib/acm-v2/sources";
 import { AllocationBar } from "./AllocationBar";
 import { ComputeLayerChart } from "./ComputeLayerChart";
 import { EvidenceTag, SourceLink } from "./EvidenceBadge";
 import {
   DeliveryBreakdownChart,
-  DeltaYChart,
-  MacroBenchmarkTable,
-  TornadoChart,
   TrajectorySvg
 } from "./TrajectoryCharts";
 
-type Chapter = {
-  num: string;
+type StepItem = {
   id: string;
-  stepTag: string;
+  label: string;
   title: string;
   body: string;
   domain: DomainId;
   view: ViewTab;
-  takeaway: string;
+  prompt: string;
 };
 
-const CHAPTERS: Chapter[] = [
+const STEPS: StepItem[] = [
   {
-    num: "01",
     id: "allocation",
-    stepTag: "BASELINE + VCAD R&D CAP TOGGLE",
-    title: "Every GPU-hour spent advancing the frontier is an hour not serving industry or assurance.",
-    body: "Once you choose a compute layer, a country or lab faces a conserved portfolio trade-off. Leading frontier labs spent an estimated 60–80% of compute on inference and 20–40% on R&D in 2026 — and final named training runs accounted for ~9.6% of OpenAI's 2024 R&D compute spending (Epoch AI). Capping US Capabilities R&D at 20% from 2027 Q1 (following Larsen & Dean's VCAD proposal) delays internal 4× capability milestones while reallocating usable compute to science, industrial inference, and safety assurance.",
+    label: "Allocation trade-off",
+    title: "Every chip spent training the next model is a chip not serving industry or science.",
+    body: "Once you pick a compute layer, countries and labs face a conserved budget. Leading frontier labs spent an estimated 60–80% of compute on running models (inference) and 20–40% on research and development in 2026 — and final named training runs were only ~9.6% of OpenAI's 2024 R&D compute spending (Epoch AI). Capping US Capabilities R&D at 20% from 2027 Q1 (adapted from Larsen & Dean's VCAD proposal) delays internal 4× milestones while shifting GPUs to industrial, scientific, and safety workloads.",
     domain: "software_cyber",
     view: "trajectory",
-    takeaway: "Toggle the 2027 Q1 VCAD 20% R&D cap below to watch the US 4× capability date shift against the pinned Working Baseline."
+    prompt: "Toggle the 2027 Q1 VCAD 20% R&D cap to watch the US 4× capability date shift against the unchanged baseline."
   },
   {
-    num: "02",
-    id: "clocks",
-    stepTag: "WORKING BASELINE · DELIVERY QUEUE",
-    title: "Software and cyber scale quickly; munitions, grids, and clinical trials hit physical queues.",
-    body: "In controlled UK AISI cyber ranges, multiplying inference tokens by 10× raised agent progress by up to 59%, and DARPA AIxCC identified 86% and patched 68% of planted bugs in 45 minutes on average. By contrast, U.S. Army 155 mm production capacity grew from ~14,000 rounds/month (early 2022) to 40,000 rounds/month (Dec 2024) over 34 months alongside $4.6 billion in modernization funds, even after selected acquisition timelines fell 75–90%. Cohort queues keep commissioned output bound to the physical delivery path.",
+    id: "delivery",
+    label: "Physical delivery queues",
+    title: "Digital software scales in months; physical factories, grids, and clinical trials wait in queues.",
+    body: "In controlled UK AISI cyber ranges, raising inference tokens 10× boosted agent progress by up to 59%, and DARPA AIxCC patched 68% of planted bugs in 45 minutes on average. By contrast, U.S. Army 155 mm artillery capacity took 34 months to grow from ~14,000 to 40,000 rounds/month alongside $4.6 billion in modernization funds, even after selected procurement paperwork fell 75–90%. Age-tracked queues prevent newly funded physical projects from entering service before tooling, construction, and required elapsed tests finish.",
     domain: "industrial_defense",
     view: "delivery",
-    takeaway: "Notice how tooling, energetics, and clock-locked verification stages outlast AI-addressable design work."
+    prompt: "Inspect which stages can shrink with better AI versus which require physical fabrication or minimum elapsed time."
   },
   {
-    num: "03",
     id: "rivals",
-    stepTag: "BASELINE VS. SUBSTITUTABILITY TOGGLE",
-    title: "Assumed task substitutability (σ) decides whether compute compounds or stalls against physical limits.",
-    body: "Under Weak-Link CES (σ < 1), holding physical inputs fixed imposes a mathematical ceiling on cognitive speedup, so industrial capacity tracks tooling, power, and supply chains (in the Working Baseline, China starts at a scenario prior of 96 vs. US 100 and crosses in simulated capacity growth). Switching the same baseline to High Substitutability (σ > 1, broad automation) lifts that ceiling and lets US compute compound directly into output.",
+    label: "What changes — and what survives",
+    title: "Switch the core assumption: weak-link bottlenecks vs. genuine broad automation (σ > 1).",
+    body: "Both countries start indexed to 100 in 2026 Q4 (no invented opening national rankings). Under Weak-Link CES (σ < 1), holding physical supply fixed imposes a mathematical ceiling on cognitive speedup. Switching the same baseline to Broad Automation lifts σ strictly above 1.0 in every sector (removing fixed-physical ceilings) so US compute compounds directly into growth — while software still separates fastest and multi-year testing queues still delay physical delivery.",
     domain: "industrial_defense",
     view: "trajectory",
-    takeaway: "Switch Weak-link CES vs. Broad automation below while holding every other baseline assumption identical."
-  },
-  {
-    num: "04",
-    id: "sensitivity",
-    stepTag: "WORKING BASELINE · 2035 Q1 SWEEP",
-    title: "Which parameter judgments move the 2035 US:China ratio most?",
-    body: "Rather than treating one trajectory as a forecast, a one-at-a-time P10→P90 sweep around the Working Baseline ranks which uncertain parameters shift the 2035 Q1 ratio. Rankings depend on both the sector and structural model selected — inspect the widest bars first to see which empirical measurements matter most.",
-    domain: "industrial_defense",
-    view: "tornado",
-    takeaway: "Open the workbench to run the same sweep on US ΔY, China ΔY, or any other domain and quarter."
-  },
-  {
-    num: "05",
-    id: "shocks",
-    stepTag: "BASELINE + ACCESS & CUTOFF TOGGLES",
-    title: "Access can drop abruptly through export rules or compliance pauses.",
-    body: "On June 12, 2026, U.S. export-control rules barred foreign nationals from Claude Fable 5 and Mythos 5; lacking nationality verification, Anthropic suspended access globally for 18 days — temporarily curtailing benign research access. Separately, CTS Appendix F estimates ~330,000 B300e (~15%) of Chinese rented cloud compute sits at risk after the February 2027 BIS remote-access deadline. Rapid shifts in relative capability also motivate Robert Powell's bargaining logic, though ACM reports per-domain log-ratio shift rates rather than an operational conflict-risk index.",
-    domain: "software_cyber",
-    view: "trajectory",
-    takeaway: "Toggle severe BIS enforcement, recurring dual-use pullbacks, and static dependency haircuts below."
+    prompt: "Toggle Weak-link CES vs. Broad automation (σ > 1) and access shocks below while holding every other baseline setting identical."
   }
 ];
 
 export function StudyHome() {
-  const [chapterIdx, setChapterIdx] = useState<number>(0);
+  const [stepIdx, setStepIdx] = useState<number>(0);
   const [layerChoice, setLayerChoice] = useState<RunnableLayerId>("company_used");
 
-  // Single-assumption deltas applied cleanly on top of the SAME Working Baseline
   const [usRdOverride, setUsRdOverride] = useState<number>(BASELINE_CONTROLS.usRdShare);
   const [vcadActive, setVcadActive] = useState<boolean>(false);
   const [step3Regime, setStep3Regime] = useState<SubstitutabilityRegime>("broad_automation");
-  const [step5SevereBis, setStep5SevereBis] = useState<boolean>(true);
-  const [step5Pullbacks, setStep5Pullbacks] = useState<boolean>(true);
-  const [step5ShowHaircut, setStep5ShowHaircut] = useState<boolean>(true);
+  const [step3SevereBis, setStep3SevereBis] = useState<boolean>(false);
+  const [step3ShowCutoff, setStep3ShowCutoff] = useState<boolean>(false);
 
-  const chapter = CHAPTERS[chapterIdx];
+  const step = STEPS[stepIdx];
 
   const baselineControls: Controls = useMemo(
     () => ({ ...BASELINE_CONTROLS, computeLayer: layerChoice }),
@@ -121,62 +90,45 @@ export function StudyHome() {
 
   const activeControls: Controls = useMemo(() => {
     const next: Controls = { ...baselineControls };
-    if (chapterIdx === 0) {
+    if (stepIdx === 0) {
       next.usRdShare = usRdOverride;
       next.vcadCapActive = vcadActive;
-    } else if (chapterIdx === 2) {
+    } else if (stepIdx === 2) {
       next.substitutabilityRegime = step3Regime;
       if (step3Regime === "broad_automation") {
         next.reinvestmentRate = 0.2;
       }
-    } else if (chapterIdx === 4) {
-      next.bisRemoteRuleActive = true;
-      next.bisSevereCutoff = step5SevereBis;
-      next.dualUseShockMode = step5Pullbacks;
+      next.bisSevereCutoff = step3SevereBis;
+      next.dualUseShockMode = step3SevereBis;
     }
     return next;
-  }, [
-    baselineControls,
-    chapterIdx,
-    usRdOverride,
-    vcadActive,
-    step3Regime,
-    step5SevereBis,
-    step5Pullbacks
-  ]);
+  }, [baselineControls, stepIdx, usRdOverride, vcadActive, step3Regime, step3SevereBis]);
 
   const baselineRun = useMemo(
     () => simulateV2(baselineControls, undefined, "baseline-dec-2026"),
     [baselineControls]
   );
 
-  const isModifiedFromBaseline =
-    (chapterIdx === 0 && (vcadActive || Math.abs(usRdOverride - BASELINE_CONTROLS.usRdShare) > 1e-4)) ||
-    (chapterIdx === 2 && step3Regime !== BASELINE_CONTROLS.substitutabilityRegime) ||
-    (chapterIdx === 4 && (step5SevereBis || step5Pullbacks));
+  const isModified =
+    (stepIdx === 0 && (vcadActive || Math.abs(usRdOverride - BASELINE_CONTROLS.usRdShare) > 1e-4)) ||
+    (stepIdx === 2 && (step3Regime !== BASELINE_CONTROLS.substitutabilityRegime || step3SevereBis));
 
   const run = useMemo(
     () =>
-      isModifiedFromBaseline
+      isModified
         ? simulateV2(activeControls, undefined, "baseline-dec-2026")
         : baselineRun,
-    [isModifiedFromBaseline, activeControls, baselineRun]
-  );
-
-  const tornadoBars = useMemo(
-    () =>
-      chapter.view === "tornado"
-        ? tornadoSensitivity(activeControls, chapter.domain, 2035, "ratio")
-        : [],
-    [chapter.view, activeControls, chapter.domain]
+    [isModified, activeControls, baselineRun]
   );
 
   const snap2035 =
     run.snapshots.find((s) => Math.abs(s.year - 2035) < 0.01) ??
     run.snapshots[run.snapshots.length - 1];
-  const baseSnap2035 =
-    baselineRun.snapshots.find((s) => Math.abs(s.year - 2035) < 0.01) ??
-    baselineRun.snapshots[baselineRun.snapshots.length - 1];
+  const activeDomSnap = snap2035.actors.US.domains[step.domain];
+  const activeCeiling = cesFixedPhysicalCeiling(
+    PARAMS.domains[step.domain].alpha,
+    activeDomSnap.sigmaUsed
+  );
 
   const scMetrics = computeStateCommandMetrics();
   const layerRatioLabel =
@@ -186,41 +138,34 @@ export function StudyHome() {
 
   const deepLink = `/model?${encodeShareQuery({
     presetId: "baseline-dec-2026",
-    view: chapter.view,
-    domain: chapter.domain,
+    view: step.view,
+    domain: step.domain,
     actorFocus: "US",
     inspectYear: 2035,
     showMc: true,
-    showCutoff: chapterIdx === 4 && step5ShowHaircut,
+    showCutoff: stepIdx === 2 && step3ShowCutoff,
     tornadoMetric: "ratio",
-    pinnedPresetId: isModifiedFromBaseline ? "baseline-dec-2026" : null,
+    pinnedPresetId: isModified ? "baseline-dec-2026" : null,
     controls: activeControls
   })}`;
 
-  const indCeiling = cesFixedPhysicalCeiling(
-    PARAMS.domains.industrial_defense.alpha,
-    PARAMS.domains.industrial_defense.sigma
-  );
-
   const cap4xDelayMonths =
-    chapterIdx === 0 &&
+    stepIdx === 0 &&
     run.milestones.US.cap4x !== null &&
     baselineRun.milestones.US.cap4x !== null
       ? Math.round((run.milestones.US.cap4x - baselineRun.milestones.US.cap4x) * 12)
       : null;
 
   return (
-    <main className="acm2-page" id="main-content" style={{ paddingTop: "3.25rem", paddingBottom: "4rem" }}>
-      {/* Editorial Hero */}
-      <section style={{ maxWidth: "920px" }}>
-        <div className="acm2-meta-line" style={{ marginBottom: "1.15rem" }}>
-          <span>AI Conversion Model · Edition v2.1</span>
+    <main className="acm2-page" id="main-content" style={{ paddingTop: "3rem", paddingBottom: "4rem" }}>
+      {/* Editorial Hero — plain English, human byline, zero machinery upfront */}
+      <section style={{ maxWidth: "820px" }}>
+        <div className="acm2-meta-line" style={{ marginBottom: "1rem" }}>
+          <span>By Jinhua Yip</span>
           <span>·</span>
           <span>9 December 2026</span>
           <span>·</span>
-          <span>Evidence cutoff: 8 Dec 2026</span>
-          <span>·</span>
-          <span>Open TS / Python</span>
+          <span>Edition v2.2</span>
         </div>
 
         <h1 className="acm2-h1">
@@ -228,116 +173,149 @@ export function StudyHome() {
         </h1>
 
         <p className="acm2-lead">
-          US companies are estimated to use roughly eight times as much AI compute as Chinese
-          companies at the end of 2026 (median 8.1×, 80% interval 5.2×–12.1×,{" "}
+          American companies are estimated to control roughly eight times as much AI computing
+          power as Chinese companies at the end of 2026 (median 8.1×, 80% interval 5.2×–12.1×,{" "}
           <SourceLink label="Center for Technology & Statecraft" sourceId="cts-2026-compute" />).
-          An eightfold compute advantage does not translate mechanically into scientific discovery,
-          manufacturing output, or military capability. This interactive scenario model tests how
-          compute allocation, physical delivery queues, power grids, and cross-border diffusion
-          shape that conversion through 2040.
+          That hardware runs two very different jobs: training smarter frontier models and serving
+          live workloads across the economy. Yet an eightfold lead in chips does not automatically
+          translate into an eightfold lead in factories, scientific breakthroughs, or national power.
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.85rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.75rem" }}>
           <Link className="acm2-btn acm2-btn-primary" href="/model">
-            Open interactive model →
+            Open interactive simulator →
           </Link>
-          <a className="acm2-btn" href="#findings">
-            Walk through 5 steps
-          </a>
           <Link className="acm2-btn" href="/evidence">
-            Inspect evidence and assumptions
+            Read sources &amp; methods ({EXTERNAL_SOURCES_COUNT})
           </Link>
         </div>
       </section>
 
-      {/* Quiet 3-column distinction strip */}
+      {/* Section 1: Concrete Real-World Anchor BEFORE any model concepts or equations */}
       <section
         style={{
-          marginTop: "2.8rem",
-          borderTop: "1px solid var(--v2-rule-strong)",
-          borderBottom: "1px solid var(--v2-rule)",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "1.25rem 2rem",
-          padding: "1.15rem 0"
+          marginTop: "3rem",
+          borderTop: "2px solid var(--v2-rule-strong)",
+          paddingTop: "2rem"
         }}
       >
-        <div>
-          <span className="acm2-kicker" style={{ marginBottom: "0.2rem" }}>01 · Counterfactual gain (ΔY)</span>
-          <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--v2-ink-mid)" }}>
-            Additional scenario capacity over a matched economy with AI capability and opening
-            inference productivity frozen at 2026 Q4 levels.
-          </p>
+        <h2 className="acm2-h2" style={{ fontSize: "clamp(1.45rem, 2.3vw, 1.85rem)", maxWidth: "36ch" }}>
+          Why the same AI advance produces different outcomes across industries
+        </h2>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "1.5rem 2.25rem",
+            marginTop: "1.25rem"
+          }}
+        >
+          <article style={{ borderTop: "1px solid var(--v2-rule)", paddingTop: "0.9rem" }}>
+            <h3 className="acm2-h3" style={{ fontSize: "1.12rem" }}>Software &amp; cyber</h3>
+            <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.62, color: "var(--v2-ink-mid)" }}>
+              Capable AI can generate, test, and patch software almost immediately — in DARPA&apos;s
+              2025 cyber finals, automated systems patched 68% of planted bugs in 45 minutes on
+              average. Here, extra compute translates directly into output, limited mainly by
+              security verification and rollout across legacy systems.
+            </p>
+          </article>
+          <article style={{ borderTop: "1px solid var(--v2-rule)", paddingTop: "0.9rem" }}>
+            <h3 className="acm2-h3" style={{ fontSize: "1.12rem" }}>Fusion &amp; strategic materials</h3>
+            <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.62, color: "var(--v2-ink-mid)" }}>
+              AI screened over 100 million alloy compositions to design a rare-earth-free magnet
+              candidate in roughly three months. Establishing whether a fusion reactor wall survives
+              years of neutron bombardment — or scaling a new magnet plant to commercial tonnage —
+              still runs on physical test facilities and factory construction schedules.
+            </p>
+          </article>
+          <article style={{ borderTop: "1px solid var(--v2-rule)", paddingTop: "0.9rem" }}>
+            <h3 className="acm2-h3" style={{ fontSize: "1.12rem" }}>Electricity &amp; power grids</h3>
+            <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.62, color: "var(--v2-ink-mid)" }}>
+              AI pulls grids in two directions. A single 16-day AI weather forecast uses 0.3% of the
+              compute of conventional models (NOAA) and helps utilities save fuel — requiring almost
+              no national GPU lead. Meanwhile, powering frontier data centers hits 3–5 year waits for
+              large transformers, turbines, and local substation permits.
+            </p>
+          </article>
         </div>
-        <div>
-          <span className="acm2-kicker" style={{ marginBottom: "0.2rem" }}>02 · Ratio, crossover &amp; catch-up lag</span>
-          <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--v2-ink-mid)" }}>
-            Keeps contemporaneous US:China ratio, live crossover quarter, and fixed-level catch-up
-            time separate so reaching a leader&apos;s past level is not confused with closing a gap.
-          </p>
-        </div>
-        <div>
-          <span className="acm2-kicker" style={{ marginBottom: "0.2rem" }}>03 · Static dependency haircut</span>
-          <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--v2-ink-mid)" }}>
-            Illustrative share of sector capacity exposed to foreign chips, cloud rentals, or rare
-            earths (distinct from a dynamic multi-quarter crisis simulation).
-          </p>
-        </div>
+        <p className="acm2-prose" style={{ marginTop: "1.4rem", fontSize: "1rem" }}>
+          To test when an AI hardware lead compounds into durable advantage — and when physical
+          supply chains, open-weight diffusion, or export disruptions narrow it — this project pairs
+          a primary-source evidence atlas with an open scenario simulator. Start by checking what the
+          headline compute ratio actually measures.
+        </p>
       </section>
 
-      {/* Figure 1: Four-Layer Compute Hierarchy (CTS + Epoch + BIS + State Command) */}
-      <section style={{ marginTop: "2.5rem" }}>
+      {/* Section 2: Figure 1 — Four Compute Denominators */}
+      <section style={{ marginTop: "2rem" }}>
         <ComputeLayerChart
           onSelectLayer={(id) => setLayerChoice(id)}
           selectedLayer={layerChoice}
         />
       </section>
 
-      {/* Interactive 5-Step Guided Spine — anchored to ONE stable Working Baseline */}
+      {/* Section 3: Tighter 3-Step Interactive Comparison (Own 2026 Q4 = 100!) */}
       <section className="acm2-section-strong" id="findings">
-        <p className="acm2-kicker">Structured walkthrough · 2026 Q4–2040 Q4</p>
-        <h2 className="acm2-h2">Five steps from compute stock to sectoral capability</h2>
-        <p className="acm2-prose" style={{ marginBottom: "2rem" }}>
-          Every step below starts from the same <strong>Working Baseline</strong> (end-2026 CTS
-          anchor, cohort delivery queues, weak-link CES). Where a step tests a policy or structural
-          alternative, only that explicit assumption changes, with the unchanged baseline shown as
-          a dashed reference. Outputs are computed live in your browser from tagged{" "}
-          <code>observed</code>, <code>estimated</code>, and <code>prior</code> inputs — never
-          collapsed into a single national rank.
+        <h2 className="acm2-h2">From compute to capability: three mechanisms and what survives</h2>
+        <p className="acm2-prose" style={{ marginBottom: "1.75rem", fontSize: "1rem" }}>
+          Both countries start indexed at <strong>100</strong> (each country&apos;s own 2026 Q4
+          baseline, avoiding invented opening capability rankings). Every step below tests one
+          explicit change against the same baseline, with the unchanged path shown as a dashed line.
         </p>
 
         <div className="acm2-scroll-spine">
-          {/* Chapter steps */}
+          {/* 3 Clean Steps */}
           <div>
-            {CHAPTERS.map((ch, idx) => {
-              const active = idx === chapterIdx;
+            {STEPS.map((st, idx) => {
+              const active = idx === stepIdx;
               return (
                 <button
                   aria-current={active ? "step" : undefined}
                   className="acm2-chapter-btn"
-                  key={ch.id}
-                  onClick={() => setChapterIdx(idx)}
+                  key={st.id}
+                  onClick={() => setStepIdx(idx)}
                   type="button"
                 >
-                  <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: active ? "var(--v2-crimson)" : "var(--v2-ink-muted)", letterSpacing: "0.08em" }}>
-                    STEP {ch.num} · {ch.stepTag}
+                  <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: active ? "var(--v2-crimson)" : "var(--v2-ink-muted)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    {idx + 1}. {st.label}
                   </span>
                   <h3 className="acm2-h3" style={{ fontSize: "1.14rem", marginTop: "0.28rem", marginBottom: active ? "0.55rem" : 0 }}>
-                    {ch.title}
+                    {st.title}
                   </h3>
                   {active && (
                     <>
-                      <p style={{ margin: "0 0 0.6rem", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--v2-ink-mid)" }}>
-                        {ch.body}
+                      <p style={{ margin: "0 0 0.6rem", fontSize: "0.9rem", lineHeight: 1.62, color: "var(--v2-ink-mid)" }}>
+                        {st.body}
                       </p>
                       <p style={{ margin: 0, fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", color: "var(--v2-crimson)" }}>
-                        {ch.takeaway}
+                        {st.prompt}
                       </p>
                     </>
                   )}
                 </button>
               );
             })}
+
+            {/* What survives across rival structures */}
+            <div style={{ marginTop: "1.35rem", padding: "1rem 1.1rem", background: "var(--v2-ivory)", border: "1px solid var(--v2-rule)" }}>
+              <strong style={{ display: "block", fontSize: "0.84rem", marginBottom: "0.4rem" }}>
+                What survives under both Weak-Link and Broad Automation
+              </strong>
+              <ul style={{ margin: 0, paddingLeft: "1.1rem", fontSize: "0.82rem", lineHeight: 1.55, color: "var(--v2-ink-mid)" }}>
+                <li style={{ marginBottom: "0.3rem" }}>
+                  <strong>Sectoral ordering persists:</strong> software and cyber convert compute
+                  faster than power, materials qualification, or clinical delivery in every regime.
+                </li>
+                <li style={{ marginBottom: "0.3rem" }}>
+                  <strong>Queues delay early returns:</strong> multi-year commissioning and minimum
+                  elapsed test times push physical payoff years past model arrival.
+                </li>
+                <li>
+                  <strong>Catch-up ≠ overtaking:</strong> reaching a leader&apos;s past capability
+                  level does not close a moving gap when frontier progress continues.
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Sticky Live Canvas */}
@@ -346,15 +324,14 @@ export function StudyHome() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.8rem" }}>
                 <div>
                   <span className="acm2-fig-num">
-                    Working Baseline {isModifiedFromBaseline ? "+ active step delta" : "(unchanged)"} · {PARAMS.version}
+                    Working Baseline {isModified ? "+ active toggle" : "(unchanged)"} · {PARAMS.version}
                   </span>
                   <h3 className="acm2-fig-title" style={{ fontSize: "1.18rem" }}>
-                    {PARAMS.domains[chapter.domain].name}
+                    {PARAMS.domains[step.domain].name}
                   </h3>
                   <p style={{ margin: "0.15rem 0 0", fontSize: "0.74rem", color: "var(--v2-ink-muted)" }}>
-                    Structure: <strong>{activeControls.deliveryMode === "cohort_queue" ? "Cohort queue" : "Continuous"}</strong> ·{" "}
-                    <strong>{activeControls.substitutabilityRegime === "weak_link" ? "Weak-link CES" : "Broad automation"}</strong> ·{" "}
-                    Start layer: <strong>{layerRatioLabel}</strong> · US 4× milestone:{" "}
+                    <strong>{activeControls.substitutabilityRegime === "weak_link" ? "Weak-link CES" : "Broad automation"}</strong>{" "}
+                    (σ={activeDomSnap.sigmaUsed.toFixed(2)}) · Layer: <strong>{layerRatioLabel}</strong> · US 4× milestone:{" "}
                     <strong>{formatYearMonth(run.milestones.US.cap4x)}</strong>
                     {cap4xDelayMonths !== null && cap4xDelayMonths !== 0 && (
                       <span style={{ color: "var(--v2-crimson)" }}>
@@ -364,12 +341,11 @@ export function StudyHome() {
                   </p>
                 </div>
                 <Link className="acm2-btn" href={deepLink} style={{ fontSize: "0.7rem", padding: "0.35rem 0.65rem" }}>
-                  Edit in workbench ↗
+                  Edit in simulator ↗
                 </Link>
               </div>
 
-              {/* Step 1: Conserved 2027 Q1 allocation bar + live VCAD toggle */}
-              {chapterIdx === 0 && (
+              {stepIdx === 0 && (
                 <AllocationBar
                   actorColor="var(--v2-us)"
                   actorLabel="US compute allocation (interactive)"
@@ -383,130 +359,107 @@ export function StudyHome() {
                 />
               )}
 
-              {/* Step 3: Clean single-toggle substitutability comparison */}
-              {chapterIdx === 2 && (
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.75rem", paddingBottom: "0.6rem", borderBottom: "1px solid var(--v2-rule)" }}>
-                  <div aria-label="Substitutability regime" className="acm2-seg" role="group">
-                    <button
-                      aria-pressed={step3Regime === "weak_link"}
-                      onClick={() => setStep3Regime("weak_link")}
-                      type="button"
-                    >
-                      Weak-link CES (σ &lt; 1)
-                    </button>
-                    <button
-                      aria-pressed={step3Regime === "broad_automation"}
-                      onClick={() => setStep3Regime("broad_automation")}
-                      type="button"
-                    >
-                      Broad automation (σ &gt; 1)
-                    </button>
+              {stepIdx === 2 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem", marginBottom: "0.75rem", paddingBottom: "0.65rem", borderBottom: "1px solid var(--v2-rule)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+                    <div aria-label="Substitutability regime" className="acm2-seg" role="group">
+                      <button
+                        aria-pressed={step3Regime === "weak_link"}
+                        onClick={() => setStep3Regime("weak_link")}
+                        type="button"
+                      >
+                        Weak-link CES (σ &lt; 1)
+                      </button>
+                      <button
+                        aria-pressed={step3Regime === "broad_automation"}
+                        onClick={() => setStep3Regime("broad_automation")}
+                        type="button"
+                      >
+                        Broad automation (σ &gt; 1)
+                      </button>
+                    </div>
+                    <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.69rem", color: "var(--v2-ink-muted)" }}>
+                      {activeCeiling !== null
+                        ? `Fixed-physical ceiling: ${activeCeiling.toFixed(2)}× (σ=${activeDomSnap.sigmaUsed.toFixed(2)})`
+                        : `No fixed-physical ceiling (σ=${activeDomSnap.sigmaUsed.toFixed(2)} > 1)`}
+                    </span>
                   </div>
-                  <span style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.69rem", color: "var(--v2-ink-muted)" }}>
-                    {step3Regime === "weak_link" && indCeiling !== null
-                      ? `Fixed-physical CES ceiling: ${indCeiling.toFixed(2)}× (σ=${PARAMS.domains.industrial_defense.sigma})`
-                      : "Unbounded cognitive substitution + 0.20 reinvestment"}
-                  </span>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem 1.1rem", fontSize: "0.75rem" }}>
+                    <label style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center", cursor: "pointer" }}>
+                      <input
+                        checked={step3SevereBis}
+                        onChange={(e) => setStep3SevereBis(e.target.checked)}
+                        type="checkbox"
+                      />
+                      Severe BIS cloud cutoff (28.6%) + compliance pullbacks
+                    </label>
+                    <label style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center", cursor: "pointer" }}>
+                      <input
+                        checked={step3ShowCutoff}
+                        onChange={(e) => setStep3ShowCutoff(e.target.checked)}
+                        type="checkbox"
+                      />
+                      Show supply-cutoff capacity
+                    </label>
+                  </div>
                 </div>
               )}
 
-              {/* Step 5: Explicit disruption & haircut toggles */}
-              {chapterIdx === 4 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1.1rem", marginBottom: "0.75rem", paddingBottom: "0.6rem", borderBottom: "1px solid var(--v2-rule)", fontSize: "0.75rem" }}>
-                  <label style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center", cursor: "pointer" }}>
-                    <input
-                      checked={step5SevereBis}
-                      onChange={(e) => setStep5SevereBis(e.target.checked)}
-                      type="checkbox"
-                    />
-                    Severe BIS cloud cutoff (28.6% vs. 15% CTS App. F)
-                  </label>
-                  <label style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center", cursor: "pointer" }}>
-                    <input
-                      checked={step5Pullbacks}
-                      onChange={(e) => setStep5Pullbacks(e.target.checked)}
-                      type="checkbox"
-                    />
-                    Recurring compliance pullbacks
-                  </label>
-                  <label style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center", cursor: "pointer" }}>
-                    <input
-                      checked={step5ShowHaircut}
-                      onChange={(e) => setStep5ShowHaircut(e.target.checked)}
-                      type="checkbox"
-                    />
-                    Show static dependency haircut
-                  </label>
-                </div>
-              )}
-
-              {chapter.view === "trajectory" && (
+              {step.view === "trajectory" && (
                 <>
                   <TrajectorySvg
-                    domain={chapter.domain}
+                    domain={step.domain}
                     height={295}
                     inspectYear={2035}
                     mcBands={null}
-                    pinnedRun={isModifiedFromBaseline ? baselineRun : null}
+                    pinnedRun={isModified ? baselineRun : null}
                     run={run}
-                    showCutoff={chapterIdx === 4 && step5ShowHaircut}
+                    showCutoff={stepIdx === 2 && step3ShowCutoff}
                   />
                   <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-ink-muted)" }}>
                     <span>
                       <span style={{ color: "var(--v2-us)" }}>━━ US</span>{" · "}
                       <span style={{ color: "var(--v2-cn)" }}>╍╍ CN</span>
-                      {isModifiedFromBaseline && " · ┄┄ Working Baseline"}
-                      {chapterIdx === 4 && step5ShowHaircut && " · ···· Dependency haircut"}
+                      {isModified && " · ┄┄ Working Baseline"}
+                      {stepIdx === 2 && step3ShowCutoff && " · ···· Supply-cutoff capacity"}
                     </span>
                     <span>
-                      2035 Q1 · US {snap2035.actors.US.domains[chapter.domain].capacity.toFixed(0)} vs CN{" "}
-                      {snap2035.actors.CN.domains[chapter.domain].capacity.toFixed(0)} (cross:{" "}
-                      {formatQuarter(run.crossovers[chapter.domain])})
+                      2035 Q1 · US {snap2035.actors.US.domains[step.domain].capacity.toFixed(0)} vs CN{" "}
+                      {snap2035.actors.CN.domains[step.domain].capacity.toFixed(0)} (cross:{" "}
+                      {formatQuarter(run.crossovers[step.domain])})
                     </span>
                   </div>
                 </>
               )}
 
-              {chapter.view === "delivery" && (
+              {step.view === "delivery" && (
                 <DeliveryBreakdownChart
                   actor="US"
-                  domain={chapter.domain}
+                  domain={step.domain}
                   inspectYear={2035}
                   run={run}
                 />
               )}
 
-              {chapter.view === "tornado" && (
-                <TornadoChart
-                  bars={tornadoBars}
-                  isRatio
-                  metricLabel={`2035 Q1 US:CN ratio (${PARAMS.domains[chapter.domain].shortName})`}
-                />
-              )}
-
-              {chapter.view === "delta" && (
-                <DeltaYChart inspectYear={2035} run={run} />
-              )}
-
               <div style={{ marginTop: "0.9rem", paddingTop: "0.65rem", borderTop: "1px solid var(--v2-rule)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.74rem", color: "var(--v2-ink-muted)" }}>
                 <span>
-                  <EvidenceTag cls="prior" /> Conditional scenario output (not a forecast).
+                  <EvidenceTag cls="prior" /> Exploratory scenario output — not an empirical forecast.
                 </span>
                 <div style={{ display: "flex", gap: "0.4rem" }}>
                   <button
                     className="acm2-btn"
-                    disabled={chapterIdx === 0}
-                    onClick={() => setChapterIdx(Math.max(0, chapterIdx - 1))}
-                    style={{ padding: "0.25rem 0.55rem", fontSize: "0.7rem", opacity: chapterIdx === 0 ? 0.4 : 1 }}
+                    disabled={stepIdx === 0}
+                    onClick={() => setStepIdx(Math.max(0, stepIdx - 1))}
+                    style={{ padding: "0.25rem 0.55rem", fontSize: "0.7rem", opacity: stepIdx === 0 ? 0.4 : 1 }}
                     type="button"
                   >
                     ← Prev
                   </button>
                   <button
                     className="acm2-btn"
-                    disabled={chapterIdx === CHAPTERS.length - 1}
-                    onClick={() => setChapterIdx(Math.min(CHAPTERS.length - 1, chapterIdx + 1))}
-                    style={{ padding: "0.25rem 0.55rem", fontSize: "0.7rem", opacity: chapterIdx === CHAPTERS.length - 1 ? 0.4 : 1 }}
+                    disabled={stepIdx === STEPS.length - 1}
+                    onClick={() => setStepIdx(Math.min(STEPS.length - 1, stepIdx + 1))}
+                    style={{ padding: "0.25rem 0.55rem", fontSize: "0.7rem", opacity: stepIdx === STEPS.length - 1 ? 0.4 : 1 }}
                     type="button"
                   >
                     Next →
@@ -516,88 +469,42 @@ export function StudyHome() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Macro Accounts & Contestable Value-Capture Hypothesis */}
-      <section className="acm2-section">
-        <div className="acm2-grid-2" style={{ gap: "2.75rem" }}>
-          <div>
-            <p className="acm2-kicker">National accounts reality check</p>
-            <h2 className="acm2-h2">Why published macro estimates appear to diverge</h2>
-            <div className="acm2-prose" style={{ fontSize: "0.98rem" }}>
-              <p>
-                Headline comparisons frequently place incompatible economic objects on the same scale.{" "}
-                <SourceLink label="Acemoglu (2024)" sourceId="acemoglu-2024" /> estimates a 10-year{" "}
-                <strong>TFP level</strong> gain below 0.53% (~0.053 pp/yr approximate annualization).
-                The <SourceLink label="OECD G7 study" sourceId="oecd-g7-2025" /> reports annual{" "}
-                <strong>labor-productivity growth</strong> (0.41–1.28 pp/yr, including capital
-                deepening). Neither BEA nor China&apos;s NBS publishes an AI satellite account.
-              </p>
-              <p>
-                Near-term GDP accounting reflects capital buildout (<em>I</em>): the{" "}
-                <SourceLink label="Federal Reserve (July 2026)" sourceId="fed-buildout-2026" /> puts
-                selected <strong>2026 Q1 SAAR</strong> investment categories at{" "}
-                <strong>+1.18 pp gross</strong>, offset by{" "}
-                <strong>−0.45 pp adjusted net exports of computers, peripherals &amp; parts</strong>{" "}
-                = <strong>+0.73 pp</strong> domestic expenditure contribution — a one-quarter pace,
-                not persistent annual TFP. Each metric group is kept separate below.
-              </p>
+        {/* Policy Decision Example — concrete strategic question instead of abstract framework */}
+        <div
+          style={{
+            marginTop: "2.25rem",
+            padding: "1.25rem 1.4rem",
+            background: "var(--v2-ivory)",
+            border: "1px solid var(--v2-rule-strong)"
+          }}
+        >
+          <span className="acm2-fig-num">Applied policy question · Remote-compute controls vs. substitution</span>
+          <h3 className="acm2-h3" style={{ fontSize: "1.15rem", marginBottom: "0.6rem" }}>
+            When do stricter remote-compute rules buy durable strategic time?
+          </h3>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "0.85rem 1.5rem", fontSize: "0.84rem", lineHeight: 1.55, color: "var(--v2-ink-mid)" }}>
+            <div>
+              <strong>The decision:</strong> Whether tightening enforcement of the February 2027 BIS
+              remote-access rule materially delays specific downstream Chinese capabilities rather
+              than only reducing headline chip counts.
             </div>
-            <div style={{ marginTop: "1.25rem" }}>
-              <MacroBenchmarkTable
-                cnVelocityLiftPct={baseSnap2035.actors.CN.aiVelocityGainPct}
-                inspectYearLabel="2035 Q1 · Working Baseline"
-                usVelocityLiftPct={baseSnap2035.actors.US.aiVelocityGainPct}
-              />
+            <div>
+              <strong>Key uncertainties:</strong> Actual compliance share across foreign cloud hosts
+              (CTS Appendix F puts 15% median / 8–24% CI at risk), China&apos;s domestic chip output
+              growth, cluster utilization, and open-weight spillover speed.
             </div>
-          </div>
-
-          <div>
-            <p className="acm2-kicker">Contestable rent-capture hypothesis</p>
-            <h2 className="acm2-h2">Where margins and bottlenecks currently sit</h2>
-            <p style={{ fontSize: "0.92rem", lineHeight: 1.6, color: "var(--v2-ink-mid)", marginBottom: "1rem" }}>
-              Whether foundation-model commoditization shifts long-run rents to foundries, cloud
-              platforms, equipment makers, or power grids remains an open empirical question. The
-              table below anchors current pricing power on audited FY2025–26 corporate operating
-              margins (broad business segments, not AI-only economic rent) alongside countervailing
-              erosion forces such as custom ASICs and vendor capacity backstops.
-            </p>
-            <div className="acm2-desktop-only">
-              <table className="acm2-table" style={{ fontSize: "0.78rem" }}>
-                <thead>
-                  <tr>
-                    <th>Layer</th>
-                    <th>FY2025–26 filed anchor</th>
-                    <th>Erosion pressure</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {VALUE_CAPTURE_STACK.map((row) => (
-                    <tr key={row.layer}>
-                      <td><strong>{row.layer}</strong></td>
-                      <td style={{ color: "var(--v2-ink-mid)" }}>{row.anchor}</td>
-                      <td style={{ color: "var(--v2-ink-muted)" }}>{row.erosion}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="acm2-mobile-only">
-              {VALUE_CAPTURE_STACK.map((row) => (
-                <div key={row.layer} style={{ borderBottom: "1px solid var(--v2-rule)", padding: "0.65rem 0", fontSize: "0.82rem" }}>
-                  <strong>{row.layer}</strong>
-                  <p style={{ margin: "0.2rem 0", color: "var(--v2-ink-mid)" }}>{row.anchor}</p>
-                  <p style={{ margin: 0, fontSize: "0.74rem", color: "var(--v2-ink-muted)" }}>Erosion: {row.erosion}</p>
-                </div>
-              ))}
+            <div>
+              <strong>Observable triggers:</strong> Domestic Ascend/chip supply growth, verified
+              remote-cloud rerouting, and whether compliance pauses (such as June 2026&apos;s 18-day
+              model suspension) slow allied science faster than rivals.
             </div>
           </div>
         </div>
       </section>
 
-      {/* Historical Precedents */}
+      {/* Section 4: Historical Precedents — accessible, concrete */}
       <section className="acm2-section">
-        <p className="acm2-kicker">Economic &amp; military history</p>
         <h2 className="acm2-h2">The first inventor does not automatically capture the payoff</h2>
         <div className="acm2-grid-4" style={{ marginTop: "1.4rem" }}>
           {HISTORICAL_PRECEDENTS.map((hp) => (
@@ -619,19 +526,16 @@ export function StudyHome() {
         </div>
       </section>
 
-      {/* 5 Domain Dossiers */}
+      {/* Section 5: 5 Sector Dossiers & 4 Falsifiable Signposts */}
       <section className="acm2-section">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.75rem" }}>
-          <div>
-            <p className="acm2-kicker">Empirical domain dossiers</p>
-            <h2 className="acm2-h2">Inspect the evidence behind each sector</h2>
-          </div>
+          <h2 className="acm2-h2">Inspect the empirical record by sector</h2>
           <Link className="acm2-src-btn" href="/domains" style={{ fontSize: "0.8rem" }}>
             View all five dossiers →
           </Link>
         </div>
 
-        <div className="acm2-grid-3" style={{ marginTop: "1.35rem" }}>
+        <div className="acm2-grid-3" style={{ marginTop: "1.15rem" }}>
           {DOMAINS.map((dId) => {
             const d = PARAMS.domains[dId];
             return (
@@ -661,37 +565,35 @@ export function StudyHome() {
             );
           })}
           <Link
-            href="/evidence#missingness"
+            href="/evidence#macro"
             style={{
               display: "block",
               textDecoration: "none",
               borderTop: "1px dashed var(--v2-ink-muted)",
               borderBottom: "1px solid var(--v2-rule)",
-              padding: "1rem 0",
+              padding: "1rem",
               background: "var(--v2-ivory)",
-              paddingInline: "1rem",
               color: "inherit"
             }}
           >
             <div style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.68rem", color: "var(--v2-crimson)" }}>
-              COVERAGE AUDIT · {EXTERNAL_SOURCES_COUNT} EXTERNAL SOURCES
+              EVIDENCE ATLAS · {EXTERNAL_SOURCES_COUNT} EXTERNAL SOURCES
             </div>
             <h3 className="acm2-h3" style={{ fontSize: "1.14rem", marginTop: "0.35rem" }}>
-              Why no single national score?
+              Macro accounts, stack margins &amp; missing data
             </h3>
             <p style={{ fontSize: "0.82rem", lineHeight: 1.5, color: "var(--v2-ink-mid)", margin: 0 }}>
-              Unlike the OECD.AI Index (which covers 38 OECD members without a comparable China
-              score), ACM leaves 14 unmeasured quantities marked missing in the evidence register.
+              Compare Acemoglu, OECD, CICC, and Federal Reserve benchmarks without mixing capex and
+              TFP, inspect FY2025 compute-stack margins, and review 14 explicitly missing metrics.
             </p>
           </Link>
         </div>
       </section>
 
-      {/* 4 Falsifiable Signposts (2027–2028) */}
+      {/* Four Observable Tests by 2028 */}
       <section className="acm2-section" id="signposts">
-        <p className="acm2-kicker">Falsifiability &amp; signposts</p>
-        <h2 className="acm2-h2">Four observations by 2028 that would change this model</h2>
-        <div className="acm2-grid-2" style={{ marginTop: "1.35rem", gap: "1.5rem 2.25rem" }}>
+        <h2 className="acm2-h2">What to watch: four tests by 2028 that would change this model</h2>
+        <div className="acm2-grid-2" style={{ marginTop: "1.25rem", gap: "1.5rem 2.25rem" }}>
           {SIGNPOSTS_2028.map((sp) => (
             <article key={sp.id} style={{ borderTop: "1px solid var(--v2-rule-strong)", paddingTop: "0.85rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.7rem", color: "var(--v2-ink-muted)" }}>

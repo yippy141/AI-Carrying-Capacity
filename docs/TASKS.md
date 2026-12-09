@@ -1,5 +1,12 @@
 # Tasks
 
+## ACM v2.2.0 pre-publication polish — 2026-12-09
+
+- [x] Fix UI/engine `sigmaUsed` mismatch via single-source `effectiveSigma()` lifting all five sectors strictly above `σ = 1.0` under Broad Automation.
+- [x] Auto-generate `/evidence#equations` directly from `parameters.json` (`formatCoreEquationsText()`) with automated consistency test; set linear `powerGridExponent = 1.00`.
+- [x] Flip default starting stocks to `Own 2026 Q4 = 100` for both US & China (experimental opt-in toggle for stylized relative opening levels).
+- [x] Streamline `/` into a publication-first narrative (3 real-world cases upfront, 3-step comparison + invariants + BIS policy decision box, move detailed macro/margins to `/evidence#macro`), remove synthetic velocity aggregate from macro benchmarks, add primary IFMIF-DONES & ORNL irradiation citations, add HSTS header, and prepend individual AI-review disclaimers to all staged review files.
+
 ## ACM v2.1.0 audit remediation — 2026-12-09
 
 - [x] Privacy history scrub: permanently removed `2026-11-17-advantest-h1-fy2026-results.md` and `2026-11-17-automation-leaders-value-capture.md` from Git history and `origin/main` (`3fbac33`).

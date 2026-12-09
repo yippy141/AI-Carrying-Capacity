@@ -11,10 +11,10 @@ export default async function CountryPage({ params }: CountryPageProps) {
   const normalized = iso.trim().toUpperCase();
 
   if (normalized === "US" || normalized === "USA") {
-    redirect("/model?v=2.1&actor=US");
+    redirect("/model?v=2.2&actor=US");
   }
   if (normalized === "CN" || normalized === "CHN") {
-    redirect("/model?v=2.1&actor=CN");
+    redirect("/model?v=2.2&actor=CN");
   }
 
   notFound();

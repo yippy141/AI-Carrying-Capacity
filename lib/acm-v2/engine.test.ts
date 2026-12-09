@@ -10,10 +10,13 @@ import {
   PRESETS,
   SUBSTITUTABILITY_REGIMES,
   buildActorConfigs,
+  cesFixedPhysicalCeiling,
   cesVelocity,
   computeStateCommandMetrics,
   decodeShareQuery,
+  effectiveSigma,
   encodeShareQuery,
+  formatCoreEquationsText,
   inputSensitivities,
   monteCarloBands,
   normalizeAllocation,
@@ -352,6 +355,11 @@ test("11. whole-object recursive TS vs Python parity across all 6 presets x 4 st
     controls: sanitizeControls({ ...BASELINE_CONTROLS, reinvestmentRate: 0 }),
     overrides: { baseAlgoGrowthPerYear: 0, inferenceScaleExponent: 0 }
   });
+  cases.push({
+    label: "boundary-asymmetric-opening",
+    presetId: null,
+    controls: sanitizeControls({ ...BASELINE_CONTROLS, asymmetricOpeningLevels: true })
+  });
 
   const py = spawnSync("python3", ["scripts/acm_v2_engine.py", "--batch-stdin"], {
     input: JSON.stringify(
@@ -426,4 +434,68 @@ test("13. sensitivity perturbations, tornado exact quarter, and extreme-preset M
   const z = normalizeAllocation(0, 0, 0, 0);
   assert.strictEqual(z.capabilities_rd, 0);
   assert.strictEqual(z.safety_assurance, 1);
+});
+
+test("14. broad_automation yields genuine sigma > 1 across all 5 domains, matching effectiveSigma, and defaults start both actors at 100", () => {
+  const baseRun = simulateV2(BASELINE_CONTROLS);
+  const broadControls = sanitizeControls({
+    ...BASELINE_CONTROLS,
+    substitutabilityRegime: "broad_automation"
+  });
+  const broadRun = simulateV2(broadControls);
+  const asymRun = simulateV2({ ...BASELINE_CONTROLS, asymmetricOpeningLevels: true });
+
+  for (const dId of DOMAINS) {
+    // Default baseline starts both actors at own 2026 Q4 = 100 (zero invented opening rankings)
+    assert.strictEqual(baseRun.snapshots[0].actors.US.domains[dId].capacity, 100);
+    assert.strictEqual(baseRun.snapshots[0].actors.CN.domains[dId].capacity, 100);
+
+    // Opt-in experimental asymmetric opening levels load CN stylized priors cleanly
+    assert.strictEqual(
+      asymRun.snapshots[0].actors.CN.domains[dId].capacity,
+      PARAMS.actors.CN.openingStock[dId]
+    );
+
+    // Weak-link keeps sigma < 1 and matches effectiveSigma() identically
+    const wlSigma = baseRun.snapshots[0].actors.US.domains[dId].sigmaUsed;
+    assert.strictEqual(wlSigma, effectiveSigma(dId, BASELINE_CONTROLS));
+    assert.ok(wlSigma < 1.0, `Expected weak_link sigma < 1 for ${dId}, got ${wlSigma}`);
+    assert.ok(cesFixedPhysicalCeiling(PARAMS.domains[dId].alpha, wlSigma) !== null);
+
+    // Broad automation genuinely exceeds sigma = 1 across ALL five domains (removing fixed-physical ceilings)
+    const baSigma = broadRun.snapshots[0].actors.US.domains[dId].sigmaUsed;
+    assert.strictEqual(baSigma, effectiveSigma(dId, broadControls));
+    assert.ok(baSigma > 1.0, `Expected broad_automation sigma > 1 for ${dId}, got ${baSigma}`);
+    assert.strictEqual(cesFixedPhysicalCeiling(PARAMS.domains[dId].alpha, baSigma), null);
+  }
+});
+
+test("15. public equations string matches PARAMS.globals identically and URL decoding resists malformed inputs", () => {
+  const eqText = formatCoreEquationsText();
+  const g = PARAMS.globals;
+  assert.ok(eqText.includes(`^${g.powerGridExponent.toFixed(2)}`), "Missing exact powerGridExponent");
+  assert.ok(eqText.includes(`exp(${g.flopsPerWattGainPerYear.toFixed(2)}`), "Missing exact flopsPerWattGainPerYear");
+  assert.ok(eqText.includes(`+ ${g.softUsableBonusCoeff.toFixed(2)} * ln`), "Missing exact softUsableBonusCoeff");
+  assert.ok(eqText.includes(`A_tool^${g.rdToolCapabilityExponent.toFixed(2)}`), "Missing exact rdToolCapabilityExponent");
+  assert.ok(eqText.includes(`+ ${g.rdForeignToolWeight.toFixed(2)} * spillover`), "Missing exact rdForeignToolWeight");
+  assert.ok(eqText.includes(`^${g.inferenceScaleExponent.toFixed(2)}`), "Missing exact inferenceScaleExponent");
+  assert.ok(eqText.includes(`max(${g.domainComputeFloorRatio.toFixed(2)}`), "Missing exact domainComputeFloorRatio");
+  assert.ok(eqText.includes(`vel^${g.startsVelocityExponent.toFixed(2)}`), "Missing exact startsVelocityExponent");
+
+  // Malformed / hostile URL query fuzz test
+  const hostile = decodeShareQuery(
+    "?preset=<script>alert(1)</script>&view=evil&domain=fake&actor=XX&y=NaN&sigmaScale=Infinity&diffusionLagMonths=-99999&usRdShare=999&spilloverShare=notanumber&tm=bad&pin=bad"
+  );
+  assert.strictEqual(hostile.presetId, "baseline-dec-2026");
+  assert.strictEqual(hostile.view, "trajectory");
+  assert.strictEqual(hostile.domain, "industrial_defense");
+  assert.strictEqual(hostile.actorFocus, "US");
+  assert.strictEqual(hostile.inspectYear, 2035);
+  assert.strictEqual(hostile.tornadoMetric, "ratio");
+  assert.strictEqual(hostile.pinnedPresetId, null);
+  assert.ok(Number.isFinite(hostile.controls.sigmaScale));
+  assert.ok(hostile.controls.diffusionLagMonths >= 0 && hostile.controls.diffusionLagMonths <= 36);
+  assert.ok(hostile.controls.usRdShare >= 0 && hostile.controls.usRdShare <= 0.95);
+  const hostileRun = simulateV2(hostile.controls);
+  assert.ok(Number.isFinite(hostileRun.snapshots[hostileRun.snapshots.length - 1].actors.US.usableB300e));
 });

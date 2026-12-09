@@ -1,21 +1,24 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatCoreEquationsText } from "@/lib/acm-v2/engine";
 import {
   EXTERNAL_SOURCES_COUNT,
   INTERNAL_SYNTHESIS_COUNT,
   MISSINGNESS_MATRIX,
   SOURCES_V2,
+  VALUE_CAPTURE_STACK,
   type EvidenceClass
 } from "@/lib/acm-v2/sources";
-import { EvidenceTag } from "./EvidenceBadge";
+import { EvidenceTag, SourceLink } from "./EvidenceBadge";
+import { MacroBenchmarkTable } from "./TrajectoryCharts";
 
 const BIBTEX = `@misc{yip2026acm,
-  title  = {AI Conversion Model (ACM v2.1): From Compute Stock to National Capability},
+  title  = {AI Conversion Model (ACM v2.2): From Compute Stock to Sectoral Capability},
   author = {Yip, Jinhua},
   year   = {2026},
   month  = dec,
-  note   = {Edition v2.1.0, evidence cutoff 2026-12-08},
+  note   = {Edition v2.2.0, evidence cutoff 2026-12-08},
   url    = {https://github.com/yippy141/AI-Carrying-Capacity}
 }`;
 
@@ -25,6 +28,8 @@ export function EvidenceExplorer() {
   const [classFilter, setClassFilter] = useState<string>("all");
   const [langFilter, setLangFilter] = useState<string>("all");
   const [bibStatus, setBibStatus] = useState<"idle" | "copied" | "error">("idle");
+
+  const coreEquations = useMemo(() => formatCoreEquationsText(), []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -57,7 +62,7 @@ export function EvidenceExplorer() {
 
   return (
     <main className="acm2-page" id="main-content" style={{ paddingTop: "2.5rem", paddingBottom: "4rem" }}>
-      <p className="acm2-kicker">Evidence Atlas, Methods &amp; Audit · Edition v2.1 · Cutoff 8 Dec 2026</p>
+      <p className="acm2-kicker">Evidence Atlas, Methods &amp; Audit · Edition v2.2 · Cutoff 8 Dec 2026</p>
       <h1 className="acm2-h1" style={{ fontSize: "clamp(2rem, 3.8vw, 3rem)", maxWidth: "26ch" }}>
         Sources, missing data, and equations
       </h1>
@@ -69,10 +74,11 @@ export function EvidenceExplorer() {
 
       {/* Quick Anchor Nav */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "1.5rem", paddingBottom: "1rem", borderBottom: "1px solid var(--v2-rule)", fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.76rem" }}>
-        <a href="#register">01 · Source register ({EXTERNAL_SOURCES_COUNT} external + {INTERNAL_SYNTHESIS_COUNT} internal)</a>
-        <a href="#missingness">02 · Coverage &amp; missingness matrix</a>
-        <a href="#equations">03 · Equations &amp; audit trail</a>
-        <a href="#about">04 · Citation &amp; AI disclosure</a>
+        <a href="#register">Sources ({EXTERNAL_SOURCES_COUNT} external + {INTERNAL_SYNTHESIS_COUNT} internal)</a>
+        <a href="#missingness">Coverage &amp; missingness</a>
+        <a href="#macro">Macro accounts &amp; stack margins</a>
+        <a href="#equations">Generated equations &amp; audit trail</a>
+        <a href="#about">Citation &amp; AI disclosure</a>
       </div>
 
       {/* 1. Source Register */}
@@ -267,79 +273,124 @@ export function EvidenceExplorer() {
         </div>
       </section>
 
-      {/* 3. Equations & Transparent Audit Trail */}
+      {/* 3. External Macroeconomic Accounts & Contestable Value-Capture Stack */}
+      <section className="acm2-section" id="macro">
+        <div className="acm2-grid-2" style={{ gap: "2.5rem" }}>
+          <div>
+            <p className="acm2-kicker">National accounts reference</p>
+            <h2 className="acm2-h2">Why published macro estimates measure different objects</h2>
+            <div className="acm2-prose" style={{ fontSize: "0.96rem", marginBottom: "1.1rem" }}>
+              <p>
+                Headline comparisons often place incompatible quantities on the same scale.{" "}
+                <SourceLink label="Acemoglu (2024)" sourceId="acemoglu-2024" /> estimates a 10-year{" "}
+                <strong>TFP level</strong> gain below 0.53%, whereas the{" "}
+                <SourceLink label="OECD G7 study" sourceId="oecd-g7-2025" /> reports annual{" "}
+                <strong>labor-productivity growth</strong> (0.41–1.28 pp/yr, including capital
+                deepening). Meanwhile, the{" "}
+                <SourceLink label="Federal Reserve (July 2026)" sourceId="fed-buildout-2026" />{" "}
+                measures selected <strong>2026 Q1 SAAR</strong> expenditure contributions (+1.18 pp
+                gross minus 0.45 pp adjusted net exports of computers, peripherals &amp; parts =
+                +0.73 pp) — a one-quarter capex pace, not persistent annual TFP.
+              </p>
+            </div>
+            <MacroBenchmarkTable />
+          </div>
+
+          <div>
+            <p className="acm2-kicker">Contestable rent-capture hypothesis</p>
+            <h2 className="acm2-h2">Where margins and bottlenecks currently sit</h2>
+            <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--v2-ink-mid)", marginBottom: "1rem" }}>
+              Whether open-weight model commoditization pushes durable economic rents toward
+              foundries, hyperscalers, lithography tools, or power equipment remains an empirical
+              question. Below are FY2025–26 audited segment operating margins (broad business units,
+              not AI-only rents) alongside erosion pressures such as custom ASICs and vendor
+              capacity backstops.
+            </p>
+            <div className="acm2-desktop-only">
+              <table className="acm2-table" style={{ fontSize: "0.78rem" }}>
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th>FY2025–26 filed anchor</th>
+                    <th>Erosion pressure</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {VALUE_CAPTURE_STACK.map((row) => (
+                    <tr key={row.layer}>
+                      <td><strong>{row.layer}</strong></td>
+                      <td style={{ color: "var(--v2-ink-mid)" }}>{row.anchor}</td>
+                      <td style={{ color: "var(--v2-ink-muted)" }}>{row.erosion}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="acm2-mobile-only">
+              {VALUE_CAPTURE_STACK.map((row) => (
+                <div key={row.layer} style={{ borderBottom: "1px solid var(--v2-rule)", padding: "0.65rem 0", fontSize: "0.82rem" }}>
+                  <strong>{row.layer}</strong>
+                  <p style={{ margin: "0.2rem 0", color: "var(--v2-ink-mid)" }}>{row.anchor}</p>
+                  <p style={{ margin: 0, fontSize: "0.74rem", color: "var(--v2-ink-muted)" }}>Erosion: {row.erosion}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Generated Equations & Transparent Audit Trail */}
       <section className="acm2-section" id="equations">
         <p className="acm2-kicker">Model specification &amp; audit trail</p>
-        <h2 className="acm2-h2">Core v2.1 equations &amp; audited fixes</h2>
+        <h2 className="acm2-h2">Core v2.2 equations (auto-generated from parameters)</h2>
+        <p className="acm2-prose" style={{ fontSize: "0.94rem", marginBottom: "1rem" }}>
+          The specification below is rendered directly from <code>lib/acm-v2/parameters.json</code>{" "}
+          via <code>formatCoreEquationsText()</code> and checked by automated tests so published
+          exponents cannot drift from the running engine. Theoretical IR motivation for relative
+          shift rates draws on <SourceLink label="Powell (2006)" sourceId="powell-2006" />, though
+          ACM reports descriptive sectoral shift rates rather than a formal bargaining or conflict
+          indicator.
+        </p>
         <div className="acm2-grid-2" style={{ marginTop: "1rem" }}>
           <div className="acm2-figure-bay" style={{ margin: 0 }}>
-            <h3 className="acm2-h3">Core v2.1 equations (quarterly, 2026 Q4–2040 Q4, dt = 0.25 yr)</h3>
+            <h3 className="acm2-h3">Core v2.2 equations (quarterly, 2026 Q4–2040 Q4, dt = 0.25 yr)</h3>
             <pre
-              aria-label="Core ACM v2.1 simulation equations"
+              aria-label="Core ACM v2.2 simulation equations"
               style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.72rem", lineHeight: 1.65, whiteSpace: "pre-wrap", color: "var(--v2-ink)", margin: "0.75rem 0 0" }}
               tabIndex={0}
             >
-{`1. Strict physical power-chip envelope (domestic grid + offshore cloud):
-   P_cap(t)  = P_0 * (GridStock(t)/GridStock_0)^1.45 * exp(0.14 * x)
-   E_dom(t)  = min(C_dom(t), P_cap(t))      [idle chips = max(0, C_dom - P_cap)]
-   E_tot(t)  = E_dom(t) + C_remote(t)       [BIS cutoff applies post-2027 Q1]
-   usable(t) = E_tot * util(t) * stack * mob * (1 + 0.12*ln(1 + softGain))
-
-2. Strict quarterly compute conservation across all 5 domains + R&D + assurance:
-   sum_d(domainCompute_d) + rdCompute + safetyCompute === usable(t)
-
-3. Verification-limited endogenous frontier R&D (Amdahl + Larsen & Dean):
-   S_ai   = 1 + feedback * (A_tool^0.65 - 1)   [foreign open-weight weight 0.65]
-   L_eff  = H / (v + (1 - v) / S_ai)           [bounded by 1/v as S_ai -> inf]
-   effort = (rdCompute / 4.2)^alpha_rd * L_eff^(1 - alpha_rd)   [0 if rdCompute=0]
-   d(ln A_own) = baseAlgo * effort^(1 - phi) * dt   (capped at frontierCap=1000)
-
-4. Scale-normalized log-space CES velocity (min <= CES <= max for all sigma):
-   cog = A_acc^beta * (domCompute / ref)^0.22 * (integ / integRef)
-   vel = CES(cog, phys; alpha, sigma)   [exact limits at sigma -> 0, 1, inf]
-
-5. Six-term additive delivery path + default age-bucketed cohort queue:
-   T_delivery = T_cog + T_tool + T_mat + T_verif + T_reg + T_deploy
-   [Clock-locked stages: nuclear irradiation 2.40 yr, clinical trials 3.20 yr]
-   [Opening WIP = sum of discrete ceil(T_0/dt) cohort bins; zero drain residual]
-
-6. Exact matched counterfactual (ΔY) & domain-weighted velocity lift:
-   ΔY_d(t) = Stock_active,d(t) - Stock_frozen_2026Q4_AI,d(t)
-   [Freezes both frontier capability AND opening inference factor -> 0 in null run]`}
+              {coreEquations}
             </pre>
           </div>
 
           <div className="acm2-figure-bay" style={{ margin: 0 }}>
-            <h3 className="acm2-h3">Errors caught &amp; fixed across v1 → v2.0 → v2.1</h3>
+            <h3 className="acm2-h3">Errors caught &amp; fixed across v1 → v2.0 → v2.1 → v2.2</h3>
             <ul style={{ paddingLeft: "1.15rem", fontSize: "0.84rem", lineHeight: 1.62, color: "var(--v2-ink-mid)", margin: "0.75rem 0 0" }}>
               <li style={{ marginBottom: "0.5rem" }}>
-                <strong>v2.1 compute conservation &amp; anchor date (Dec 2026):</strong> Fixed double-allocation of compute buckets across domains (was 159–161% of fleet; now strictly 100.0% per quarter) and anchored start year to <code>2026 Q4</code> instead of backdating end-2026 CTS data to 2025 Q1.
+                <strong>v2.2 UI/engine sigma reconciliation &amp; genuine σ &gt; 1 rival:</strong> Unified elasticity computation in <code>effectiveSigma()</code> (fixing a v2.1 mismatch where the workbench showed σ &gt; 1 while the engine kept all five sectors below 1 under broad automation) and lifted all five sectors strictly above 1.0 under Broad Automation.
               </li>
               <li style={{ marginBottom: "0.5rem" }}>
-                <strong>v2.1 State-Command arithmetic &amp; double-haircut:</strong> Reconciled China Layer 04 from a hardcoded 0.91M typo to the exact 4-factor product (4.91M vs. 0.45M = 10.8×) computed from one shared function without re-applying utilization/stack efficiency twice.
+                <strong>v2.2 opening-stock neutrality &amp; zero-drift equations:</strong> Made <code>Own 2026 Q4 = 100</code> the default for both US and China (moving stylized relative opening stocks behind an explicit experimental toggle), switched grid power scaling to linear (<code>powerGridExponent = 1.00</code>), generated the equations block above directly from <code>parameters.json</code>, removed the synthetic velocity aggregate from macro benchmarks, and added direct IFMIF-DONES &amp; ORNL irradiation sources.
               </li>
               <li style={{ marginBottom: "0.5rem" }}>
-                <strong>v2.1 null counterfactual, CES log-space &amp; macro honesty:</strong> Froze opening inference productivity so the null run produces exact 0.00 ΔY and 0.00% velocity lift; replaced heuristic TFP/capex outputs with grouped external benchmarks; moved CES to scale-normalized log-space; removed the hidden 5-domain Powell composite and the legacy server-side Python API route.
-              </li>
-              <li style={{ marginBottom: "0.5rem" }}>
-                <strong>v2.1 power envelope &amp; physical clocks:</strong> Replaced soft <code>(C/P)^0.16</code> with strict <code>min(C, P)</code> paired with an explicit 14%/yr FLOPS/W efficiency gain and grid-coupled domestic power; locked nuclear irradiation and human clinical follow-up floors against global relaxation.
+                <strong>v2.1 conservation, 2026 Q4 anchor &amp; State Command:</strong> Fixed domain compute overspending (159–161% → strict 100%), anchored starts to <code>2026 Q4</code>, reconciled Layer 04 State Command (`4.91M` vs `0.45M` = `10.8×`) with zero double-haircut, adopted strict `min(C,P)` + default `cohort_queue`, froze opening inference in null runs, and removed legacy `/api/conversion`.
               </li>
               <li>
-                <strong>Parity verified:</strong> <code>lib/acm-v2/engine.ts</code> matches <code>scripts/acm_v2_engine.py</code> recursively to &lt;10⁻⁹ across all 28 preset × structural × boundary verification runs (13 automated acceptance suites).
+                <strong>Parity verified:</strong> <code>lib/acm-v2/engine.ts</code> matches <code>scripts/acm_v2_engine.py</code> recursively to &lt;10⁻⁹ across 29 verification runs (15 automated acceptance suites including equation-consistency and hostile-URL fuzz tests).
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* 4. Citation & Honest Disclosure */}
+      {/* 5. Citation & Honest Disclosure */}
       <section className="acm2-section" id="about">
         <div className="acm2-grid-2">
           <div>
             <p className="acm2-kicker">Citation</p>
             <h2 className="acm2-h2">Cite this edition</h2>
             <pre
-              aria-label="BibTeX citation for ACM v2.1"
+              aria-label="BibTeX citation for ACM v2.2"
               style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: "0.73rem", background: "var(--v2-ivory)", border: "1px solid var(--v2-rule)", padding: "0.9rem", overflowX: "auto" }}
               tabIndex={0}
             >
@@ -361,18 +412,19 @@ export function EvidenceExplorer() {
             <h2 className="acm2-h2">Role of AI &amp; review boundaries</h2>
             <div className="acm2-prose" style={{ fontSize: "0.94rem" }}>
               <p>
-                <strong>Project author:</strong> Jinhua Yip. This project investigates whether
-                frontier AI compute advantages translate mechanically into economic output,
-                scientific capability, and strategic leverage across distinct physical sectors.
+                <strong>Project author:</strong> Jinhua Yip. This project examines how and why
+                frontier AI compute leads diverge from realized industrial, scientific, and
+                strategic outcomes across distinct physical sectors.
               </p>
               <p>
                 <strong>AI assistance &amp; audit disclosure:</strong> Frontier AI models assisted
                 with bilingual literature search, simulation engineering, independent code/equation
-                audits (including the v2.0 → v2.1 audit documented above), automated parity testing,
-                and UI work. Independent model audits and AI-assisted specialist reviews (archived
-                under <code>reports/</code> and <code>research/</code>) are <strong>not</strong>{" "}
-                human peer review or named subject-matter expert endorsement. Spot an error? Open an
-                issue on{" "}
+                audits (including the v2.0 → v2.1 → v2.2 fixes logged above), automated parity
+                testing, and interface engineering. Independent model audits and AI-assisted reviews
+                archived under <code>reports/</code> and <code>research/</code> are{" "}
+                <strong>not</strong> human peer review or named subject-matter expert endorsement.
+                Note also that shareable workbench URLs store scenario controls in query parameters
+                (which may appear in ordinary web-host access logs). Spot an error? Open an issue on{" "}
                 <a href="https://github.com/yippy141/AI-Carrying-Capacity" rel="noopener noreferrer" target="_blank">
                   GitHub
                 </a>.

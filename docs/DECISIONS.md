@@ -1,5 +1,15 @@
 # Decision Log
 
+## 2026-12-09 (4): ACM v2.2.0 pre-publication polish — single-source `σ > 1`, `Own 2026 Q4 = 100` default, zero-drift equations & publication-first homepage
+
+Decision: Ship **`ACM v2.2.0`** closing the two source-confirmed `v2.1` discrepancies and streamlining the public editorial architecture:
+1. Unify substitution elasticity in `effectiveSigma()` so `broad_automation` genuinely exceeds `1.0` across all five sectors (`1.29–1.72` at default scale) and `ModelWorkbench.tsx` reads `sigmaUsed` directly from the live simulation snapshot.
+2. Render `/evidence#equations` directly from `PARAMS.globals` via `formatCoreEquationsText()` (verified by automated test 15) and switch domestic grid power scaling to linear (`powerGridExponent = 1.00`).
+3. Make `asymmetricOpeningLevels: false` (`Own 2026 Q4 = 100` for both US and China) the default across all presets so default trajectories show indexed growth rather than unmeasured opening rankings; retain stylized asymmetric opening levels as an explicit opt-in experimental toggle.
+4. Remove synthetic `aiVelocityGainPct` from macroeconomic benchmark tables, move detailed national-accounts & FY2025 corporate margin tables into `/evidence#macro`, lead `/` with three plain-English empirical cases and a tighter 3-step comparison + policy decision box, add primary IFMIF-DONES & ORNL neutron-irradiation sources (50 external + 2 internal), add HSTS in `next.config.ts`, and prepend individual AI-assisted review banners to all staged specialist review Markdown files.
+
+Reasoning: Directly resolves the highest-reputation-risk defects before circulating ACM to real human readers and domain specialists (zero UI/engine mismatch, zero equation drift, zero invented opening country rankings by default, and readable publication flow on `/`).
+
 ## 2026-12-09 (3): ACM v2.1.0 remediation pass — `2026 Q4` anchor, strict `min(C,P)`, default `cohort_queue`, privacy purge & staged review retention
 
 Decision: Ship **`ACM v2.1.0`** addressing all P0 and substantive P1 findings from the December 9 code/equation audit, six specialist reviews, and two blind web red-team reviews:

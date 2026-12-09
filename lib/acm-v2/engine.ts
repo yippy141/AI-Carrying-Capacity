@@ -27,6 +27,7 @@ export type Controls = {
   deliveryMode: DeliveryMode;
   substitutabilityRegime: SubstitutabilityRegime;
   equalStartingPriors: boolean;
+  asymmetricOpeningLevels: boolean;
   diffusionLagMonths: number;
   spilloverShare: number;
   rdComputeShareAlpha: number;
@@ -366,6 +367,57 @@ export function cesVelocity(
   return clamp(out, Math.min(c, p), Math.max(c, p));
 }
 
+/** Single-source effective substitution elasticity used by both engine and UI diagnostics. */
+export function effectiveSigma(domainId: DomainId, controls: Pick<Controls, "substitutabilityRegime" | "sigmaScale">): number {
+  const d = rawParams.domains[domainId];
+  const g = rawParams.globals;
+  if (controls.substitutabilityRegime === "broad_automation") {
+    return clamp(
+      1.0 + d.sigma * g.broadAutomationSigmaSlope * controls.sigmaScale,
+      g.broadAutomationSigmaFloor,
+      g.broadAutomationSigmaCap
+    );
+  }
+  return clamp(d.sigma * controls.sigmaScale, g.weakLinkSigmaMin, g.weakLinkSigmaMax);
+}
+
+/** Generate human-readable public equations directly from PARAMS.globals (zero doc/code drift). */
+export function formatCoreEquationsText(): string {
+  const g = rawParams.globals;
+  return `1. Physical power-chip envelope (domestic linear grid cap + offshore cloud):
+   P_cap(t)  = P_0 * (GridStock(t)/GridStock_0)^${g.powerGridExponent.toFixed(2)} * exp(${g.flopsPerWattGainPerYear.toFixed(2)} * x)
+   E_dom(t)  = min(C_dom(t), P_cap(t))      [idle chips = max(0, C_dom - P_cap)]
+   E_tot(t)  = E_dom(t) + C_remote(t)       [BIS cutoff applies post-2027 Q1]
+   usable(t) = E_tot * util(t) * stack * mob * (1 + ${g.softUsableBonusCoeff.toFixed(2)} * ln(1 + softGain))
+
+2. Strict quarterly compute conservation across all 5 domains + R&D + assurance:
+   sum_d(domainCompute_d) + rdCompute + safetyCompute === usable(t)
+
+3. Verification-limited endogenous frontier R&D (Amdahl + Larsen & Dean):
+   A_tool = max(A_own, 1 + ${g.rdForeignToolWeight.toFixed(2)} * spillover * max(0, A_other(t - lag) - 1))
+   S_ai   = 1 + feedback * (A_tool^${g.rdToolCapabilityExponent.toFixed(2)} - 1)
+   L_eff  = H / (v + (1 - v) / S_ai)           [bounded by 1/v as S_ai -> inf]
+   effort = (rdCompute / ${g.rdRefB300e.toFixed(1)})^alpha_rd * L_eff^(1 - alpha_rd)   [0 if rdCompute = 0]
+   d(ln A_own) = ${g.baseAlgoGrowthPerYear.toFixed(2)} * effort^(1 - ${g.ideasReturnsPhi.toFixed(2)}) * dt   (capped at frontierCap = ${g.frontierCap})
+
+4. Scale-normalized log-space CES velocity (min <= CES <= max for all sigma):
+   inf    = max(${g.domainComputeFloorRatio.toFixed(2)}, domCompute / ${g.domainComputeRefB300e.toFixed(1)})^${g.inferenceScaleExponent.toFixed(2)}   [${g.domainComputeFloorRatio.toFixed(2)} = legacy/non-AI floor]
+   cog    = A_acc^beta * inf * (integ / integRef)
+   sigma  = clamp(sigma_d * scale, ${g.weakLinkSigmaMin.toFixed(2)}, ${g.weakLinkSigmaMax.toFixed(2)})                      [weak-link CES < 1]
+          = clamp(1 + ${g.broadAutomationSigmaSlope.toFixed(2)} * sigma_d * scale, ${g.broadAutomationSigmaFloor.toFixed(2)}, ${g.broadAutomationSigmaCap.toFixed(2)})   [broad automation > 1]
+   vel    = CES(cog, phys; alpha, sigma)   [exact limits at sigma -> 0, 1, inf]
+
+5. Six-stage delivery path & cohort commissioning queue (no shared-facility congestion):
+   Starts = annualCommissioning_d * vel^${g.startsVelocityExponent.toFixed(2)}
+   T_del  = T_cog + T_tool + T_mat + T_verif + T_reg + T_deploy
+   [Fixed min. elapsed time: nuclear irradiation 2.40 yr, human clinical follow-up 3.20 yr]
+   [Opening WIP = sum of discrete ceil(T_0 / dt) cohort bins; zero drain residual]
+
+6. Exact matched counterfactual (ΔY):
+   ΔY_d(t) = Stock_active,d(t) - Stock_frozen_2026Q4_AI,d(t)
+   [Freezes both frontier capability AND opening inf factor -> exact 0.00 in null run]`;
+}
+
 /** Theoretical fixed-physical velocity ceiling for sigma < 1 (physical = 1, cognitive -> inf). */
 export function cesFixedPhysicalCeiling(alpha: number, sigma: number): number | null {
   if (sigma >= 1) return null;
@@ -411,6 +463,7 @@ export function sanitizeControls(raw: Partial<Controls> | undefined): Controls {
     deliveryMode,
     substitutabilityRegime,
     equalStartingPriors: bool(p.equalStartingPriors, b.equalStartingPriors),
+    asymmetricOpeningLevels: bool(p.asymmetricOpeningLevels, b.asymmetricOpeningLevels),
     diffusionLagMonths: Math.round(num(p.diffusionLagMonths, b.diffusionLagMonths, 0, 36)),
     spilloverShare: num(p.spilloverShare, b.spilloverShare, 0.2, 0.99),
     rdComputeShareAlpha: num(p.rdComputeShareAlpha, b.rdComputeShareAlpha, 0.25, 0.75),
@@ -464,6 +517,7 @@ export function buildActorConfigs(controls: Controls): Record<Actor, ActorConfig
 
   // Optional equal-starting-priors isolation (geometric means for structural priors, equal opening stock = 100)
   const eq = controls.equalStartingPriors;
+  const useAsymLevels = !eq && controls.asymmetricOpeningLevels;
   const eqSupply = {} as Record<DomainId, number>;
   const eqInv = {} as Record<DomainId, number>;
   const eqInteg = {} as Record<DomainId, number>;
@@ -486,7 +540,14 @@ export function buildActorConfigs(controls: Controls): Record<Actor, ActorConfig
   // Prospective grid reform boosts future grid investment & permitting (never retroactively alters t=0 opening power)
   usInv.energy_grid *= 1 + 0.45 * controls.usGridReform;
 
-  const cnInv: Record<DomainId, number> = eq ? { ...eqInv } : { ...cnRaw.annualInvestment };
+  const cnInv = {} as Record<DomainId, number>;
+  for (const dId of DOMAINS) {
+    cnInv[dId] = eq
+      ? eqInv[dId]
+      : useAsymLevels
+        ? cnRaw.annualInvestment[dId] * (cnRaw.openingStock[dId] / 100.0)
+        : cnRaw.annualInvestment[dId];
+  }
 
   return {
     US: {
@@ -510,7 +571,7 @@ export function buildActorConfigs(controls: Controls): Record<Actor, ActorConfig
       foreignChipDependence: usRaw.foreignChipDependence,
       foreignCloudDependence: usRaw.foreignCloudDependence,
       foreignMaterialDependence: usRaw.foreignMaterialDependence,
-      openingStock: eq ? { ...eqStock } : { ...usRaw.openingStock },
+      openingStock: { ...eqStock },
       openingIntegration: eq ? { ...eqInteg } : { ...usRaw.openingIntegration },
       annualInvestment: usInv,
       baseAllocation: normalizeAllocation(
@@ -545,7 +606,7 @@ export function buildActorConfigs(controls: Controls): Record<Actor, ActorConfig
       foreignChipDependence: cnRaw.foreignChipDependence,
       foreignCloudDependence: cnRaw.foreignCloudDependence,
       foreignMaterialDependence: cnRaw.foreignMaterialDependence,
-      openingStock: eq ? { ...eqStock } : { ...cnRaw.openingStock },
+      openingStock: useAsymLevels ? { ...cnRaw.openingStock } : { ...eqStock },
       openingIntegration: eq ? { ...eqInteg } : { ...cnRaw.openingIntegration },
       annualInvestment: cnInv,
       baseAllocation: normalizeAllocation(
@@ -750,7 +811,7 @@ function runCore(
       // Identical idle chips receive zero free electricity (min(C, P)).
       const powerCapB300e =
         a.openingPowerB300e *
-        Math.pow(gridRatio, 1.45) *
+        Math.pow(gridRatio, g.powerGridExponent) *
         Math.exp(g.flopsPerWattGainPerYear * x);
       const energizedDomB300e = Math.min(domChipB300e, powerCapB300e);
       const idleChipB300e = Math.max(0, domChipB300e - energizedDomB300e);
@@ -769,7 +830,7 @@ function runCore(
         utilization *
         a.stackEfficiency *
         a.mobilizationFactor *
-        (1 + 0.1 * Math.log1p(softGain));
+        (1 + g.softUsableBonusCoeff * Math.log1p(softGain));
 
       // Cross-border spillover via open weights / distillation / delayed replication
       const lagIdx = Math.max(0, step - lagSteps);
@@ -788,7 +849,8 @@ function runCore(
           currentOwnCap[actor],
           1 + Math.max(0, rivalLagged - 1) * controls.spilloverShare * g.rdForeignToolWeight
         );
-        const rawSpeedup = 1 + controls.aiRdFeedback * Math.max(0, Math.pow(labCap, 0.48) - 1);
+        const rawSpeedup =
+          1 + controls.aiRdFeedback * Math.max(0, Math.pow(labCap, g.rdToolCapabilityExponent) - 1);
         const v = clamp(controls.verificationShareV, 0, 0.95);
         const rdLabor = a.humanRdLabor / (v + (1 - v) / Math.max(1, rawSpeedup));
         const alphaRd = controls.rdComputeShareAlpha;
@@ -827,7 +889,7 @@ function runCore(
         const domainComputeB300e = usableB300e * activeAlloc[bucketKey] * split.share;
 
         const rawInf = Math.pow(
-          Math.max(0.04, domainComputeB300e / g.domainComputeRefB300e),
+          Math.max(g.domainComputeFloorRatio, domainComputeB300e / g.domainComputeRefB300e),
           g.inferenceScaleExponent
         );
         if (step === 0) {
@@ -856,14 +918,7 @@ function runCore(
           (1 + 0.14 * Math.log1p(indGain)) *
           (1 + 0.1 * Math.log1p(gridGain));
 
-        const sigmaRaw =
-          controls.substitutabilityRegime === "broad_automation"
-            ? d.sigma * controls.sigmaScale * 1.28
-            : d.sigma * controls.sigmaScale;
-        const sigmaUsed =
-          controls.substitutabilityRegime === "broad_automation"
-            ? clamp(sigmaRaw, 0.22, 1.45)
-            : clamp(sigmaRaw, 0.18, 0.94);
+        const sigmaUsed = effectiveSigma(dId, controls);
 
         const velocity = cesVelocity(cognitive, physical, d.alpha, sigmaUsed);
         if (step === 0) {
@@ -883,7 +938,7 @@ function runCore(
         const totalYears = stages.reduce((acc, s) => acc + s.years, 0);
         const longestStage = stages.reduce((best, s) => (s.years > best.years ? s : best)).label;
 
-        const starts = a.annualInvestment[dId] * Math.pow(velocity, 0.72);
+        const starts = a.annualInvestment[dId] * Math.pow(velocity, g.startsVelocityExponent);
         const completions =
           controls.deliveryMode === "cohort_queue"
             ? cohorts[actor][dId][step] / dt
@@ -1309,9 +1364,12 @@ export function monteCarloBands(
     const clean = sanitizeControls(sampled);
     const actors = buildActorConfigs(clean);
     if (logRatioSigma > 0) {
-      // Perturb China opening compute stock inside CTS 80% interval (holding US anchor fixed)
+      // Symmetrically split CTS 80% ratio interval across both US and China stocks
       const z = clamp(sampleStandardNormal(rand), -2.5, 2.5);
-      const cnMult = Math.exp(z * logRatioSigma);
+      const usMult = Math.exp(0.5 * z * logRatioSigma);
+      const cnMult = Math.exp(-0.5 * z * logRatioSigma);
+      actors.US.installedStartB300e *= usMult;
+      actors.US.remoteCloudStartB300e *= usMult;
       actors.CN.installedStartB300e *= cnMult;
       actors.CN.remoteCloudStartB300e *= cnMult;
     }
@@ -1383,7 +1441,7 @@ export function formatSigned(val: number, decimals = 0): string {
 /** Full URL query-param serializer preserving complete analysis state without silent truncation. */
 export function encodeShareQuery(state: ShareState): string {
   const q = new URLSearchParams();
-  q.set("v", "2.1");
+  q.set("v", "2.2");
   q.set("preset", state.presetId);
   q.set("view", state.view);
   q.set("domain", state.domain);

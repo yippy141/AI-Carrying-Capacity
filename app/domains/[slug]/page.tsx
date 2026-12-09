@@ -51,14 +51,14 @@ const DOSSIER_COPY: Record<
     summary:
       "Manufacturing and defense do not share a single elasticity. Modular commercial-adjacent drones scale in months; artillery energetics, shipyards, and civil aerospace embed multi-year physical queues.",
     paragraphs: [
-      "The U.S. Army's 155 mm ramp illustrates physical scale-up under high urgency: Army-reported production capacity grew from ~14,000 rounds/month (early 2022) to 40,000 rounds/month (Dec 2024) — roughly 2.9× in 34 months — supported by $4.6 billion in modernization funds. Separate acquisition reforms reduced selected procurement paperwork timelines by 75–90%, while metal parts, propellant, and machine tools still governed physical capacity.",
+      "The U.S. Army's 155 mm ramp illustrates physical scale-up under maximal urgency (with no identified AI intervention): Army-reported production capacity grew from ~14,000 rounds/month (early 2022) to 40,000 rounds/month (Dec 2024) — roughly 2.9× in 34 months — supported by $4.6 billion in modernization funds. Separate acquisition reforms cut selected procurement paperwork timelines by 75–90%, while metal parts, propellant, and machine tools still set the physical pace. This establishes mobilization lead time, not an empirical AI elasticity.",
       "Europe missed its initial March 2023 pledge of one million rounds in 12 months (~500k delivered by Feb 2024) before reaching ~2 million cumulative rounds delivered by 2025; its €500M ASAP fund allocated €248M to powder and €124M to explosives. By contrast, Ukraine scaled annual FPV drone procurement from thousands (2023) to >1.5 million (2024) using distributed assembly and commercial electronics.",
-      "GAO's March 2025 review notes U.S. Navy shipbuilding budgets nearly doubled over two decades without expanding the fleet, with critical shipyard trades requiring 3–5 years to reach proficiency. Below, firm adoption surveys show why binary adoption counts overstate industrial depth."
+      "GAO's March 2025 review notes U.S. Navy shipbuilding budgets nearly doubled over two decades without expanding the fleet, with critical shipyard trades requiring 3–5 years to reach proficiency. What matters operationally is accepted output passing quality control — not designs or starts alone. Below, firm adoption surveys show why binary adoption counts overstate industrial depth."
     ],
     chinaNote:
-      "IFR World Robotics (Nov 2026 release, 2025 operational stock) reports U.S. robot density at 323 per 10,000 manufacturing employees (+5.2% YoY, 8th globally) versus China at 193 (+16.3% YoY, 19th globally, +147% since 2020 on revised >120M workforce counts; up from 2024's revised 166 vs. US 307). At the same time, China installed ~54% of global industrial robots in 2024 (>2M operational stock). Installation volume and per-worker density point in opposite directions.",
+      "Per-worker density and absolute scale point in opposite directions. IFR World Robotics (Nov 2026 release, 2025 operational stock) reports U.S. robot density at 323 per 10,000 manufacturing employees (+5.2% YoY, 8th globally) versus China at 193 (+16.3% YoY, 19th globally, +147% since 2020 on revised >120M workforce counts). Yet China held >2 million operational robots and installed ~54% of all industrial robots globally in 2024 — a far larger absolute supplier ecosystem.",
     missing: [
-      "Representative firm-level panel linking AI/robot commissioning directly to accepted good output per shift.",
+      "Representative firm-level panel linking AI/robot commissioning directly to accepted good output and yield per shift.",
       "Comparable US vs. China median-firm (SME) automation distribution beyond national averages.",
       "Verified causal effect of embodied AI on shipyard or aerospace certification timelines."
     ],
@@ -66,11 +66,11 @@ const DOSSIER_COPY: Record<
   },
   energy_grid: {
     summary:
-      "Firm megawatts delivered to the right substation — not national annual TWh totals — increasingly cap marginal domestic AI compute.",
+      "AI pulls power systems in two opposing directions: frontier clusters demand firm megawatts at specific substations, while low-compute specialist AI models optimize grid operations with negligible GPU demand.",
     paragraphs: [
-      "As of June 2026, NERC estimated 41.8 GW of active U.S. data-center load plus 37.7 GW under construction for end-2027, while separate third-party trackers (BPC/Cleanview 165 GW planned; ERCOT 30.8 GW RFI queue) cover wider unbuilt pipelines that must not be pooled with NERC's active-load denominator. Equipment lead times impose first-order delays: DOE reported large power transformer waits of 3–5 years (prices 4–9× above five years earlier, ~50% met by imports), while large combined-cycle gas turbines face multi-year backlogs.",
+      "Channel 1 — AI as a large electricity consumer: As of June 2026, NERC estimated 41.8 GW of active U.S. data-center load plus 37.7 GW under construction for end-2027, while separate third-party trackers (BPC/Cleanview 165 GW planned; ERCOT 30.8 GW RFI queue) track wider unbuilt pipelines that cannot be pooled with active load. Equipment supply imposes first-order delays: DOE reported large power transformer waits of 3–5 years (prices 4–9× above five years earlier, ~50% met by imports), while combined-cycle gas turbines face multi-year backlogs. Note that the six-stage table below represents a weighted average expansion project (mixing faster behind-the-meter engines with slower transmission and turbine builds).",
       "Local political permission has become an active constraint. Loudoun County, Virginia voted in November 2026 to pause new legislative data-centre and substation applications; Prince William County rejected Dulles Cloud South; New York and Amsterdam enacted moratoria. Developers increasingly pair grid queues with behind-the-meter reciprocating gas engines for bridge power.",
-      "Scoped counter-example — why weather-forecasting inference is not a national-compute bottleneck: NOAA reports one 16-day AI global weather forecast (AIGFS) uses ~0.3% of the compute of conventional physics-based GFS, while a March 2026 US Southeast production-cost study (Kahrl et al. / NREL & LBNL) modeled $0.13/MWh fuel savings from improved solar forecasts. Better AI forecasting saves fuel on a tiny handful of GPUs; it neither consumes nor requires a million-GPU national lead."
+      "Channel 2 — AI as a low-compute grid optimizer (counterexample to national GPU scale): NOAA reports one 16-day AI global weather forecast (AIGFS) uses ~0.3% of the compute of conventional physics-based GFS (improving several forecast scores while degrading tropical-cyclone intensity forecasts), and a March 2026 US Southeast production-cost study (Kahrl et al. / NREL & LBNL) modeled $0.13/MWh fuel savings from better solar forecasts. High-value grid optimization saturates on a tiny fraction of a frontier fleet."
     ],
     chinaNote:
       "China's National Energy Administration reported 10,368.2 TWh of total national electricity consumption in 2025 (+5.0% YoY). Official Chinese data put 2025 data-center electricity at ~170 TWh (~1.6% of national use), with an NEA 2030 projection of 800 TWh (~6%, official target). Regional pilots (e.g., Shanghai 97.8 MW load shift across 16 facilities; 500 MW Zhongwei solar) show co-optimization speed, while rack occupancy remains uneven (only 7 provinces >75% in Sep 2026).",
@@ -83,11 +83,11 @@ const DOSSIER_COPY: Record<
   },
   science_materials: {
     summary:
-      "Rare-earth-free magnets and fusion structural materials show the wide gap between fast computational screening and slow irradiation testing, qualification, and kilotonne manufacturing.",
+      "Two separate empirical cases — commercial permanent magnets and fusion structural materials — illustrate why fast computational screening does not eliminate physical testing, irradiation, or factory scale-up.",
     paragraphs: [
-      "AI can alter which physical inputs an industry needs, dissolving a chokepoint rather than merely speeding an existing workflow. Materials Nexus and Sheffield/Royce reported screening >100M compositions to design, synthesize, and test MagNex in ~3 months — a claimed 200× speedup over historical alloy discovery. Moving from a laboratory button sample to motor-system thermal qualification and commercial tonnage, however, still requires multi-year scale-up.",
-      "Niron Magnetics (a separate, non-MagNex iron-nitride technology) broke ground on September 26, 2025 on its Sartell, Minnesota facility targeting 1,500 tonnes/year (commercial production targeted for 2027), backed by up to $150M in conditional US financing; in March 2026, Niron announced a separate site-selection search for an additional manufacturing plant. Japan's NEDO runs a parallel heavy-rare-earth-free magnet program that remained in R&D and recycling stages in its 2026 review.",
-      "In magnetic-confinement fusion, AI already improves real-time plasma control (e.g., DIII-D deep reinforcement learning) and shot diagnostics, and China's EAST tokamak achieved a 1,066-second high-confinement plasma discharge in January 2025 following major facility upgrades. Mechanical assembly (ITER's July 2026 lift of vacuum vessel sector module #1 — the sixth installed sector module — over ~30 hours on a 5–6 month tooling cycle) and structural first-wall neutron irradiation remain bound by calendar exposure time and nuclear licensing. Note that ACM combines magnet scale-up and fusion-materials qualification into one synthetic sector while strictly clock-locking Stage 4 (nuclear irradiation, 2.40 yr floor, non-bypassable)."
+      "Case A — Rare-earth-free permanent magnets (separate commercial tracks, not one pipeline): Materials Nexus and Sheffield/Royce reported screening >100M compositions to design, synthesize, and test MagNex in ~3 months (claimed 200× speedup vs. historical alloy discovery), but lab button samples remain far from motor-system thermal qualification and kilotonne output. Independently, Niron Magnetics (a separate, non-MagNex iron-nitride technology) broke ground on September 26, 2025 and marked steel raising on September 10, 2026 at its Sartell, Minnesota facility targeting 1,500 tonnes/year (commercial production targeted for 2027), and announced a March 2026 site search for an additional plant. Japan's NEDO runs a parallel heavy-rare-earth-free magnet program still in R&D and recycling stages.",
+      "Case B — Fusion structural materials & reactor assembly: AI already aids plasma control (e.g., DIII-D deep RL) and shot diagnostics, while China's EAST tokamak achieved a 1,066-second high-confinement plasma discharge in January 2025 following major facility upgrades. Mechanical assembly — ITER's July 2026 lift of vacuum vessel sector module #1 (sixth installed) and sub-assembly time falling from 7.4 to 5.5 months — reflects ordinary industrial learning-by-doing rather than AI acceleration.",
+      "Structural first-wall qualification requires dedicated 14 MeV neutron exposure: IFMIF-DONES (civil site works began Sep 2026) targets 20–50 dpa across 2.5–3 full-power years (Álvarez et al., 2024), and elapsed calendar qualification takes even longer once facility availability, specimen handling, and hot-cell post-irradiation examination (such as ORNL's 20 dpa Eurofer-97 HFIR campaign) are counted. Note: the simulator's single Science/Materials curve is an illustrative aggregate model rather than a calibrated engineering schedule for either industry; Stage 4 enforces a fixed 2.40-year minimum elapsed time."
     ],
     chinaNote:
       "China's April 4, 2025 export controls (MOFCOM/Customs Notice No. 18) placed licensing rules on samarium, gadolinium, terbium, dysprosium, lutetium, scandium, and yttrium permanent-magnet items — raising the geopolitical payoff of substitution. Comparable commercial kilotonne rare-earth-free output inside China remains unverified (missing).",
@@ -103,7 +103,7 @@ const DOSSIER_COPY: Record<
       "Early-stage molecular discovery is visibly faster; post-AlphaFold Phase III clinical approvals and affordable patient delivery remain ahead of the empirical record.",
     paragraphs: [
       "Insilico Medicine's rentosertib (not AlphaFold-derived) represents the strongest late-stage clinical progression from an AI-native firm: a 2025 Nature Medicine randomized Phase 2a trial (n = 71 patients randomized across four arms at 22 Chinese sites; safety was the primary endpoint) reported a 12-week within-arm FVC change of +98.4 mL in the 60 mg once-daily arm (18 patients randomized) versus −20.3 mL on placebo (17 patients), before entering Phase III (NCT07687459) in September 2026. Isomorphic Labs signed an oncology discovery deal with Merck in November 2026 after its first clinical entry target slipped from late 2025 to late 2026.",
-      "Wet-lab automation (Biomni in Science 2026; AutoDNA in Nature 2026) now connects agentic protocol planning to robotic execution — though negative studies (e.g., atomic-force microscopy agents in Nature Communications 2025) warn that strong Q&A performance does not guarantee competent bench judgment. In ACM v2.1, Stage 4 (human clinical trials and follow-up, 3.20 yr floor) is strictly clock-locked against global floor relaxation.",
+      "Wet-lab automation (Biomni in Science 2026; AutoDNA in Nature 2026) now connects agentic protocol planning to robotic execution — though negative studies (e.g., atomic-force microscopy agents in Nature Communications 2025) warn that strong Q&A performance does not guarantee competent bench judgment. In ACM v2.2, Stage 4 (human clinical trials and follow-up, 3.20 yr floor) requires a fixed minimum elapsed time that does not shorten under global floor relaxation.",
       "Even when a therapy clears Phase III, scientific discovery does not automatically convert into broad human welfare: drug pricing, insurance reimbursement, hospital capacity, and cross-border access determine who receives treatment."
     ],
     chinaNote:
@@ -164,13 +164,13 @@ export default async function DomainDossierPage({
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.35rem" }}>
         <Link
           className="acm2-btn acm2-btn-primary"
-          href={`/model?v=2.1&preset=baseline-dec-2026&view=trajectory&domain=${domainId}`}
+          href={`/model?v=2.2&preset=baseline-dec-2026&view=trajectory&domain=${domainId}`}
         >
           Simulate this domain in workbench →
         </Link>
         <Link
           className="acm2-btn"
-          href={`/model?v=2.1&preset=baseline-dec-2026&view=tornado&domain=${domainId}`}
+          href={`/model?v=2.2&preset=baseline-dec-2026&view=tornado&domain=${domainId}`}
         >
           Inspect tornado sensitivity
         </Link>
@@ -234,7 +234,7 @@ export default async function DomainDossierPage({
       {/* Six-Stage Additive Delivery Table */}
       <section className="acm2-section">
         <p className="acm2-kicker">Model parameterization · Additive delivery path</p>
-        <h2 className="acm2-h2" style={{ fontSize: "1.6rem" }}>Six stages parameterized in ACM v2.1</h2>
+        <h2 className="acm2-h2" style={{ fontSize: "1.6rem" }}>Six stages parameterized in ACM v2.2</h2>
         <div aria-label="Six-stage delivery parameters" style={{ overflowX: "auto" }} tabIndex={0}>
           <table className="acm2-table">
             <thead>
@@ -244,7 +244,7 @@ export default async function DomainDossierPage({
                 <th>2026 floor (yr)</th>
                 <th>AI weight</th>
                 <th>Permit-sensitive?</th>
-                <th>Clock-locked?</th>
+                <th>Min. elapsed time?</th>
                 <th>Substitute bypass?</th>
               </tr>
             </thead>

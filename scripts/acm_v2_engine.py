@@ -167,6 +167,7 @@ def sanitize_controls(raw: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         "deliveryMode": delivery_mode,
         "substitutabilityRegime": sub_regime,
         "equalStartingPriors": flag("equalStartingPriors"),
+        "asymmetricOpeningLevels": flag("asymmetricOpeningLevels"),
         "diffusionLagMonths": int(math.floor(num("diffusionLagMonths", 0.0, 36.0) + 0.5)),
         "spilloverShare": num("spilloverShare", 0.2, 0.99),
         "rdComputeShareAlpha": num("rdComputeShareAlpha", 0.25, 0.75),
@@ -218,6 +219,7 @@ def build_actor_configs(controls: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     )
 
     eq = controls["equalStartingPriors"]
+    use_asym = (not eq) and controls["asymmetricOpeningLevels"]
     eq_supply = {
         d: math.sqrt(us_raw["supplyDepth"][d] * cn_raw["supplyDepth"][d]) for d in DOMAINS
     }
@@ -238,7 +240,18 @@ def build_actor_configs(controls: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
 
     us_inv = dict(eq_inv) if eq else dict(us_raw["annualInvestment"])
     us_inv["energy_grid"] *= 1.0 + 0.45 * controls["usGridReform"]
-    cn_inv = dict(eq_inv) if eq else dict(cn_raw["annualInvestment"])
+    cn_inv = {
+        d: (
+            eq_inv[d]
+            if eq
+            else (
+                cn_raw["annualInvestment"][d] * (cn_raw["openingStock"][d] / 100.0)
+                if use_asym
+                else cn_raw["annualInvestment"][d]
+            )
+        )
+        for d in DOMAINS
+    }
 
     return {
         "US": {
@@ -268,7 +281,7 @@ def build_actor_configs(controls: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             "foreignChipDependence": float(us_raw["foreignChipDependence"]),
             "foreignCloudDependence": float(us_raw["foreignCloudDependence"]),
             "foreignMaterialDependence": float(us_raw["foreignMaterialDependence"]),
-            "openingStock": dict(eq_stock) if eq else dict(us_raw["openingStock"]),
+            "openingStock": dict(eq_stock),
             "openingIntegration": dict(eq_integ) if eq else dict(us_raw["openingIntegration"]),
             "annualInvestment": us_inv,
             "baseAllocation": normalize_allocation(
@@ -313,7 +326,7 @@ def build_actor_configs(controls: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             "foreignChipDependence": float(cn_raw["foreignChipDependence"]),
             "foreignCloudDependence": float(cn_raw["foreignCloudDependence"]),
             "foreignMaterialDependence": float(cn_raw["foreignMaterialDependence"]),
-            "openingStock": dict(eq_stock) if eq else dict(cn_raw["openingStock"]),
+            "openingStock": dict(cn_raw["openingStock"]) if use_asym else dict(eq_stock),
             "openingIntegration": dict(eq_integ) if eq else dict(cn_raw["openingIntegration"]),
             "annualInvestment": cn_inv,
             "baseAllocation": normalize_allocation(
@@ -479,7 +492,7 @@ def _run_core(
 
             power_cap = (
                 a["openingPowerB300e"]
-                * (grid_ratio ** 1.45)
+                * (grid_ratio ** g["powerGridExponent"])
                 * math.exp(g["flopsPerWattGainPerYear"] * x)
             )
             energized_dom = min(dom_chip, power_cap)
@@ -501,7 +514,7 @@ def _run_core(
                 * utilization
                 * a["stackEfficiency"]
                 * a["mobilizationFactor"]
-                * (1.0 + 0.1 * math.log1p(soft_gain))
+                * (1.0 + g["softUsableBonusCoeff"] * math.log1p(soft_gain))
             )
 
             lag_idx = max(0, step - lag_steps)
@@ -522,7 +535,11 @@ def _run_core(
                     * controls["spilloverShare"]
                     * g["rdForeignToolWeight"],
                 )
-                raw_speedup = 1.0 + controls["aiRdFeedback"] * max(0.0, (lab_cap ** 0.48) - 1.0)
+                raw_speedup = (
+                    1.0
+                    + controls["aiRdFeedback"]
+                    * max(0.0, (lab_cap ** g["rdToolCapabilityExponent"]) - 1.0)
+                )
                 v = clamp(controls["verificationShareV"], 0.0, 0.95)
                 rd_labor = a["humanRdLabor"] / (v + (1.0 - v) / max(1.0, raw_speedup))
                 alpha_rd = controls["rdComputeShareAlpha"]
@@ -555,7 +572,10 @@ def _run_core(
                 split = PARAMS["domainBucketShare"][d_id]
                 dom_compute = usable * active_alloc[split["bucket"]] * float(split["share"])
 
-                raw_inf = max(0.04, dom_compute / g["domainComputeRefB300e"]) ** g["inferenceScaleExponent"]
+                raw_inf = (
+                    max(g["domainComputeFloorRatio"], dom_compute / g["domainComputeRefB300e"])
+                    ** g["inferenceScaleExponent"]
+                )
                 if step == 0:
                     opening_inf_factor[actor][d_id] = raw_inf
                 inf_factor = (
@@ -581,16 +601,18 @@ def _run_core(
                     * (1.0 + 0.1 * math.log1p(grid_gain))
                 )
 
-                sigma_raw = (
-                    d["sigma"] * controls["sigmaScale"] * 1.28
-                    if controls["substitutabilityRegime"] == "broad_automation"
-                    else d["sigma"] * controls["sigmaScale"]
-                )
-                sigma_used = (
-                    clamp(sigma_raw, 0.22, 1.45)
-                    if controls["substitutabilityRegime"] == "broad_automation"
-                    else clamp(sigma_raw, 0.18, 0.94)
-                )
+                if controls["substitutabilityRegime"] == "broad_automation":
+                    sigma_used = clamp(
+                        1.0 + d["sigma"] * g["broadAutomationSigmaSlope"] * controls["sigmaScale"],
+                        g["broadAutomationSigmaFloor"],
+                        g["broadAutomationSigmaCap"],
+                    )
+                else:
+                    sigma_used = clamp(
+                        d["sigma"] * controls["sigmaScale"],
+                        g["weakLinkSigmaMin"],
+                        g["weakLinkSigmaMax"],
+                    )
 
                 vel = ces_velocity(cognitive, physical, d["alpha"], sigma_used)
                 if step == 0:
@@ -614,7 +636,7 @@ def _run_core(
                         longest_val = st["years"]
                         longest_stage = st["label"]
 
-                starts = a["annualInvestment"][d_id] * (vel ** 0.72)
+                starts = a["annualInvestment"][d_id] * (vel ** g["startsVelocityExponent"])
                 completions = (
                     cohorts[actor][d_id][step] / dt
                     if controls["deliveryMode"] == "cohort_queue"
